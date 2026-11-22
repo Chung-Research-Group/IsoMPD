@@ -2,6 +2,7 @@
 
     isompd predict   one gas in one MOF: isotherm table from the four inputs
     isompd batch     many MOFs from a CSV file of inputs
+    isompd fit       isotherm models for process simulators from a CSV file of inputs
     isompd models    the distributed models and their training data
 """
 from __future__ import annotations
@@ -117,6 +118,41 @@ def _cmd_batch(a):
         print(f"{len(rows)} MOFs, {len(a.gases)} gases, {len(a.temperature)} temperatures, {len(a.pressure)} pressures -> {a.output}", file=sys.stderr)
 
 
+def _cmd_fit(a):
+    from . import export, fit
+    fit._least_squares()                                          # fails here, with a clear message, if SciPy is missing
+    rows = read_inputs(a.input)
+    names = [r.get("name", str(i)) for i, r in enumerate(rows)]
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", models.ApplicabilityWarning)
+        res = predict_table(rows, a.model, a.gases)
+    head = ["name", "model", "n_sites", "qs1_mol_kg", "qs2_mol_kg"]
+    for g in a.gases:
+        head += [f"{g}_b1_per_bar", f"{g}_b2_per_bar", f"{g}_dH_kJ_mol", f"{g}_fit_deviation_pct"]
+    head += ["far_from_training_data", "note"]
+    out, failed = [head], 0
+    for i, name in enumerate(names):
+        far = int(any(res[g][i].info.get("far_from_training_data", False) for g in a.gases))
+        try:
+            m = fit.fit_extended_langmuir({g: res[g][i] for g in a.gases}, temperatures=a.temperature, weighting=a.weighting, ordered=a.ordered, n_sites=a.sites)
+            export.write(m, a.outdir, name, a.format)
+        except Exception as e:                                    # one structure must not stop the table
+            failed += 1
+            out.append([name, a.model] + [""] * (len(head) - 4) + [far, f"fit failed: {e}"])
+            continue
+        row = [name, a.model, m.n_sites, f"{m.qs[0]:.6g}", f"{m.qs[1]:.6g}"]
+        for g in a.gases:
+            b = m.b_ref[g] * 1e5
+            row += [f"{b[0]:.6g}", f"{b[1]:.6g}", f"{m.dH[g] / 1e3:.4f}", f"{m.info['fit'][g]['median_deviation_pct']:.2f}"]
+        poor = [g for g in a.gases if m.info["fit"][g]["median_deviation_pct"] > 20.0]
+        out.append(row + [far, ("fit deviates by more than 20% for " + " ".join(poor)) if poor else ""])
+    import pathlib
+    pathlib.Path(a.outdir).mkdir(parents=True, exist_ok=True)
+    with open(pathlib.Path(a.outdir) / "fit_summary.csv", "w", newline="") as fh:
+        csv.writer(fh).writerows(out)
+    print(f"{len(rows) - failed} of {len(rows)} MOFs fitted ({a.model}; affinities at {a.temperature[0]:g} K); files in {a.outdir}", file=sys.stderr)
+
+
 def _cmd_models(a):
     for (m, g), meta in models.model_info().items():
         print(f"{m:12s} {g:4s} inputs: {meta['n_inputs']:2d}   training MOFs: {meta['n_training']}   trained: {meta['trained']}")
@@ -153,13 +189,25 @@ def main(argv=None):
     state(p)
     p.set_defaults(func=_cmd_batch)
 
+    p = sub.add_parser("fit", help="extended Langmuir models for process simulators (Aspen Adsorption, gPROMS, MATLAB) from a CSV file of inputs")
+    p.add_argument("input", help="CSV file; columns in docs/inputs.md")
+    p.add_argument("-o", "--outdir", default="isotherm_models", help="directory for the files (default: isotherm_models)")
+    p.add_argument("--model", choices=models.MODELS, default="kx")
+    p.add_argument("--gases", nargs="+", choices=core.GASES, default=["CO2", "N2", "CH4"], help="the first gas sets the sites and the saturation capacities")
+    p.add_argument("-T", "--temperature", type=float, nargs="+", default=[278.0, 298.0, 318.0], help="temperatures of the fitted isotherms in K; the first is the reference temperature")
+    p.add_argument("--weighting", choices=("relative", "uniform"), default="relative", help="relative: residuals divided by the loading (default); uniform: residuals of the loading")
+    p.add_argument("--ordered", action="store_true", help="site 1 is the stronger site of every gas")
+    p.add_argument("--sites", type=int, choices=(1, 2), help="number of sites (default: chosen by the fit at the reference temperature)")
+    p.add_argument("--format", nargs="+", choices=("json", "aspen", "gproms", "matlab"), default=["json", "aspen", "gproms", "matlab"])
+    p.set_defaults(func=_cmd_fit)
+
     p = sub.add_parser("models", help="list the distributed models")
     p.set_defaults(func=_cmd_models)
 
     a = ap.parse_args(argv)
     try:
         a.func(a)
-    except (ValueError, FileNotFoundError) as e:
+    except (ValueError, FileNotFoundError, ImportError) as e:
         ap.exit(2, f"isompd: error: {e}\n")
     except BrokenPipeError:                      # output piped into a program that stopped reading
         sys.stderr.close()
