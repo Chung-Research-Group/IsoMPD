@@ -17,7 +17,7 @@ The package contains the trained models, the code that turns an MPD into isother
 pip install git+https://github.com/mtap-research/IsoMPD.git
 ```
 
-or, from a clone of the repository, `pip install .` Python 3.9 or later.
+or, from a clone of the repository, `pip install .` Python 3.10 or later; tested with Python 3.11 to 3.13.
 
 ## Quick start
 
