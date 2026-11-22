@@ -8,8 +8,6 @@ version = "0.1.0"
 description = "Predicted macrostate probability distributions and adsorption isotherms of CO2, CH4, and N2 in metal-organic frameworks"
 readme = "README.md"
 requires-python = ">=3.10"
-license = "MIT"
-license-files = ["LICENSE"]
 authors = [
   { name = "Thong Siah" },
   { name = "Muhammad Hassan" },

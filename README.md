@@ -141,4 +141,4 @@ Thong Siah, Muhammad Hassan, and Yongchul G. Chung, "Physics-Informed Machine Le
 
 ## License
 
-MIT. See `LICENSE`.
+The license has not been decided. Until a license file is added, all rights are reserved by the authors.
