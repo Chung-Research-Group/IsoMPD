@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "isompd"
+version = "0.1.0"
+description = "Predicted macrostate probability distributions and adsorption isotherms of CO2, CH4, and N2 in metal-organic frameworks"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Thong Siah" },
+  { name = "Muhammad Hassan" },
+  { name = "Yongchul G. Chung" },
+]
+keywords = ["metal-organic frameworks", "adsorption", "isotherm", "macrostate probability distribution", "Widom insertion", "machine learning"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Chemistry",
+]
+dependencies = ["numpy>=1.22"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+train = ["scikit-learn>=1.4"]
+plot = ["matplotlib"]
+
+[project.scripts]
+isompd = "isompd.cli:main"
+
+[project.urls]
+Repository = "https://github.com/mtap-research/IsoMPD"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+isompd = ["data/models/*.npz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

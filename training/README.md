@@ -1,0 +1,36 @@
+# Training
+
+`train.py` trains the three models for CO2, CH4, and N2 from the data record of the article and writes the nine model files of `src/isompd/data/models`.
+
+```bash
+pip install ".[train]"
+python training/train.py --data-root /path/to/data --out src/isompd/data/models
+python training/make_benchmark.py --data-root /path/to/data --out examples/benchmark
+```
+
+Training takes approximately 3 minutes on two cores.
+
+## Data
+
+The data record holds, for each gas, the reference MPDs from transition-matrix Monte Carlo, the macrostate energies and their variances, the Widom results, the saturation energies, the descriptors, and the data split. The DOI of the record will be added here when the article is submitted. `train.py` reads these files below the data root:
+
+```
+metadata/MOF_metadata.txt                           unit-cell mass and number of unit cells
+ml_package/data/<gas>/feature_values.npz            descriptors (PLD, LCD, ASA, void_fraction, density, ...)
+ml_package/data/<gas>/mpd_values.npz                ln Pi(N) at 298 K and 0.1 bar
+ml_package/data/<gas>/mpd_masks.npz                 valid macrostates
+ml_package/data/<gas>/mof_ids.csv                   identifiers and split (train, val, test)
+ml_package/data/widom_<gas>.npz                     ln K(0) and U_W
+ml_package/data/saturation_energy_<gas>.npz         U_sat
+ml_package/data/reweighting_energy_<gas>.npz        macrostate energies
+ml_package/data/reweighting_variance_<gas>.npz      variances of the macrostate energies
+```
+
+## Models
+
+- Training set: 1,653 MOFs. The data set has 2,064 MOFs, split 8:1:1 by parent group; the validation set was not used for these models.
+- Regressor: `HistGradientBoostingRegressor` of scikit-learn with `max_iter=300`, `learning_rate=0.05`, `random_state=0`, other settings at their defaults. The settings were fixed in advance and not tuned.
+- One regressor per target: ln K(x) - ln K(0) at 13 fractional loadings, u(x) - U_W at 14 fractional loadings, ln of the energy variance per molecule at 14 fractional loadings, and, for `kx-geometry`, ln N_max.
+- The regressors are exported to arrays (`isompd.trees.export_sklearn`), so that the package predicts without scikit-learn. The array form gives the same predictions as scikit-learn bit for bit.
+
+The distributed model files were trained on 22 Nov 2026 with scikit-learn 1.9.1. Training is deterministic for a given scikit-learn version; another version can give slightly different trees.
