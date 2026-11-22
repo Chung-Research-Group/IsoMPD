@@ -7,9 +7,9 @@
 
 IsoMPD predicts the macrostate probability distribution (MPD) of CO2, CH4, or N2 in a metal-organic framework (MOF) from four numbers that two short molecular simulations give: the Henry coefficient and the adsorption energy at infinite dilution from a Widom insertion, and the loading and the energy per molecule at saturation from one grand canonical Monte Carlo (GCMC) simulation. One predicted MPD gives the adsorption isotherm at any pressure and, with the predicted macrostate energies, at other temperatures.
 
-The package contains the trained models, the code that turns an MPD into isotherms, a command-line tool for single MOFs and for tables of MOFs, and the script that trained the models. It needs only NumPy.
+The package contains the trained models, the code that turns an MPD into isotherms, a fit of isotherm models with export to process simulators, a command-line tool for single MOFs and for tables of MOFs, and the script that trained the models. Predictions need only NumPy; the isotherm-model fit also needs SciPy.
 
-> **Status.** Version 0.1.0. The article that describes the models is in preparation. The errors quoted below are those of the article for its test set and are reproduced by `examples/benchmark/reproduce_test_set.py`.
+> **Status.** Version 0.2.0. The article that describes the models is in preparation. The errors quoted below are those of the article for its test set and are reproduced by `examples/benchmark/reproduce_test_set.py`.
 
 ## Installation
 
@@ -53,6 +53,17 @@ isompd batch examples/example_inputs.csv --model kx -T 278 298 318 -P 0.1 1 10 -
 ```
 
 `examples/quickstart.py` shows the working capacity, the comparison with the Langmuir model, and the check of the high-pressure limit.
+
+## Isotherm models for process simulators
+
+A process simulator takes an isotherm model, not an MPD. `isompd fit` fits an extended Langmuir model with one or two sites to the predicted isotherms at 278, 298, and 318 K and writes its parameters for Aspen Adsorption, gPROMS, and MATLAB:
+
+```bash
+pip install "isompd[fit]"
+isompd fit examples/example_inputs.csv --model kx --gases CO2 N2 -o isotherm_models
+```
+
+For each MOF this writes the isotherm parameters IP1, IP2, ... of Aspen Adsorption in its base units, a parameter section and the equilibrium equations in the gPROMS language, a MATLAB script, and a JSON file in SI units. The exported files were not tested inside Aspen Adsorption or gPROMS; each states the equation that its numbers belong to. See [docs/process_simulators.md](docs/process_simulators.md).
 
 ## Inputs
 
@@ -128,11 +139,12 @@ The script predicts the MPDs of the 201 test MOFs from `examples/benchmark/test_
 
 ```
 src/isompd/          package: core.py (MPD and isotherms), models.py (the three models), trees.py (tree ensembles as arrays),
-                     raspa.py (inputs from RASPA output files), cli.py, data/models/*.npz (trained models)
+                     fit.py and export.py (isotherm models for process simulators), raspa.py (inputs from RASPA output files),
+                     cli.py, data/models/*.npz (trained models)
 examples/            quickstart.py, example_inputs.csv, raspa/ (input templates), benchmark/ (test set of the article)
 training/            train.py, make_benchmark.py
 tests/               pytest
-docs/                inputs.md, model_card.md, logo/
+docs/                inputs.md, process_simulators.md, model_card.md, logo/
 ```
 
 ## Citation
