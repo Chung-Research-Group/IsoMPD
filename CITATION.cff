@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use IsoMPD, please cite the article below."
+title: "IsoMPD"
+type: software
+version: 0.1.0
+authors:
+  - family-names: Siah
+    given-names: Thong
+  - family-names: Hassan
+    given-names: Muhammad
+  - family-names: Chung
+    given-names: Yongchul G.
+repository-code: "https://github.com/mtap-research/IsoMPD"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Physics-Informed Machine Learning of Macrostate Probability Distributions for CO2, CH4, and N2 Adsorption in Metal-Organic Frameworks"
+  authors:
+    - family-names: Siah
+      given-names: Thong
+    - family-names: Hassan
+      given-names: Muhammad
+    - family-names: Chung
+      given-names: Yongchul G.
+  year: 2026
+  notes: "Manuscript in preparation"

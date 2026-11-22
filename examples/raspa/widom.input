@@ -1,0 +1,22 @@
+SimulationType                  MonteCarlo
+NumberOfCycles                  100000
+NumberOfInitializationCycles    0
+PrintEvery                      10000
+PrintPropertiesEvery            10000
+RestartFile                     no
+
+Forcefield                      TraPPE
+UseChargesFromCIFFile           yes
+ChargeMethod                    Ewald
+CutOffVDW                       10
+
+Framework                       0
+FrameworkName                   STRUCTURE
+RemoveAtomNumberCodeFromLabel   yes
+UnitCells                       NA NB NC
+ExternalTemperature             298
+
+Component 0 MoleculeName             CO2
+            MoleculeDefinition       TraPPE
+            WidomProbability         1.0
+            CreateNumberOfMolecules  0

@@ -1,0 +1,55 @@
+"""Reproduce the test-set errors of the article from the packaged models.
+
+usage: python examples/benchmark/reproduce_test_set.py
+
+For the 201 test MOFs (172 parent groups) the script predicts the MPDs with the three models and with
+the Langmuir model, reweights them to 250, 298, and 350 K, and compares the isotherms between 0.05 and
+100 bar with those of the reference (TMMC) MPDs. The error of a MOF is the root-mean-square relative
+error (RMSRE); the table gives the median over the parent groups, as in the article.
+"""
+from __future__ import annotations
+
+import collections
+import csv
+import sys
+import warnings
+from pathlib import Path
+
+import numpy as np
+
+import isompd
+from isompd import cli, core
+
+HERE = Path(__file__).resolve().parent
+# Median RMSRE (%) at 298 K in Table 1 of the article: CO2, CH4, N2
+ARTICLE_298 = {"kx": (6.9, 4.7, 2.2), "kx-extended": (5.0, 4.0, 1.7), "kx-geometry": (12.3, 8.3, 4.5), "langmuir": (17.6, 12.2, 6.4)}
+
+
+def main():
+    rows = cli.read_inputs(HERE / "test_set_inputs.csv")
+    ref = np.load(HERE / "test_set_reference.npz")
+    assert [r["name"] for r in rows] == [str(x) for x in ref["names"]]
+    P, TS = ref["pressures_bar"], ref["temperatures_K"]
+    groups = [r["group"] for r in rows]
+    warnings.simplefilter("ignore", isompd.ApplicabilityWarning)
+    pred = {m: cli.predict_table(rows, m) for m in isompd.MODELS}
+    pred["langmuir"] = {g: [core.langmuir_mpd(g, p.info["lnk0"], p.info["n_max"], p.info["u_widom"], p.cell_mass) for p in pred["kx"][g]] for g in core.GASES}
+    table = {}
+    for model, res in pred.items():
+        for gi, g in enumerate(core.GASES):
+            for t, T in enumerate(TS):
+                err = collections.defaultdict(list)
+                for k, mpd in enumerate(res[g]):
+                    err[groups[k]].append(core.rmsre(mpd.loading(float(T), P), ref[f"loading_{g}"][k, t]))
+                table[(model, g, float(T))] = float(np.median([np.mean(v) for v in err.values()]))
+    print(f"Median RMSRE (%) of the isotherms, 0.05 to 100 bar, {len(rows)} test MOFs in {len(set(groups))} parent groups\n")
+    print(f"{'model':13s}" + "".join(f"{g + ' ' + format(T, '.0f') + ' K':>12s}" for g in core.GASES for T in TS))
+    for model in pred:
+        print(f"{model:13s}" + "".join(f"{table[(model, g, float(T))]:12.1f}" for g in core.GASES for T in TS))
+    worst = max(abs(table[(m, g, 298.0)] - ARTICLE_298[m][i]) for m in ARTICLE_298 for i, g in enumerate(core.GASES))
+    print(f"\nLargest difference to Table 1 of the article at 298 K: {worst:.2f} percentage points")
+    return 0 if worst < 0.06 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
