@@ -76,8 +76,9 @@ def predict_table(rows, model="kx", gases=core.GASES):
     if model == "kx-extended":
         out = models.predict_extended({g: _gas_columns(rows, g) for g in core.GASES}, geometry, cm)
         return {g: as_list(out[g]) for g in gases}
-    if model == "kx-geometry":
-        return {g: as_list(models.predict_widom_only(g, cell_mass=cm, geometry=geometry, **_gas_columns(rows, g, saturation=False))) for g in gases}
+    if model == "widom-only":
+        out = models.predict_widom_only({g: _gas_columns(rows, g, saturation=False) for g in core.GASES}, geometry, cm)
+        return {g: as_list(out[g]) for g in gases}
     raise ValueError(f"unknown model {model!r}")
 
 

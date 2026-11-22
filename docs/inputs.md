@@ -19,7 +19,7 @@ Energies are in kelvin, that is, divided by the Boltzmann constant, as RASPA pri
 
 Instead of `henry`, the value `lnk0` = ln(K_H P0 M) with P0 = 10^4 Pa can be given. Instead of `n_sat`, the largest macrostate `n_max` can be given; the package uses N_max = floor(1.1 N_sat), with a lower limit of 4.
 
-## Geometric descriptors (models `kx-extended` and `kx-geometry`)
+## Geometric descriptors (models `kx-extended` and `widom-only`)
 
 | Descriptor | Argument | Unit |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ The models reproduce simulations with the settings below. Inputs from other sett
 - Lennard-Jones parameters of the framework: DREIDING for N, O, C, H, S, F, B, Al, Si, P, Cl, Ca, Zn, and Fe, and UFF for the other elements. Lorentz-Berthelot mixing rules. Cutoff of 10 angstrom with analytical tail corrections.
 - Framework charges: PACMAN charges of the CoRE MOF 2024 structure files. Ewald summation.
 - Adsorbates: TraPPE CO2; N2 with Lennard-Jones sites of 36.0 K and 3.31 angstrom on the atoms and charges of -0.4048 e on the atoms and +0.8096 e at the center of mass; CH4 as one Lennard-Jones site of 158.5 K and 3.72 angstrom. All rigid.
-- Simulation cell: a supercell that spans at least twice the cutoff in each direction. The saturation loading and K(0) refer to this cell, so the cell must be built by the same rule.
+- Simulation cell: a supercell that spans at least twice the cutoff in each direction. The saturation loading and K(0) refer to this cell and enter the models per mass of the cell, so that the predictions do not depend on its size. `cell_mass` must be the mass of the cell of the simulations that gave the inputs.
 - Widom insertion: 298 K, 100,000 cycles.
 - Saturation GCMC: 273 K, 100 bar, 10,000 initialization and 20,000 production cycles, fugacity coefficient of one.
 - Software: RASPA 2.
@@ -68,10 +68,10 @@ A CSV file with one row per MOF. Columns:
 | --- | --- |
 | `name` | optional label |
 | `cell_mass` | all models |
-| `<gas>_henry` (or `<gas>_lnk0`), `<gas>_u_widom` | all models, for each gas that is predicted |
+| `<gas>_henry` (or `<gas>_lnk0`), `<gas>_u_widom` | all models, for each gas that is predicted; `kx-extended` and `widom-only` need the three gases |
 | `<gas>_n_sat` (or `<gas>_n_max`), `<gas>_u_sat` | `kx`, `kx-extended` |
-| `pld`, `lcd`, `asa`, `void_fraction`, `density` | `kx-extended`, `kx-geometry` |
+| `pld`, `lcd`, `asa`, `void_fraction`, `density` | `kx-extended`, `widom-only` |
 
-`<gas>` is `CO2`, `CH4`, or `N2`. The model `kx-extended` needs the columns of the three gases. An empty `<gas>_u_sat` cell is allowed when the cell holds fewer than one molecule at saturation. `examples/example_inputs.csv` is an example.
+`<gas>` is `CO2`, `CH4`, or `N2`. The models `kx-extended` and `widom-only` need the columns of the three gases; `widom-only` needs no saturation columns. An empty `<gas>_u_sat` cell is allowed when the cell holds fewer than one molecule at saturation. `examples/example_inputs.csv` is an example.
 
 The output has one row per MOF, gas, temperature, and pressure, with the uptake in mol/kg, the probability of the largest macrostate, and the distance to the training data.

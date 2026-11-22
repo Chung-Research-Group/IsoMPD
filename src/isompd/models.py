@@ -7,12 +7,18 @@ Three models are distributed, each trained separately for CO2, CH4, and N2:
     dilution from a Widom insertion, and the saturation loading and the energy per molecule at
     saturation from one GCMC simulation (4 inputs).
 ``kx-extended``
-    The extended K(x) model. The four inputs of each of the three gases, five geometric descriptors,
-    and the mass of the simulation cell (18 inputs). It needs the simulations of the three gases.
-``kx-geometry``
-    The Widom-only route. The saturation loading is predicted from the geometric descriptors, the cell
-    mass, and the Widom results, so that no saturation simulation is needed (8 inputs). Less accurate;
-    meant for a first ranking.
+    The extended K(x) model. The four inputs of each of the three gases and five geometric
+    descriptors (17 inputs). It needs the simulations of the three gases.
+``widom-only``
+    The Widom-only model. The Henry coefficients and Widom energies of the three gases and five
+    geometric descriptors (11 inputs); no saturation simulation is needed. A first stage predicts
+    the saturation loading and the saturation energy of each gas, and the K(x) regressors take the
+    predicted values. Less accurate; meant for a first ranking.
+
+K(0) and N_max are quantities of the simulation cell. They enter the regressors per mass of the cell,
+ln[K(0)/M] and ln(N_max/M), so that no input of a model depends on the size of the simulation cell.
+The cell mass M is needed only to convert between the Henry coefficient and K(0) and between molecules
+per cell and mol/kg.
 
 Each model returns ln K at 13 fractional loadings above zero (relative to ln K(0), which is an input),
 the energy per molecule at 14 fractional loadings (relative to the Widom energy), and, for ``kx`` and
@@ -31,7 +37,7 @@ from . import core
 from .core import GASES, MPD
 from .trees import Ensemble
 
-MODELS = ("kx", "kx-extended", "kx-geometry")
+MODELS = ("kx", "kx-extended", "widom-only")
 GEOMETRY = ("pld", "lcd", "asa", "void_fraction", "density")
 GAS_INPUTS = ("henry", "u_widom", "n_sat", "u_sat")
 N_SAT_LIMIT = 200.0     # structures with a larger saturation loading were not part of the data set
@@ -46,55 +52,83 @@ def others(gas):
     return [g for g in GASES if g != gas]
 
 
+def _a(x):
+    return np.atleast_1d(np.asarray(x, float))
+
+
 # ------------------------------------------------------------------ input vectors (shared with training)
-def features_kx(lnk0, n_max, u_widom, u_sat=None):
-    """Inputs of the K(x) regressors: ln K(0), ln N_max, their difference, U_W and, if given, U_sat."""
-    lnk0, n_max, u_widom = (np.atleast_1d(np.asarray(a, float)) for a in (lnk0, n_max, u_widom))
+def features_kx(lnk0, n_max, u_widom, cell_mass, u_sat=None):
+    """Inputs of the K(x) regressors: ln[K(0)/M], ln(N_max/M), ln K(0) - ln N_max, U_W and, if given, U_sat.
+
+    lnk0 and n_max are the values of the simulation cell; M is the cell mass in kg/mol.
+    """
+    lnk0, n_max, u_widom, lnm = _a(lnk0), _a(n_max), _a(u_widom), np.log(_a(cell_mass))
     lnn = np.log(n_max)
-    cols = [lnk0, lnn, lnk0 - lnn, u_widom]
+    cols = [lnk0 - lnm, lnn - lnm, lnk0 - lnn, u_widom]
     if u_sat is not None:
-        cols.append(np.atleast_1d(np.asarray(u_sat, float)))
+        cols.append(_a(u_sat))
     return np.column_stack(cols)
-
-
-def features_geometry(geometry, cell_mass):
-    """PLD, LCD, ASA, void fraction, density, and ln of the cell mass."""
-    geometry = np.atleast_2d(np.asarray(geometry, float))
-    return np.column_stack([geometry, np.log(np.atleast_1d(np.asarray(cell_mass, float)))])
 
 
 def features_extended(gas, lnk0, n_max, u_widom, u_sat, geometry, cell_mass):
     """Inputs of the extended model. lnk0, n_max, u_widom, u_sat: dicts with one array per gas."""
     o = others(gas)
-    cross = np.column_stack([np.atleast_1d(np.asarray(lnk0[h], float)) for h in o]
-                            + [np.atleast_1d(np.asarray(u_widom[h], float)) for h in o]
-                            + [np.log(np.atleast_1d(np.asarray(n_max[h], float))) for h in o]
-                            + [np.atleast_1d(np.asarray(u_sat[h], float)) for h in o])
-    return np.column_stack([features_kx(lnk0[gas], n_max[gas], u_widom[gas], u_sat[gas]),
-                            features_geometry(geometry, cell_mass), cross])
+    lnm = np.log(_a(cell_mass))
+    cross = np.column_stack([_a(lnk0[h]) - lnm for h in o] + [_a(u_widom[h]) for h in o]
+                            + [np.log(_a(n_max[h])) - lnm for h in o] + [_a(u_sat[h]) for h in o])
+    return np.column_stack([features_kx(lnk0[gas], n_max[gas], u_widom[gas], cell_mass, u_sat[gas]),
+                            np.atleast_2d(np.asarray(geometry, float)), cross])
 
 
-def features_nmax(geometry, cell_mass, lnk0, u_widom):
-    """Inputs of the regressor that predicts ln N_max without a saturation simulation."""
-    return np.column_stack([features_geometry(geometry, cell_mass),
-                            np.atleast_1d(np.asarray(lnk0, float)), np.atleast_1d(np.asarray(u_widom, float))])
+def ln_pore_volume(geometry):
+    """ln of the pore volume per mass, ln(void fraction / density)."""
+    geometry = np.atleast_2d(np.asarray(geometry, float))
+    return np.log(geometry[:, GEOMETRY.index("void_fraction")]) - np.log(geometry[:, GEOMETRY.index("density")])
 
 
-def domain_kx(lnk0, n_max, u_widom, u_sat):
+def ln_pore_volume_cell(geometry, cell_mass):
+    """ln of the pore volume of the simulation cell, up to a constant: ln(void fraction) + ln M - ln(density).
+
+    The order of the operations is that of the training code of the article. The Widom-only model was trained
+    on numbers computed in this order, and the packaged model reproduces the article to the last bit only with it.
+    """
+    geometry = np.atleast_2d(np.asarray(geometry, float))
+    return np.log(geometry[:, GEOMETRY.index("void_fraction")]) + np.log(_a(cell_mass)) - np.log(geometry[:, GEOMETRY.index("density")])
+
+
+def features_saturation(geometry, cell_mass, lnk0, u_widom):
+    """Inputs of the first stage of the Widom-only model, which predicts N_max of the three gases:
+    the geometric descriptors, ln of the pore volume per mass, and ln[K(0)/M] and U_W of the three gases.
+    The regressor of the saturation energy takes these inputs and the predicted ln(N_max / pore volume)."""
+    lnm = np.log(_a(cell_mass))
+    return np.column_stack([np.atleast_2d(np.asarray(geometry, float)), ln_pore_volume(geometry)]
+                           + [_a(lnk0[h]) - lnm for h in GASES] + [_a(u_widom[h]) for h in GASES])
+
+
+def features_widom_only(gas, lnk0, ln_n_max, u_widom, u_sat, geometry, cell_mass):
+    """Inputs of the K(x) regressors of the Widom-only model. ln_n_max and u_sat: predicted values (dicts)."""
+    o = others(gas)
+    lnm = np.log(_a(cell_mass))
+    cross = np.column_stack([_a(lnk0[h]) - lnm for h in o] + [_a(u_widom[h]) for h in o]
+                            + [_a(ln_n_max[h]) - lnm for h in o] + [_a(u_sat[h]) for h in o])
+    own = np.column_stack([_a(lnk0[gas]) - lnm, _a(ln_n_max[gas]) - lnm, _a(lnk0[gas]) - _a(ln_n_max[gas]), _a(u_widom[gas]), _a(u_sat[gas])])
+    return np.column_stack([own, np.atleast_2d(np.asarray(geometry, float)), ln_pore_volume_cell(geometry, cell_mass) - lnm, cross])
+
+
+def domain_kx(lnk0, n_max, u_widom, u_sat, cell_mass):
     """Input quantities of the K(x) model for the distance to the training set (U_sat -> U_W if undefined)."""
-    lnk0, n_max, u_widom, u_sat = (np.atleast_1d(np.asarray(a, float)) for a in (lnk0, n_max, u_widom, u_sat))
-    return np.column_stack([lnk0, u_widom, np.log(n_max), np.where(np.isfinite(u_sat), u_sat, u_widom)])
+    lnk0, n_max, u_widom, u_sat, lnm = _a(lnk0), _a(n_max), _a(u_widom), _a(u_sat), np.log(_a(cell_mass))
+    return np.column_stack([lnk0 - lnm, u_widom, np.log(n_max) - lnm, np.where(np.isfinite(u_sat), u_sat, u_widom)])
 
 
 def domain_extended(gas, lnk0, n_max, u_widom, u_sat, geometry, cell_mass):
     o = others(gas)
-    usd = {h: np.where(np.isfinite(np.atleast_1d(np.asarray(u_sat[h], float))), np.atleast_1d(np.asarray(u_sat[h], float)),
-                       np.atleast_1d(np.asarray(u_widom[h], float))) for h in o}
-    cross = np.column_stack([np.atleast_1d(np.asarray(lnk0[h], float)) for h in o]
-                            + [np.atleast_1d(np.asarray(u_widom[h], float)) for h in o]
-                            + [np.log(np.atleast_1d(np.asarray(n_max[h], float))) for h in o] + [usd[h] for h in o])
-    return np.column_stack([domain_kx(lnk0[gas], n_max[gas], u_widom[gas], u_sat[gas]),
-                            features_geometry(geometry, cell_mass), cross])
+    lnm = np.log(_a(cell_mass))
+    usd = {h: np.where(np.isfinite(_a(u_sat[h])), _a(u_sat[h]), _a(u_widom[h])) for h in o}
+    cross = np.column_stack([_a(lnk0[h]) - lnm for h in o] + [_a(u_widom[h]) for h in o]
+                            + [np.log(_a(n_max[h])) - lnm for h in o] + [usd[h] for h in o])
+    return np.column_stack([domain_kx(lnk0[gas], n_max[gas], u_widom[gas], u_sat[gas], cell_mass),
+                            np.atleast_2d(np.asarray(geometry, float)), cross])
 
 
 def knn_distance(a, b, k=5, skip_self=False):
@@ -119,7 +153,9 @@ class _Model:
         self.K = Ensemble.from_arrays(arrays, "K/")
         self.U = Ensemble.from_arrays(arrays, "U/")
         self.S = Ensemble.from_arrays(arrays, "S/") if "S/feature" in arrays else None
-        self.Nmax = Ensemble.from_arrays(arrays, "N/") if "N/feature" in arrays else None
+        # first stage of the Widom-only model: ln(N_max / pore volume) and U_sat - U_W of this gas
+        self.Nsat = Ensemble.from_arrays(arrays, "N/") if "N/feature" in arrays else None
+        self.Usat = Ensemble.from_arrays(arrays, "W/") if "W/feature" in arrays else None
         if "domain/train" in arrays:
             self.domain = dict(mean=arrays["domain/mean"], std=arrays["domain/std"],
                                train=arrays["domain/train"].astype(float), ref=self.meta["domain_reference"])
@@ -175,6 +211,8 @@ def _assemble(model, gas, Z, lnk0, n_states, u_widom, cell_mass, info, q_domain=
 
 def _gas_arrays(gas, henry, lnk0, u_widom, n_sat, n_max, u_sat, cell_mass, need_saturation=True):
     cell_mass = np.atleast_1d(np.asarray(cell_mass, float))
+    if np.any(~(cell_mass > 0)):
+        raise ValueError("cell_mass must be positive (kg per mole of simulation cells)")
     if (henry is None) == (lnk0 is None):
         raise ValueError("give either henry (mol/(kg Pa)) or lnk0")
     lnk0 = core.lnk0_from_henry(henry, cell_mass) if lnk0 is None else np.atleast_1d(np.asarray(lnk0, float))
@@ -205,7 +243,7 @@ def _gas_arrays(gas, henry, lnk0, u_widom, n_sat, n_max, u_sat, cell_mass, need_
         may_miss = below_one
     if np.any(~np.isfinite(us) & ~may_miss):
         raise ValueError(f"{gas}: u_sat is required when the cell holds one molecule or more at saturation. "
-                         "Without a saturation simulation, use the model 'kx-geometry'.")
+                         "Without a saturation simulation, use the model 'widom-only'.")
     return lnk0, u_widom, n_max, us, cell_mass
 
 
@@ -235,9 +273,9 @@ def predict(gas, *, cell_mass, u_widom, henry=None, lnk0=None, n_sat=None, n_max
     """
     lnk0, u_widom, n_max, us, cell_mass = _gas_arrays(gas, henry, lnk0, u_widom, n_sat, n_max, u_sat, cell_mass)
     m = load_model("kx", gas)
-    Z = features_kx(lnk0, n_max, u_widom, us)
+    Z = features_kx(lnk0, n_max, u_widom, cell_mass, us)
     info = [dict(lnk0=float(lnk0[i]), u_widom=float(u_widom[i]), n_max=int(n_max[i]), u_sat=float(us[i])) for i in range(len(Z))]
-    out = _assemble(m, gas, Z, lnk0, np.maximum(3, n_max + 1), u_widom, cell_mass, info, domain_kx(lnk0, n_max, u_widom, us))
+    out = _assemble(m, gas, Z, lnk0, np.maximum(3, n_max + 1), u_widom, cell_mass, info, domain_kx(lnk0, n_max, u_widom, us, cell_mass))
     return out[0] if np.ndim(cell_mass) == 1 and len(out) == 1 else out
 
 
@@ -254,7 +292,7 @@ def _geometry_array(geometry):
 
 
 def predict_extended(inputs, geometry, cell_mass):
-    """MPDs of CO2, CH4, and N2 in one MOF from the extended K(x) model (18 inputs).
+    """MPDs of CO2, CH4, and N2 in one MOF from the extended K(x) model (17 inputs).
 
     Parameters
     ----------
@@ -292,18 +330,60 @@ def predict_extended(inputs, geometry, cell_mass):
     return out
 
 
-def predict_widom_only(gas, *, cell_mass, u_widom, geometry, henry=None, lnk0=None):
-    """MPD of one gas in one MOF without a saturation simulation (model ``kx-geometry``, 8 inputs).
+def predict_saturation(lnk0, u_widom, geometry, cell_mass):
+    """First stage of the Widom-only model: predicted ln N_max (per simulation cell) and U_sat of the three gases.
 
-    The saturation loading is predicted from the geometric descriptors, the cell mass, the Henry
-    coefficient, and the Widom energy. The errors are about twice those of :func:`predict`.
+    lnk0, u_widom: dicts with one array per gas. Returns two dicts with one array per gas.
     """
-    lnk0, u_widom, _, _, cell_mass = _gas_arrays(gas, henry, lnk0, u_widom, None, None, None, cell_mass, need_saturation=False)
+    cm = _a(cell_mass)
+    F = features_saturation(geometry, cm, lnk0, u_widom)
+    lnvp = ln_pore_volume_cell(geometry, cm)
+    ln_n, us = {}, {}
+    for g in GASES:
+        m = load_model("widom-only", g)
+        ln_n[g] = m.Nsat.predict(F)[:, 0] + lnvp                       # the regressor returns ln(N_max / pore volume of the cell)
+        us[g] = m.Usat.predict(np.column_stack([F, ln_n[g] - lnvp]))[:, 0] + _a(u_widom[g])
+    return ln_n, us
+
+
+def predict_widom_only(inputs, geometry, cell_mass):
+    """MPDs of CO2, CH4, and N2 in one MOF without a saturation simulation (model ``widom-only``, 11 inputs).
+
+    Parameters
+    ----------
+    inputs : dict
+        For each of "CO2", "CH4", "N2" a dict with ``henry`` (or ``lnk0``) and ``u_widom``.
+    geometry : dict
+        The five geometric descriptors, as for :func:`predict_extended`.
+    cell_mass : float
+        kg per mole of simulation cells (the cell of the Widom insertions).
+
+    The saturation loading and the saturation energy of each gas are predicted from the Widom results
+    of the three gases and the geometric descriptors; ``mpd.info`` reports the predicted values.
+
+    Returns
+    -------
+    dict of MPD, one per gas
+    """
+    missing = [g for g in GASES if g not in inputs]
+    if missing:
+        raise ValueError(f"the Widom-only model needs the Widom results of the three gases; missing: {', '.join(missing)}")
     geo = _geometry_array(geometry)
-    m = load_model("kx-geometry", gas)
-    n_est = np.exp(m.Nmax.predict(features_nmax(geo, cell_mass, lnk0, u_widom))[:, 0])
-    Z = features_kx(lnk0, n_est, u_widom)
-    n_states = np.maximum(3, np.rint(n_est).astype(int) + 1)
-    info = [dict(lnk0=float(lnk0[i]), u_widom=float(u_widom[i]), n_max_predicted=float(n_est[i])) for i in range(len(Z))]
-    out = _assemble(m, gas, Z, lnk0, n_states, u_widom, cell_mass, info)
-    return out[0] if len(out) == 1 else out
+    if np.any(~(geo[:, GEOMETRY.index("void_fraction")] > 0)) or np.any(~(geo[:, GEOMETRY.index("density")] > 0)):
+        raise ValueError("the Widom-only model needs a positive void fraction and density")
+    A = {g: _gas_arrays(g, inputs[g].get("henry"), inputs[g].get("lnk0"), inputs[g]["u_widom"], None, None, None, cell_mass, need_saturation=False)
+         for g in GASES}
+    lnk0 = {g: A[g][0] for g in GASES}
+    uw = {g: A[g][1] for g in GASES}
+    cm = A["CO2"][4]
+    ln_n, us = predict_saturation(lnk0, uw, geo, cm)
+    out = {}
+    for g in GASES:
+        m = load_model("widom-only", g)
+        Z = features_widom_only(g, lnk0, ln_n, uw, us, geo, cm)
+        n_est = np.exp(ln_n[g])
+        n_states = np.maximum(3, np.rint(n_est).astype(int) + 1)
+        info = [dict(lnk0=float(lnk0[g][i]), u_widom=float(uw[g][i]), n_max_predicted=float(n_est[i]), u_sat_predicted=float(us[g][i])) for i in range(len(Z))]
+        r = _assemble(m, g, Z, lnk0[g], n_states, uw[g], cm, info)
+        out[g] = r[0] if len(r) == 1 else r
+    return out

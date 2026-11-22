@@ -22,7 +22,7 @@ from isompd import cli, core
 
 HERE = Path(__file__).resolve().parent
 # Median RMSRE (%) at 298 K in Table 1 of the article: CO2, CH4, N2
-ARTICLE_298 = {"kx": (6.9, 4.7, 2.2), "kx-extended": (5.0, 4.0, 1.7), "kx-geometry": (12.3, 8.3, 4.5), "langmuir": (17.6, 12.2, 6.4)}
+ARTICLE_298 = {"kx": (6.7, 4.7, 2.3), "kx-extended": (5.2, 4.1, 1.9), "widom-only": (9.9, 8.1, 4.0), "langmuir": (17.6, 12.2, 6.4)}
 
 
 def main():
