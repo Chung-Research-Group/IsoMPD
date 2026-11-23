@@ -59,7 +59,7 @@ def main():
                 q[k, t] = ref.loading(T, PRESSURES)
         out[f"loading_{g}"] = q
     np.savez_compressed(a.out / "test_set_reference.npz", **out)
-    print(len(test), "test MOFs,", len(set(group[ids[i]] for i in test)), "parent groups")
+    print(len(test), "test MOFs,", len(set(group[ids[i]] for i in test)), "clusters")
 
 
 if __name__ == "__main__":

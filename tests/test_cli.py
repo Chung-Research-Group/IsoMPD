@@ -13,12 +13,12 @@ def test_predict_command(capsys):
               "--n-sat", "107.88", "--u-sat", "-4232.8", "-T", "298", "-P", "0.1", "1"])
     lines = [l for l in capsys.readouterr().out.splitlines() if l and not l.startswith("#")]
     assert lines[0] == "T_K,P_bar,uptake_mol_kg,edge_probability" and len(lines) == 3
-    assert np.isclose(float(lines[2].split(",")[2]), 4.174, atol=2e-3)
+    assert np.isclose(float(lines[2].split(",")[2]), 3.811, atol=2e-3)
 
 
 def test_batch_command(tmp_path):
     out = tmp_path / "isotherms.csv"
-    for model in ("kx", "kx-extended", "kx-geometry"):
+    for model in ("kx", "kx-extended", "widom-only"):
         cli.main(["batch", str(ROOT / "examples" / "example_inputs.csv"), "-o", str(out), "--model", model, "--gases", "CO2", "N2", "-T", "278", "318", "-P", "0.1", "1", "10"])
         with out.open() as fh:
             rows = list(csv.DictReader(fh))

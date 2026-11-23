@@ -57,9 +57,35 @@ def test_extended_and_widom_only(rows):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", isompd.ApplicabilityWarning)
         out = isompd.predict_extended(inputs, geometry, float(r["cell_mass"]))
-        w = isompd.predict_widom_only("N2", cell_mass=float(r["cell_mass"]), henry=float(r["N2_henry"]), u_widom=float(r["N2_u_widom"]), geometry=geometry)
+        widom = {g: dict(henry=inputs[g]["henry"], u_widom=inputs[g]["u_widom"]) for g in isompd.GASES}
+        w = isompd.predict_widom_only(widom, geometry, float(r["cell_mass"]))
     assert set(out) == set(isompd.GASES) and all(m.model == "kx-extended" for m in out.values())
-    assert w.model == "kx-geometry" and w.variance is None and "n_max_predicted" in w.info
+    assert set(w) == set(isompd.GASES)
+    for g in isompd.GASES:
+        assert w[g].model == "widom-only" and w[g].variance is None
+        assert np.isclose(w[g].info["n_max_predicted"], EXPECTED["widom_only_n_max_predicted"][g][1], rtol=1e-8)
+        # the predicted saturation loading lies within a factor of two of the simulated value for this MOF
+        assert 0.5 < w[g].info["n_max_predicted"] / int(r[f"{g}_n_max"]) < 2.0
+    with pytest.raises(ValueError):
+        isompd.predict_widom_only({"CO2": widom["CO2"]}, geometry, float(r["cell_mass"]))      # the three gases are needed
+
+
+def test_inputs_do_not_depend_on_the_simulation_cell(rows):
+    """K(0) and N_max enter per mass: a cell of twice the size gives the same regressor inputs."""
+    z1 = models.features_kx(1.0, 50, -2000.0, 10.0, -2100.0)
+    z2 = models.features_kx(1.0 + np.log(2.0), 100, -2000.0, 20.0, -2100.0)
+    assert np.allclose(z1, z2, rtol=0, atol=1e-12)
+    P = np.geomspace(0.05, 100.0, 30)
+    for g in isompd.GASES:
+        for r in rows:
+            kw = dict(henry=float(r[f"{g}_henry"]), u_widom=float(r[f"{g}_u_widom"]), u_sat=float(r[f"{g}_u_sat"]) if r[f"{g}_u_sat"] else None)
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", isompd.ApplicabilityWarning)
+                a = isompd.predict(g, cell_mass=float(r["cell_mass"]), n_max=int(r[f"{g}_n_max"]), **kw)
+                b = isompd.predict(g, cell_mass=2 * float(r["cell_mass"]), n_max=2 * int(r[f"{g}_n_max"]), **kw)
+            assert b.n_max == 2 * a.n_max and np.isclose(a.info["distance"], b.info["distance"], rtol=1e-9)
+            # same K(x) on twice the macrostates: the uptake per mass changes only through the discrete N
+            assert np.allclose(b.uptake(298.0, P), a.uptake(298.0, P), rtol=0.02)
 
 
 def test_input_checks():
@@ -85,8 +111,10 @@ def test_model_files():
     info = isompd.model_info()
     assert len(info) == 9
     for (name, gas), meta in info.items():
-        assert meta["model"] == name and meta["gas"] == gas and meta["n_training"] == 1653
+        assert meta["model"] == name and meta["gas"] == gas and meta["n_training"] == 1470
         m = models.load_model(name, gas)
         assert m.K.n_regressors == 13 and m.U.n_regressors == 14 and m.K.n_trees == 300
-        assert (m.S is not None) == (name != "kx-geometry") and (m.Nmax is not None) == (name == "kx-geometry")
+        assert (m.S is not None) == (name != "widom-only")
+        assert (m.Nsat is not None) == (m.Usat is not None) == (name == "widom-only")
+        assert meta["n_inputs"] == {"kx": 4, "kx-extended": 17, "widom-only": 11}[name]
     assert np.allclose(meta["nodes"], core.XN)
