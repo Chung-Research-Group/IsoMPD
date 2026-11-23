@@ -13,7 +13,7 @@ authors:
 repository-code: "https://github.com/mtap-research/IsoMPD"
 preferred-citation:
   type: unpublished
-  title: "Physics-Informed Machine Learning of Macrostate Probability Distributions for CO2, CH4, and N2 Adsorption in Metal-Organic Frameworks"
+  title: "IsoMPD: Predicting Macrostate Probability Distributions of CO2, CH4, and N2 Adsorption in Metal-Organic Frameworks"
   authors:
     - family-names: Siah
       given-names: Thong

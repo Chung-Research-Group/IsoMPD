@@ -151,7 +151,7 @@ docs/                inputs.md, process_simulators.md, model_card.md, logo/
 
 ## Citation
 
-Thong Siah, Muhammad Hassan, and Yongchul G. Chung, "Physics-Informed Machine Learning of Macrostate Probability Distributions for CO2, CH4, and N2 Adsorption in Metal-Organic Frameworks", manuscript in preparation (2026). See `CITATION.cff`.
+Thong Siah, Muhammad Hassan, and Yongchul G. Chung, "IsoMPD: Predicting Macrostate Probability Distributions of CO2, CH4, and N2 Adsorption in Metal-Organic Frameworks", manuscript in preparation (2026). See `CITATION.cff`.
 
 ## License
 
