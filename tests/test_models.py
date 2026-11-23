@@ -111,7 +111,7 @@ def test_model_files():
     info = isompd.model_info()
     assert len(info) == 9
     for (name, gas), meta in info.items():
-        assert meta["model"] == name and meta["gas"] == gas and meta["n_training"] == 1653
+        assert meta["model"] == name and meta["gas"] == gas and meta["n_training"] == 1470
         m = models.load_model(name, gas)
         assert m.K.n_regressors == 13 and m.U.n_regressors == 14 and m.K.n_trees == 300
         assert (m.S is not None) == (name != "widom-only")

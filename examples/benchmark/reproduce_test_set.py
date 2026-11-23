@@ -2,10 +2,10 @@
 
 usage: python examples/benchmark/reproduce_test_set.py
 
-For the 201 test MOFs (172 parent groups) the script predicts the MPDs with the three models and with
+For the 201 test MOFs (165 clusters of related structures) the script predicts the MPDs with the three models and with
 the Langmuir model, reweights them to 250, 298, and 350 K, and compares the isotherms between 0.05 and
 100 bar with those of the reference (TMMC) MPDs. The error of a MOF is the root-mean-square relative
-error (RMSRE); the table gives the median over the parent groups, as in the article.
+error (RMSRE); the table gives the median over the clusters, as in the article.
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from isompd import cli, core
 
 HERE = Path(__file__).resolve().parent
 # Median RMSRE (%) at 298 K in Table 1 of the article: CO2, CH4, N2
-ARTICLE_298 = {"kx": (6.7, 4.7, 2.3), "kx-extended": (5.2, 4.1, 1.9), "widom-only": (9.9, 8.1, 4.0), "langmuir": (17.6, 12.2, 6.4)}
+ARTICLE_298 = {"kx": (7.4, 5.5, 2.5), "kx-extended": (5.8, 4.4, 2.3), "widom-only": (10.6, 9.5, 4.9), "langmuir": (17.5, 12.5, 6.4)}
 
 
 def main():
@@ -42,7 +42,7 @@ def main():
                 for k, mpd in enumerate(res[g]):
                     err[groups[k]].append(core.rmsre(mpd.loading(float(T), P), ref[f"loading_{g}"][k, t]))
                 table[(model, g, float(T))] = float(np.median([np.mean(v) for v in err.values()]))
-    print(f"Median RMSRE (%) of the isotherms, 0.05 to 100 bar, {len(rows)} test MOFs in {len(set(groups))} parent groups\n")
+    print(f"Median RMSRE (%) of the isotherms, 0.05 to 100 bar, {len(rows)} test MOFs in {len(set(groups))} clusters\n")
     print(f"{'model':13s}" + "".join(f"{g + ' ' + format(T, '.0f') + ' K':>12s}" for g in core.GASES for T in TS))
     for model in pred:
         print(f"{model:13s}" + "".join(f"{table[(model, g, float(T))]:12.1f}" for g in core.GASES for T in TS))

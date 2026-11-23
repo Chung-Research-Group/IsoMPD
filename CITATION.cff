@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use IsoMPD, please cite the article below."
 title: "IsoMPD"
 type: software
-version: 0.3.0
+version: 0.4.0
 authors:
   - family-names: Siah
     given-names: Thong

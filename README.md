@@ -9,7 +9,7 @@ IsoMPD predicts the macrostate probability distribution (MPD) of CO2, CH4, or N2
 
 The package contains the trained models, the code that turns an MPD into isotherms, a fit of isotherm models with export to process simulators, a command-line tool for single MOFs and for tables of MOFs, and the script that trained the models. Predictions need only NumPy; the isotherm-model fit also needs SciPy.
 
-> **Status.** Version 0.3.0. The article that describes the models is in preparation. The errors quoted below are those of the article for its test set and are reproduced by `examples/benchmark/reproduce_test_set.py`.
+> **Status.** Version 0.4.0. The article that describes the models is in preparation. The errors quoted below are those of the article for its test set and are reproduced by `examples/benchmark/reproduce_test_set.py`.
 
 ## Installation
 
@@ -33,8 +33,8 @@ mpd = isompd.predict(
     cell_mass=16.89791,   # mass of the simulation cell, kg/mol
 )
 
-mpd.uptake(298.0, [0.1, 1.0, 10.0])    # mol/kg at 298 K: 2.585, 3.809, 5.112
-mpd.uptake(318.0, [0.1, 1.0, 10.0])    # mol/kg at 318 K: 1.687, 3.354, 4.605
+mpd.uptake(298.0, [0.1, 1.0, 10.0])    # mol/kg at 298 K: 2.574, 3.811, 4.868
+mpd.uptake(318.0, [0.1, 1.0, 10.0])    # mol/kg at 318 K: 1.713, 3.302, 4.485
 mpd.lnpi                               # ln Pi(N) at 298 K and 0.1 bar, N = 0 to N_max
 mpd.energy                             # mean energy of macrostate N relative to N = 0, K
 ```
@@ -81,7 +81,7 @@ The models learned from simulations with one set of settings (force field, cutof
 
 ## Models
 
-Each model is trained separately for CO2, CH4, and N2 on the reference MPDs of 1,653 MOFs from transition-matrix Monte Carlo.
+Each model is trained separately for CO2, CH4, and N2 on the reference MPDs of 1,470 MOFs from transition-matrix Monte Carlo.
 
 | Model | Function | Inputs | Simulations for a new MOF |
 | --- | --- | --- | --- |
@@ -89,14 +89,14 @@ Each model is trained separately for CO2, CH4, and N2 on the reference MPDs of 1
 | `kx-extended` | `isompd.predict_extended` | 17: the four inputs of each of the three gases and five geometric descriptors | the same for the three gases |
 | `widom-only` | `isompd.predict_widom_only` | 11: Henry coefficient and Widom energy of each of the three gases and five geometric descriptors | Widom insertions of the three gases only |
 
-Median root-mean-square relative error (RMSRE, %) of the isotherms between 0.05 and 100 bar against the isotherms of the reference MPDs, for 201 test MOFs in 172 parent groups (output of `examples/benchmark/reproduce_test_set.py`):
+Median root-mean-square relative error (RMSRE, %) of the isotherms between 0.05 and 100 bar against the isotherms of the reference MPDs, for 201 test MOFs in 165 clusters of related structures (output of `examples/benchmark/reproduce_test_set.py`):
 
 | Model | CO2, 250 K | 298 K | 350 K | CH4, 250 K | 298 K | 350 K | N2, 250 K | 298 K | 350 K |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `kx` | 5.9 | 6.7 | 6.5 | 4.8 | 4.7 | 4.3 | 2.5 | 2.3 | 2.1 |
-| `kx-extended` | 4.4 | 5.2 | 5.0 | 4.4 | 4.1 | 3.7 | 2.1 | 1.9 | 1.7 |
-| `widom-only` | 9.9 | 9.9 | 7.6 | 10.5 | 8.1 | 6.5 | 5.2 | 4.0 | 2.9 |
-| Langmuir model, same $K_\mathrm{H}$ and $N_\mathrm{sat}$ | 14.3 | 17.6 | 20.2 | 12.1 | 12.2 | 12.8 | 6.8 | 6.4 | 6.3 |
+| `kx` | 6.2 | 7.4 | 7.1 | 5.9 | 5.5 | 5.3 | 2.9 | 2.5 | 2.2 |
+| `kx-extended` | 5.0 | 5.8 | 5.6 | 4.5 | 4.4 | 3.9 | 2.5 | 2.3 | 2.0 |
+| `widom-only` | 11.9 | 10.6 | 8.7 | 11.9 | 9.5 | 7.0 | 6.7 | 4.9 | 3.3 |
+| Langmuir model, same $K_\mathrm{H}$ and $N_\mathrm{sat}$ | 14.7 | 17.5 | 20.0 | 12.4 | 12.5 | 13.0 | 6.9 | 6.4 | 6.3 |
 
 Which model to use:
 
