@@ -9,7 +9,7 @@ IsoMPD predicts the macrostate probability distribution (MPD) of CO2, CH4, or N2
 
 The package contains the trained models, the code that turns an MPD into isotherms, a fit of isotherm models with export to process simulators, a command-line tool for single MOFs and for tables of MOFs, and the script that trained the models. Predictions need only NumPy; the isotherm-model fit also needs SciPy.
 
-> **Status.** Version 0.4.0. The article that describes the models is in preparation. The errors quoted below are those of the article for its test set and are reproduced by `examples/benchmark/reproduce_test_set.py`.
+> **Status.** Version 0.5.0. The article that describes the models is in preparation. The errors quoted below are those of the article for its test set and are reproduced by `examples/benchmark/reproduce_test_set.py`.
 
 ## Installation
 
@@ -33,8 +33,8 @@ mpd = isompd.predict(
     cell_mass=16.89791,   # mass of the simulation cell, kg/mol
 )
 
-mpd.uptake(298.0, [0.1, 1.0, 10.0])    # mol/kg at 298 K: 2.574, 3.811, 4.868
-mpd.uptake(318.0, [0.1, 1.0, 10.0])    # mol/kg at 318 K: 1.713, 3.302, 4.485
+mpd.uptake(298.0, [0.1, 1.0, 10.0])    # mol/kg at 298 K: 2.703, 3.938, 4.944
+mpd.uptake(318.0, [0.1, 1.0, 10.0])    # mol/kg at 318 K: 1.737, 3.429, 4.584
 mpd.lnpi                               # ln Pi(N) at 298 K and 0.1 bar, N = 0 to N_max
 mpd.energy                             # mean energy of macrostate N relative to N = 0, K
 ```
@@ -93,10 +93,10 @@ Median root-mean-square relative error (RMSRE, %) of the isotherms between 0.05 
 
 | Model | CO2, 250 K | 298 K | 350 K | CH4, 250 K | 298 K | 350 K | N2, 250 K | 298 K | 350 K |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `kx` | 6.2 | 7.4 | 7.1 | 5.9 | 5.5 | 5.3 | 2.9 | 2.5 | 2.2 |
-| `kx-extended` | 5.0 | 5.8 | 5.6 | 4.5 | 4.4 | 3.9 | 2.5 | 2.3 | 2.0 |
-| `widom-only` | 11.9 | 10.6 | 8.7 | 11.9 | 9.5 | 7.0 | 6.7 | 4.9 | 3.3 |
-| Langmuir model, same $K_\mathrm{H}$ and $N_\mathrm{sat}$ | 14.7 | 17.5 | 20.0 | 12.4 | 12.5 | 13.0 | 6.9 | 6.4 | 6.3 |
+| `kx` | 6.3 | 6.9 | 7.0 | 5.9 | 5.6 | 5.1 | 2.9 | 2.6 | 2.3 |
+| `kx-extended` | 5.3 | 5.7 | 5.4 | 5.1 | 4.9 | 4.5 | 2.5 | 2.2 | 2.0 |
+| `widom-only` | 11.5 | 10.1 | 8.2 | 11.4 | 9.3 | 7.2 | 7.0 | 5.1 | 3.5 |
+| Langmuir model, same $K_\mathrm{H}$ and $N_\mathrm{sat}$ | 14.7 | 17.3 | 20.0 | 12.4 | 12.5 | 13.0 | 6.9 | 6.8 | 6.3 |
 
 Which model to use:
 
