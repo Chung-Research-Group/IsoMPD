@@ -13,7 +13,7 @@ def test_predict_command(capsys):
               "--n-sat", "107.88", "--u-sat", "-4232.8", "-T", "298", "-P", "0.1", "1"])
     lines = [l for l in capsys.readouterr().out.splitlines() if l and not l.startswith("#")]
     assert lines[0] == "T_K,P_bar,uptake_mol_kg,edge_probability" and len(lines) == 3
-    assert np.isclose(float(lines[2].split(",")[2]), 3.811, atol=2e-3)
+    assert np.isclose(float(lines[2].split(",")[2]), 3.938, atol=2e-3)
 
 
 def test_batch_command(tmp_path):

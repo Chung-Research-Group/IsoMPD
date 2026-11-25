@@ -9,7 +9,7 @@ First-stage screening of MOFs for separations of CO2, CH4, and N2 when isotherms
 ## Training data
 
 - 2,064 MOFs of the CoRE MOF 2024 database (all solvent removed) that passed four validity checks, have no open metal sites, and have a saturation loading below 200 molecules per simulation cell for each gas. Structures with an element for which the force field has no parameters were removed.
-- Reference MPDs of CO2, CH4, and N2 at 298 K and 0.1 bar from transition-matrix Monte Carlo at every fourth macrostate, with K(0) from a Widom insertion. For four benchmark MOFs, the isotherms of the reference MPDs agree with GCMC at 278, 298, and 318 K with a median RMSRE of 1.5%.
+- Reference MPDs of CO2, CH4, and N2 at 298 K and 0.1 bar from transition-matrix Monte Carlo at every fourth macrostate, with K(0) from a Widom insertion with 100,000 cycles. The inputs of the models (Henry coefficient and Widom energy) come from Widom insertions with 10,000 cycles, for the training MOFs as for a new MOF. For four benchmark MOFs, the isotherms of the reference MPDs agree with GCMC at 278, 298, and 318 K with a median RMSRE of 1.5%.
 - Related structures are joined into clusters (same parent group, or nearly equal pore geometry). The split has 1,470 training, 182 validation, and 206 test MOFs; 206 training and validation structures that share a cluster with a test structure are not used. The models were trained on the training set only. The article evaluates 201 of the test MOFs in 165 clusters.
 
 ## Inputs and outputs
@@ -20,18 +20,18 @@ Inputs: see [inputs.md](inputs.md). K(0) and N_max enter the regressors per mass
 
 | Model | Median RMSRE (%) CO2 / CH4 / N2 | 90th percentile (%) | Mean absolute error (mol/kg) |
 | --- | --- | --- | --- |
-| `kx` | 7.4 / 5.5 / 2.5 | 17.4 / 14.1 / 7.4 | 0.22 / 0.12 / 0.04 |
-| `kx-extended` | 5.8 / 4.4 / 2.3 | 12.7 / 10.8 / 5.9 | 0.16 / 0.09 / 0.03 |
-| `widom-only` | 10.6 / 9.5 / 4.9 | 26.8 / 24.0 / 13.2 | 0.38 / 0.23 / 0.08 |
-| Langmuir model with the same Henry coefficient and saturation loading | 17.5 / 12.5 / 6.4 | 45.1 / 27.4 / 14.4 | 0.62 / 0.29 / 0.09 |
+| `kx` | 6.9 / 5.6 / 2.6 | 17.3 / 14.4 / 7.7 | 0.22 / 0.12 / 0.04 |
+| `kx-extended` | 5.7 / 4.9 / 2.2 | 13.1 / 10.5 / 6.1 | 0.16 / 0.09 / 0.03 |
+| `widom-only` | 10.1 / 9.3 / 5.1 | 29.0 / 25.1 / 14.0 | 0.37 / 0.23 / 0.08 |
+| Langmuir model with the same Henry coefficient and saturation loading | 17.3 / 12.5 / 6.8 | 44.7 / 27.2 / 14.4 | 0.62 / 0.29 / 0.09 |
 
-In a five-fold cross-validation over the 2,064 MOFs, grouped by cluster, the median RMSREs at 298 K are 7.9 / 5.5 / 2.5 for `kx` and 6.4 / 4.7 / 2.2 for `kx-extended`.
+In a five-fold cross-validation over the 2,064 MOFs, grouped by cluster, the median RMSREs at 298 K are 8.1 / 5.7 / 2.6 for `kx` and 6.4 / 4.8 / 2.3 for `kx-extended`. For CO2, the test set is a favorable draw (its median lies below the central 95% of random test sets drawn from the cross-validation), so the cross-validation is the better estimate of the error for a new MOF.
 
-Two of the 201 predicted CO2 MPDs and one N2 MPD of `kx` (three CO2 MPDs and one CH4 MPD of `kx-extended`) give an isotherm with a spurious step in the evaluation window.
+Four of the 201 predicted CO2 MPDs, four CH4 MPDs, and one N2 MPD of `kx` (five CO2 MPDs and one CH4 MPD of `kx-extended`) give an isotherm with a spurious step in the evaluation window.
 
-With a simulation cell of twice the size, the isotherms predicted by `kx` change by a median of 0.3% (CO2), 0.4% (CH4), and 0.3% (N2); with a cell of half the size, by 0.8%, 0.8%, and 0.6%.
+With a simulation cell of twice the size, the isotherms predicted by `kx` change by a median of 0.4% (CO2), 0.4% (CH4), and 0.3% (N2); with a cell of half the size, by 0.8%, 0.8%, and 0.6%.
 
-`widom-only`: the first stage predicts the saturation loading and the saturation energy from the Widom results of the three gases and the five geometric descriptors. The loss of accuracy relative to `kx` grows with the pressure: on the test set, the median paired difference of the absolute error of the uptake is at most 0.4 percentage points below 1 bar and 3.3 to 6.5 percentage points at and above 10 bar.
+`widom-only`: the first stage predicts the saturation loading and the saturation energy from the Widom results of the three gases and the five geometric descriptors. The loss of accuracy relative to `kx` grows with the pressure: on the test set, the median paired difference of the absolute error of the uptake is at most 0.5 percentage points below 1 bar and 4.1 to 6.5 percentage points at and above 10 bar.
 
 ## Other temperatures
 
@@ -48,10 +48,10 @@ For the test MOFs, `kx` ranks the CO2 working capacities (1 to 0.1 bar and 5 to 
 - The models reproduce the reference simulations: generic force field, rigid frameworks, no open metal sites, only elements for which the force field has parameters, saturation loading below 200 molecules per simulation cell.
 - Single components. Mixture adsorption must be estimated with a mixing rule or computed from multicomponent MPDs.
 - The MPD ends at N_max = floor(1.1 N_sat), with N_sat from a simulation at 273 K and 100 bar. At 250 K, the isotherms are reliable up to approximately 10 bar. Use `MPD.edge_probability` to check a state point.
-- The models are specific to the gas. A model trained on two of the gases predicts the third with 1.5 to 2.3 times the error of the model trained on that gas, so a new adsorbate needs reference MPDs of its own.
-- The distance to the training data is a weak indicator of the error. For CO2, the median RMSRE of `kx` is 7.3% in the nearest quartile of the test MOFs and 10.2% in the farthest, and the errors do not grow steadily from quartile to quartile. The test set does not reach far beyond the training data, so the errors for structures that differ strongly from the CoRE MOF 2024 structures, such as hypothetical MOFs, are not known.
+- The models are specific to the gas. A model trained on two of the gases predicts the third with 1.3 to 2.1 times the error of the model trained on that gas, so a new adsorbate needs reference MPDs of its own.
+- The distance to the training data is a weak indicator of the error. For CO2, the median RMSRE of `kx` is 7.0% in the nearest quartile of the test MOFs and 9.0% in the farthest, and the errors do not grow steadily from quartile to quartile. The test set does not reach far beyond the training data, so the errors for structures that differ strongly from the CoRE MOF 2024 structures, such as hypothetical MOFs, are not known.
 - Frameworks with a small number of strong adsorption sites per simulation cell have K(N) that changes fast at low loading. The reference data sample every fourth macrostate and are less reliable for such frameworks.
-- The accuracy of GCMC at a few pressures followed by an isotherm-model fit has not been compared with that of the models. By cost, the inputs of `kx` correspond to GCMC at approximately six pressures at one temperature, and GCMC at eight pressures costs 10.6 core-hours per MOF for the three gases (estimate from four benchmark MOFs).
+- For a single MOF, GCMC followed by an isotherm-model fit is more accurate than the models. For 20 test MOFs, a fit to GCMC at eight pressures and three temperatures, tested out of sample, has median errors of 4.4% (CO2), 3.6% (CH4), and 1.9% (N2) against GCMC, compared with 7.2%, 6.4%, and 4.3% for `kx`. This GCMC route costs approximately eight times as much as the inputs of `kx` (estimate from four benchmark MOFs).
 
 ## Distance to the training data
 
@@ -59,7 +59,7 @@ For `kx` and `kx-extended`, `mpd.info["distance"]` is the mean Euclidean distanc
 
 ## Cost of the inputs
 
-In the article, the inputs of `kx` cost 8.4 core-hours per MOF for the three gases (3.3 for the saturation GCMC simulations and 5.1 for the Widom insertions at 100,000 cycles), against 262 core-hours for the reference MPDs. A prediction takes approximately 8 ms per MOF for the three gases on one core with this package.
+In the article, the inputs of `kx` cost 3.8 core-hours per MOF for the three gases (3.3 for the saturation GCMC simulations and 0.5 for the Widom insertions with 10,000 cycles, the three gases in one simulation), against 262 core-hours for the reference MPDs. A prediction takes approximately 8 ms per MOF for the three gases on one core with this package.
 
 ## Model files
 

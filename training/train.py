@@ -75,7 +75,10 @@ def load(D):
                     K=np.array([core.lnk_nodes(lnpi[i, :n[i]]) for i in range(len(ids))]),
                     U=np.array([core.energy_nodes(en[i, :n[i]]) for i in range(len(ids))]),
                     S=np.array([core.variance_nodes(var[i, :n[i]]) for i in range(len(ids))]))
-        assert np.allclose(L[g]["K"][:, 0], L[g]["lnk0"], atol=1e-9), "the first step of the MPDs must be the Widom K(0)"
+        # The inputs K(0) and U_W come from the Widom insertions with 10,000 cycles (lnK0, energy_K). The first step of the reference MPDs is the
+        # Henry coefficient of the insertions with 100,000 cycles (lnK0_100k), which the record holds next to them.
+        ref0 = W["lnK0_100k"].astype(float) if "lnK0_100k" in W.files else L[g]["lnk0"]
+        assert np.allclose(L[g]["K"][:, 0], ref0, atol=1e-9), "the first step of the MPDs must be the Widom K(0) of the insertions with 100,000 cycles"
     assert all(L[g]["ids"] == L["CO2"]["ids"] for g in core.GASES)
     return L
 

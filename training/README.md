@@ -6,6 +6,7 @@
 pip install ".[train]"
 python training/train.py --data-root /path/to/data --out src/isompd/data/models
 python training/make_benchmark.py --data-root /path/to/data --out examples/benchmark
+python training/make_expected.py        # values that tests/test_models.py compares with the model files
 ```
 
 Training takes approximately 3 minutes on two cores.
@@ -21,7 +22,8 @@ ml_package/data/<gas>/feature_values.npz            descriptors (PLD, LCD, ASA, 
 ml_package/data/<gas>/mpd_values.npz                ln Pi(N) at 298 K and 0.1 bar
 ml_package/data/<gas>/mpd_masks.npz                 valid macrostates
 ml_package/data/<gas>/mof_ids.csv                   identifiers and split (train, val, test)
-ml_package/data/widom_<gas>.npz                     ln K(0) and U_W
+ml_package/data/widom_<gas>.npz                     ln K(0) and U_W: lnK0, energy_K from the insertions with 10,000 cycles (inputs of the models);
+                                                    lnK0_100k from the insertions with 100,000 cycles (first step of the reference MPDs)
 ml_package/data/saturation_energy_<gas>.npz         U_sat
 ml_package/data/reweighting_energy_<gas>.npz        macrostate energies
 ml_package/data/reweighting_variance_<gas>.npz      variances of the macrostate energies

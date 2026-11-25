@@ -40,7 +40,7 @@ The models reproduce simulations with the settings below. Inputs from other sett
 - Framework charges: PACMAN charges of the CoRE MOF 2024 structure files. Ewald summation.
 - Adsorbates: TraPPE CO2; N2 with Lennard-Jones sites of 36.0 K and 3.31 angstrom on the atoms and charges of -0.4048 e on the atoms and +0.8096 e at the center of mass; CH4 as one Lennard-Jones site of 158.5 K and 3.72 angstrom. All rigid.
 - Simulation cell: a supercell that spans at least twice the cutoff in each direction. The saturation loading and K(0) refer to this cell and enter the models per mass of the cell, so that the predictions do not depend on its size. `cell_mass` must be the mass of the cell of the simulations that gave the inputs.
-- Widom insertion: 298 K, 100,000 cycles.
+- Widom insertion: 298 K, 10,000 cycles, with the three gases in one simulation. The models were trained with inputs from insertions of this length; the reference MPDs take K(0) from insertions with 100,000 cycles.
 - Saturation GCMC: 273 K, 100 bar, 10,000 initialization and 20,000 production cycles, fugacity coefficient of one.
 - Software: RASPA 2.
 
