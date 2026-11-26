@@ -39,8 +39,8 @@ mpd = isompd.predict("CO2", henry=1.07089e-3,   # mol/(kg Pa), Widom insertion a
                      u_sat=-4232.8,             # K, same GCMC simulation
                      cell_mass=16.89791)        # kg/mol, mass of the simulation cell
 
-mpd.uptake(298.0, [0.1, 1.0, 10.0])   # mol/kg: 2.703, 3.938, 4.944
-mpd.uptake(318.0, [0.1, 1.0, 10.0])   # mol/kg: 1.737, 3.429, 4.584
+mpd.uptake(298.0, [0.1, 1.0, 10.0])   # mol/kg: 2.768, 4.237, 5.295
+mpd.uptake(318.0, [0.1, 1.0, 10.0])   # mol/kg: 1.988, 3.737, 4.923
 ```
 
 For a table of MOFs (columns in [docs/inputs.md](docs/inputs.md)):
@@ -49,9 +49,11 @@ For a table of MOFs (columns in [docs/inputs.md](docs/inputs.md)):
 isompd batch examples/example_inputs.csv --model kx -T 278 298 318 -P 0.1 1 10 -o isotherms.csv
 ```
 
+The functions and the commands `predict`, `batch`, and `fit` use the models trained on all 2,064 MOFs. Add `model_set="article"` (Python) or `--model-set article` (command line) for the models of the article.
+
 ## Example: screening for a vacuum-temperature swing
 
-[examples/screening_vtsa.py](examples/screening_vtsa.py) predicts the CO2 MPDs of the 201 test MOFs of the article and computes the working capacity of a cycle that adsorbs at 298 K and 1 bar and desorbs at 350 K and 0.1 bar. One MPD per MOF gives both temperatures. The script compares the result with the working capacity from the TMMC MPDs:
+[examples/screening_vtsa.py](examples/screening_vtsa.py) predicts the CO2 MPDs of the 201 test MOFs of the article with the models of the article, which were trained without these MOFs, and computes the working capacity of a cycle that adsorbs at 298 K and 1 bar and desorbs at 350 K and 0.1 bar. One MPD per MOF gives both temperatures. The script compares the result with the working capacity from the TMMC MPDs:
 
 ```
 $ python examples/screening_vtsa.py
@@ -64,16 +66,19 @@ CO2 working capacity, 298 K and 1 bar to 350 K and 0.1 bar
 
 ## Models
 
-All models were trained for each gas on the TMMC MPDs of 1,470 MOFs of the CoRE MOF 2024 database.
+Each model is trained for each gas on TMMC MPDs of MOFs of the CoRE MOF 2024 database. Two sets of trained models are distributed, with the same settings:
 
-| Model | Function | Inputs | Median error at 298 K, % (CO2 / CH4 / N2) |
-| --- | --- | --- | --- |
-| `kx-extended` | `isompd.predict_extended` | the four inputs of each of the three gases and five geometric descriptors | 5.7 / 4.9 / 2.2 |
-| `kx` | `isompd.predict` | the four inputs of one gas | 6.9 / 5.6 / 2.6 |
-| `widom-only` | `isompd.predict_widom_only` | Widom results of the three gases and five geometric descriptors (no GCMC) | 10.1 / 9.3 / 5.1 |
-| Langmuir model (for comparison) | `isompd.langmuir_mpd` | Henry coefficient and saturation loading | 17.3 / 12.5 / 6.8 |
+- `model_set="full"` (default): trained on all 2,064 MOFs of the data set. Use these models for new MOFs.
+- `model_set="article"`: trained on the 1,470 training MOFs of the article. They give the test-set results of the article and are used by `examples/benchmark/reproduce_test_set.py` and the screening example.
 
-The error is the median root-mean-square relative error of the isotherms between 0.05 and 100 bar against TMMC, for 201 test MOFs. `examples/benchmark/reproduce_test_set.py` reproduces these values. Errors at other temperatures are in [docs/model_card.md](docs/model_card.md).
+| Model | Function | Inputs | Median error at 298 K, % (CO2 / CH4 / N2): cross-validation | test set |
+| --- | --- | --- | --- | --- |
+| `kx-extended` | `isompd.predict_extended` | the four inputs of each of the three gases and five geometric descriptors | 6.4 / 4.8 / 2.3 | 5.7 / 4.9 / 2.2 |
+| `kx` | `isompd.predict` | the four inputs of one gas | 8.1 / 5.7 / 2.6 | 6.9 / 5.6 / 2.6 |
+| `widom-only` | `isompd.predict_widom_only` | Widom results of the three gases and five geometric descriptors (no GCMC) | 11.2 / 8.9 / 4.8 | 10.1 / 9.3 / 5.1 |
+| Langmuir model (for comparison) | `isompd.langmuir_mpd` | Henry coefficient and saturation loading | 20.0 / 12.0 / 6.6 | 17.3 / 12.5 / 6.8 |
+
+The error is the median root-mean-square relative error of the isotherms between 0.05 and 100 bar against TMMC. Cross-validation: five folds over the clusters of related structures of the 2,064 MOFs (nested for `widom-only`); it estimates the error of the default models for a new MOF. Test set: 201 test MOFs with the models of the article; `examples/benchmark/reproduce_test_set.py` reproduces these values. Do not evaluate the default models on the test MOFs: they were part of its training data. Errors at other temperatures are in [docs/model_card.md](docs/model_card.md).
 
 ## Limits
 
@@ -90,7 +95,7 @@ The error is the median root-mean-square relative error of the isotherms between
 
 | Folder | Contents |
 | --- | --- |
-| `src/isompd/` | package and trained models (NumPy arrays, no pickle files) |
+| `src/isompd/` | package and the two sets of trained models, `full` and `article` (NumPy arrays, no pickle files) |
 | `examples/` | quick start, screening example, RASPA templates, test set of the article |
 | `docs/` | inputs, model card, process simulators, figures |
 | `training/` | script that trains the models (needs scikit-learn) |

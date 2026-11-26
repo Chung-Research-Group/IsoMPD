@@ -60,7 +60,7 @@ def example():
     rows = [r for r in cli.read_inputs(BENCH / "test_set_inputs.csv") if r["name"] == EXAMPLE]
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", isompd.ApplicabilityWarning)
-        mpd = cli.predict_table(rows, "kx-extended", gases=["CO2"])["CO2"][0]
+        mpd = cli.predict_table(rows, "kx-extended", gases=["CO2"], model_set="article")["CO2"][0]   # a test MOF: model trained without it
     ref = np.load(BENCH / "test_set_reference.npz")
     k = list(ref["names"]).index(EXAMPLE)
     tmmc = {float(T): ref["loading_CO2"][k, i] / float(rows[0]["cell_mass"]) for i, T in enumerate(ref["temperatures_K"])}
@@ -99,7 +99,7 @@ def workflow():
          "kx-extended and widom-only", ec=MUTED, ls=(0, (3, 2)))
     card(2.18, 0.99, 1.20, 1.71, "IsoMPD", ["gradient-boosted", "trees predict ln $K$", "and the energy at", "fractional loadings"],
          "8 ms per MOF", ec=BLUE, tcolor=BLUE, tsize=9.5)
-    bg.text(2.78, 0.68, "trained on TMMC MPDs\nof 1,470 MOFs\n(262 core-hours per MOF)", ha="center", va="top", color=MUTED,
+    bg.text(2.78, 0.68, "trained on TMMC MPDs\nof 2,064 MOFs\n(262 core-hours per MOF)", ha="center", va="top", color=MUTED,
             linespacing=1.4)
     arrow((2.78, 0.72), (2.78, 0.99), color=MUTED, ls=(0, (3, 2)))
     for y in (2.30, 1.39):
@@ -132,8 +132,8 @@ def workflow():
     handles = [Line2D([], [], color=INK, lw=1.1), Line2D([], [], ls="none", marker="o", ms=3.0, mfc="white", mec=INK, mew=0.7)]
     handles += [Line2D([], [], color=c, lw=1.6) for c in T_COLOR.values()]
     boxed(fig.legend(handles, ["IsoMPD", "TMMC"] + [f"{T:.0f} K" for T in T_COLOR], loc="center",
-                     bbox_to_anchor=(fx(5.29), fy(0.63)), ncol=5, handlelength=1.3, columnspacing=1.0))
-    bg.text(3.62, 0.40, f"Example: CO$_2$ in the test MOF {EXAMPLE}\nIsotherm models for process simulators: isompd fit",
+                     bbox_to_anchor=(fx(5.29), fy(0.71)), ncol=5, handlelength=1.3, columnspacing=1.0))
+    bg.text(3.62, 0.53, f"Example: CO$_2$ in the test MOF {EXAMPLE},\nmodel of the article (trained without this MOF)\nIsotherm models for process simulators: isompd fit",
             va="top", color=MUTED, linespacing=1.45)
     return fig
 

@@ -64,27 +64,29 @@ def _gas_columns(rows, gas, saturation=True):
     return {k: v for k, v in d.items() if v is not None}
 
 
-def predict_table(rows, model="kx", gases=core.GASES):
-    """MPDs for the rows of an input table. Returns {gas: [MPD, ...]} in the order of the rows."""
+def predict_table(rows, model="kx", gases=core.GASES, model_set=models.DEFAULT_MODEL_SET):
+    """MPDs for the rows of an input table. Returns {gas: [MPD, ...]} in the order of the rows.
+    model_set: "full" (trained on all 2,064 MOFs; default) or "article" (the 1,470 training MOFs of the article)."""
     cm = _column(rows, "cell_mass")
     if any(x is None for x in cm):
         raise ValueError("column cell_mass has empty cells")
     as_list = lambda r: r if isinstance(r, list) else [r]
     if model == "kx":
-        return {g: as_list(models.predict(g, cell_mass=cm, **_gas_columns(rows, g))) for g in gases}
+        return {g: as_list(models.predict(g, cell_mass=cm, model_set=model_set, **_gas_columns(rows, g))) for g in gases}
     geometry = {k: _column(rows, k) for k in models.GEOMETRY}
     if model == "kx-extended":
-        out = models.predict_extended({g: _gas_columns(rows, g) for g in core.GASES}, geometry, cm)
+        out = models.predict_extended({g: _gas_columns(rows, g) for g in core.GASES}, geometry, cm, model_set)
         return {g: as_list(out[g]) for g in gases}
     if model == "widom-only":
-        out = models.predict_widom_only({g: _gas_columns(rows, g, saturation=False) for g in core.GASES}, geometry, cm)
+        out = models.predict_widom_only({g: _gas_columns(rows, g, saturation=False) for g in core.GASES}, geometry, cm, model_set)
         return {g: as_list(out[g]) for g in gases}
     raise ValueError(f"unknown model {model!r}")
 
 
 def _cmd_predict(a):
-    mpd = models.predict(a.gas, cell_mass=a.cell_mass, henry=a.henry, lnk0=a.lnk0, u_widom=a.u_widom, n_sat=a.n_sat, n_max=a.n_max, u_sat=a.u_sat)
-    print(f"# IsoMPD {__version__}, model kx, {a.gas}; N_max = {mpd.n_max}; distance to the training data {mpd.info['distance']:.3f} "
+    mpd = models.predict(a.gas, cell_mass=a.cell_mass, henry=a.henry, lnk0=a.lnk0, u_widom=a.u_widom, n_sat=a.n_sat, n_max=a.n_max, u_sat=a.u_sat,
+                         model_set=a.model_set)
+    print(f"# IsoMPD {__version__}, model kx ({a.model_set}), {a.gas}; N_max = {mpd.n_max}; distance to the training data {mpd.info['distance']:.3f} "
           f"(training MOFs: median {mpd.info['distance_reference']['train_median']:.3f}, 99th percentile {mpd.info['distance_reference']['train_p99']:.3f})")
     print("T_K,P_bar,uptake_mol_kg,edge_probability")
     for T in a.temperature:
@@ -102,7 +104,7 @@ def _cmd_batch(a):
     names = [r.get("name", str(i)) for i, r in enumerate(rows)]
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", models.ApplicabilityWarning)     # reported per row in the output instead
-        res = predict_table(rows, a.model, a.gases)
+        res = predict_table(rows, a.model, a.gases, a.model_set)
     with (open(a.output, "w", newline="") if a.output else contextlib.nullcontext(sys.stdout)) as fh:
         w = csv.writer(fh)
         w.writerow(["name", "gas", "model", "T_K", "P_bar", "uptake_mol_kg", "edge_probability", "distance", "far_from_training_data"])
@@ -126,7 +128,7 @@ def _cmd_fit(a):
     names = [r.get("name", str(i)) for i, r in enumerate(rows)]
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", models.ApplicabilityWarning)
-        res = predict_table(rows, a.model, a.gases)
+        res = predict_table(rows, a.model, a.gases, a.model_set)
     head = ["name", "model", "n_sites", "qs1_mol_kg", "qs2_mol_kg"]
     for g in a.gases:
         head += [f"{g}_b1_per_bar", f"{g}_b2_per_bar", f"{g}_dH_kJ_mol", f"{g}_fit_deviation_pct"]
@@ -155,8 +157,9 @@ def _cmd_fit(a):
 
 
 def _cmd_models(a):
-    for (m, g), meta in models.model_info().items():
-        print(f"{m:12s} {g:4s} inputs: {meta['n_inputs']:2d}   training MOFs: {meta['n_training']}   trained: {meta['trained']}")
+    for ms in models.MODEL_SETS:
+        for (m, g), meta in models.model_info(model_set=ms).items():
+            print(f"{ms:8s} {m:12s} {g:4s} inputs: {meta['n_inputs']:2d}   training MOFs: {meta['n_training']}   trained: {meta['trained']}")
 
 
 def main(argv=None):
@@ -169,6 +172,10 @@ def main(argv=None):
         p.add_argument("-P", "--pressure", type=float, nargs="+", default=DEFAULT_P, help="pressures (fugacities) in bar")
         p.add_argument("--order", type=int, choices=(1, 2), default=1, help="order of the temperature extrapolation (2 uses the predicted energy variances)")
 
+    def model_set(p):
+        p.add_argument("--model-set", choices=models.MODEL_SETS, default=models.DEFAULT_MODEL_SET,
+                       help="full: trained on all 2,064 MOFs (default); article: trained on the 1,470 training MOFs of the article")
+
     p = sub.add_parser("predict", help="isotherms of one gas in one MOF from the K(x) model")
     p.add_argument("--gas", required=True, choices=core.GASES)
     p.add_argument("--cell-mass", type=float, required=True, help="kg per mole of simulation cells")
@@ -179,6 +186,7 @@ def main(argv=None):
     p.add_argument("--n-max", type=int, help="largest macrostate, alternative to --n-sat")
     p.add_argument("--u-sat", type=float, help="energy per molecule at saturation, K")
     p.add_argument("--mpd", help="write the MPD to this JSON file")
+    model_set(p)
     state(p)
     p.set_defaults(func=_cmd_predict)
 
@@ -187,6 +195,7 @@ def main(argv=None):
     p.add_argument("-o", "--output", help="CSV file to write (default: standard output)")
     p.add_argument("--model", choices=models.MODELS, default="kx")
     p.add_argument("--gases", nargs="+", choices=core.GASES, default=list(core.GASES))
+    model_set(p)
     state(p)
     p.set_defaults(func=_cmd_batch)
 
@@ -200,6 +209,7 @@ def main(argv=None):
     p.add_argument("--ordered", action="store_true", help="site 1 is the stronger site of every gas")
     p.add_argument("--sites", type=int, choices=(1, 2), help="number of sites (default: chosen by the fit at the reference temperature)")
     p.add_argument("--format", nargs="+", choices=("json", "aspen", "gproms", "matlab"), default=["json", "aspen", "gproms", "matlab"])
+    model_set(p)
     p.set_defaults(func=_cmd_fit)
 
     p = sub.add_parser("models", help="list the distributed models")

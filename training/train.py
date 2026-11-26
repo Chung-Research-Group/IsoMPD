@@ -1,6 +1,7 @@
 """Train the IsoMPD models from the reference data and export them to the array format of the package.
 
-usage: python training/train.py --data-root DATA --out src/isompd/data/models
+usage: python training/train.py --data-root DATA --out src/isompd/data/models/article [--training-set train]
+       python training/train.py --data-root DATA --out src/isompd/data/models/full --training-set all
 
 DATA is the root of the data record of the article (reference MPDs, macrostate energies and variances,
 Widom results, saturation energies, descriptors, and the data split). Needs scikit-learn; the package
@@ -44,6 +45,7 @@ from isompd.trees import export_sklearn
 GBT = dict(max_iter=300, learning_rate=0.05, random_state=0)
 GEO_COLUMNS = ["PLD", "LCD", "ASA", "void_fraction", "density"]      # names in the data record
 FOLDS, FOLD_SEED = 5, 7
+TRAINING_SETS = ("train", "all")   # train: the 1,470 training MOFs of the article; all: the 2,064 MOFs of the data set
 
 
 def fit(Z, y):
@@ -95,7 +97,11 @@ def domain(q, tr):
     return {"domain/mean": mean, "domain/std": std, "domain/train": s[tr].astype(np.float32)}, ref
 
 
-def saturation_stage(L, lnk0, uw, geo, cm):
+def training_mask(split, which):
+    return split == "train" if which == "train" else np.ones(len(split), bool)
+
+
+def saturation_stage(L, lnk0, uw, geo, cm, which="train"):
     """First stage of the Widom-only model.
 
     Returns the regressors trained on the whole training set, {gas: (model of ln(N_max / pore volume), model of
@@ -104,7 +110,7 @@ def saturation_stage(L, lnk0, uw, geo, cm):
     F = models.features_saturation(geo, cm, lnk0, uw)
     lnvp = models.ln_pore_volume_cell(geo, cm)
     lnn = {g: np.log(L[g]["n_max"]) for g in core.GASES}
-    itr = np.where(L["CO2"]["split"] == "train")[0]
+    itr = np.where(training_mask(L["CO2"]["split"], which))[0]
     grp = L["CO2"]["group"]
 
     def stage(idx):
@@ -138,6 +144,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data-root", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--training-set", choices=TRAINING_SETS, default="train",
+                    help="train: the 1,470 training MOFs (models of the article); all: the 2,064 MOFs (models for use)")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     L = load(a.data_root)
@@ -147,17 +155,17 @@ def main():
     us = {g: L[g]["u_sat"] for g in core.GASES}
     geo, cm = L["CO2"]["geometry"], L["CO2"]["cell_mass"]
     assert all(np.array_equal(L[g]["cell_mass"], cm) and np.array_equal(L[g]["geometry"], geo) for g in core.GASES)
-    first, ln_n_hat, us_hat = saturation_stage(L, lnk0, uw, geo, cm)
+    first, ln_n_hat, us_hat = saturation_stage(L, lnk0, uw, geo, cm, a.training_set)
     common = dict(package="isompd", trained=datetime.date.today().isoformat(), scikit_learn=sklearn.__version__, settings=GBT,
                   regressor="HistGradientBoostingRegressor", nodes=core.XN.tolist(), reference_state=dict(T0_K=core.T0, P0_bar=core.P0),
-                  n_structures=len(L["CO2"]["ids"]), cell_dependence="K(0) and N_max enter per mass of the simulation cell",
+                  n_structures=len(L["CO2"]["ids"]), training_set={"train": "training MOFs of the article", "all": "all MOFs of the data set"}[a.training_set], cell_dependence="K(0) and N_max enter per mass of the simulation cell",
                   targets=dict(K="ln K(x_j) - ln K(0), j = 1..13", U="u(x_j) - U_W, j = 0..13", S="ln[sigma^2(N)/N] at x_j, j = 0..13",
                                N="ln(N_max / pore volume of the cell)", W="U_sat - U_W"))
     own = ["ln[K(0)/M]", "ln(N_max/M)", "ln K(0) - ln N_max", "U_W", "U_sat"]
     geo_names = ["PLD", "LCD", "ASA", "void_fraction", "density"]
     for g in core.GASES:
         d = L[g]
-        tr = d["split"] == "train"
+        tr = training_mask(d["split"], a.training_set)
         o = models.others(g)
         cross = [f"ln[K(0)/M]_{h}" for h in o] + [f"U_W_{h}" for h in o] + [f"ln(N_max/M)_{h}" for h in o] + [f"U_sat_{h}" for h in o]
         meta = dict(common, gas=g, n_training=int(tr.sum()))

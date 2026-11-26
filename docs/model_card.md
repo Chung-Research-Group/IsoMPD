@@ -10,13 +10,13 @@ First-stage screening of MOFs for separations of CO2, CH4, and N2 when isotherms
 
 - 2,064 MOFs of the CoRE MOF 2024 database (all solvent removed) that passed four validity checks, have no open metal sites, and have a saturation loading below 200 molecules per simulation cell for each gas. Structures with an element for which the force field has no parameters were removed.
 - Reference MPDs of CO2, CH4, and N2 at 298 K and 0.1 bar from transition-matrix Monte Carlo at every fourth macrostate, with K(0) from a Widom insertion with 100,000 cycles. The inputs of the models (Henry coefficient and Widom energy) come from Widom insertions with 10,000 cycles, for the training MOFs as for a new MOF. For four benchmark MOFs, the isotherms of the reference MPDs agree with GCMC at 278, 298, and 318 K with a median RMSRE of 1.5%.
-- Related structures are joined into clusters (same parent group, or nearly equal pore geometry). The split has 1,470 training, 182 validation, and 206 test MOFs; 206 training and validation structures that share a cluster with a test structure are not used. The models were trained on the training set only. The article evaluates 201 of the test MOFs in 165 clusters.
+- Related structures are joined into clusters (same parent group, or nearly equal pore geometry). The split has 1,470 training, 182 validation, and 206 test MOFs; 206 training and validation structures that share a cluster with a test structure are not used. Two sets of models are distributed, with the same settings. The default set (`full`) was trained on all 2,064 MOFs. The set of the article (`article`) was trained on the 1,470 training MOFs only; the article evaluates it on 201 of the test MOFs in 165 clusters.
 
 ## Inputs and outputs
 
 Inputs: see [inputs.md](inputs.md). K(0) and N_max enter the regressors per mass of the simulation cell, as ln[K(0)/M] and ln(N_max/M), so that no input depends on the size of the cell. Outputs: ln K at 13 fractional loadings x = N/(N_max - 1) above zero, relative to ln K(0); the energy per molecule at 14 fractional loadings, relative to the Widom energy; and, for `kx` and `kx-extended`, the energy variance per molecule at the same loadings. ln K is interpolated linearly in N between the nodes, and the MPD follows from ln Pi(N+1) - ln Pi(N) = ln K(N) - ln(N+1).
 
-## Errors at 298 K (201 test MOFs, 0.05 to 100 bar)
+## Errors at 298 K (201 test MOFs, models of the article, 0.05 to 100 bar)
 
 | Model | Median RMSRE (%) CO2 / CH4 / N2 | 90th percentile (%) | Mean absolute error (mol/kg) |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Inputs: see [inputs.md](inputs.md). K(0) and N_max enter the regressors per mass
 | `widom-only` | 10.1 / 9.3 / 5.1 | 29.0 / 25.1 / 14.0 | 0.37 / 0.23 / 0.08 |
 | Langmuir model with the same Henry coefficient and saturation loading | 17.3 / 12.5 / 6.8 | 44.7 / 27.2 / 14.4 | 0.62 / 0.29 / 0.09 |
 
-In a five-fold cross-validation over the 2,064 MOFs, grouped by cluster, the median RMSREs at 298 K are 8.1 / 5.7 / 2.6 for `kx` and 6.4 / 4.8 / 2.3 for `kx-extended`. For CO2, the test set is a favorable draw (its median lies below the central 95% of random test sets drawn from the cross-validation), so the cross-validation is the better estimate of the error for a new MOF.
+In a five-fold cross-validation over the 2,064 MOFs, grouped by cluster, the median RMSREs at 298 K are 8.1 / 5.7 / 2.6 for `kx` and 6.4 / 4.8 / 2.3 for `kx-extended`. For CO2, the test set is a favorable draw (its median lies below the central 95% of random test sets drawn from the cross-validation), so the cross-validation is the better estimate of the error for a new MOF. It is also the estimate for the default models, which were trained on all 2,064 MOFs; their errors on the test MOFs are not a measure of accuracy, because these MOFs were part of their training data.
 
 Four of the 201 predicted CO2 MPDs, four CH4 MPDs, and one N2 MPD of `kx` (five CO2 MPDs and one CH4 MPD of `kx-extended`) give an isotherm with a spurious step in the evaluation window.
 
@@ -55,7 +55,7 @@ For the test MOFs, `kx` ranks the CO2 working capacities (1 to 0.1 bar and 5 to 
 
 ## Distance to the training data
 
-For `kx` and `kx-extended`, `mpd.info["distance"]` is the mean Euclidean distance of the MOF to its five nearest training MOFs, with each input (per mass of the simulation cell) standardized by the mean and standard deviation of the training set. `widom-only` reports no distance, because the relation between this distance and the error was not tested for it. `mpd.info["distance_reference"]` gives the median and the 95th and 99th percentiles of the same distance among the training MOFs. A saturation energy that is not defined is replaced by the Widom energy for this distance only.
+For `kx` and `kx-extended`, `mpd.info["distance"]` is the mean Euclidean distance of the MOF to its five nearest training MOFs, with each input (per mass of the simulation cell) standardized by the mean and standard deviation of the training set. `widom-only` reports no distance, because the relation between this distance and the error was not tested for it. `mpd.info["distance_reference"]` gives the median and the 95th and 99th percentiles of the same distance among the training MOFs. Each model set has its own training MOFs and therefore its own reference (`kx`, CO2: 99th percentile 1.26 for `article`, 1.20 for `full`). The relation between this distance and the error was tested with the models of the article. A saturation energy that is not defined is replaced by the Widom energy for this distance only.
 
 ## Cost of the inputs
 
@@ -63,4 +63,4 @@ In the article, the inputs of `kx` cost 3.8 core-hours per MOF for the three gas
 
 ## Model files
 
-Nine files, `src/isompd/data/models/<model>_<gas>.npz`, trained on 24 Nov 2026 with scikit-learn 1.9.1 (`HistGradientBoostingRegressor`, 300 trees per target, learning rate 0.05) and exported to arrays. The package reads them with NumPy only; no pickle file is loaded.
+Eighteen files, `src/isompd/data/models/<set>/<model>_<gas>.npz` with the sets `full` (trained on 26 Nov 2026 on all 2,064 MOFs) and `article` (trained on 24 Nov 2026 on the 1,470 training MOFs), with scikit-learn 1.9.1 (`HistGradientBoostingRegressor`, 300 trees per target, learning rate 0.05) and exported to arrays. The package reads them with NumPy only; no pickle file is loaded.
