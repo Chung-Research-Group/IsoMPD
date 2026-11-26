@@ -16,6 +16,17 @@ First-stage screening of MOFs for separations of CO2, CH4, and N2 when isotherms
 
 Inputs: see [inputs.md](inputs.md). K(0) and N_max enter the regressors per mass of the simulation cell, as ln[K(0)/M] and ln(N_max/M), so that no input depends on the size of the cell. Outputs: ln K at 13 fractional loadings x = N/(N_max - 1) above zero, relative to ln K(0); the energy per molecule at 14 fractional loadings, relative to the Widom energy; and, for `kx` and `kx-extended`, the energy variance per molecule at the same loadings. ln K is interpolated linearly in N between the nodes, and the MPD follows from ln Pi(N+1) - ln Pi(N) = ln K(N) - ln(N+1).
 
+## Errors of the default models (cross-validation, 2,064 MOFs, 0.05 to 100 bar)
+
+The default models (`full`) were trained on all 2,064 MOFs. Their error for a new MOF is estimated by the five-fold cross-validation over the clusters of related structures (1,315 clusters), with the same settings; each structure is predicted by models that were not trained on its cluster. RMSRE, % (CO2 / CH4 / N2):
+
+| Model | Median, 298 K | 90th percentile, 298 K | Median, 250 K | Median, 350 K |
+| --- | --- | --- | --- | --- |
+| `kx-extended` | 6.4 / 4.8 / 2.3 | 14.7 / 10.9 / 6.0 | 5.2 / 5.1 / 2.6 | 6.2 / 4.3 / 2.0 |
+| `kx` | 8.1 / 5.7 / 2.6 | 18.2 / 14.1 / 7.6 | 6.6 / 5.9 / 3.0 | 7.7 / 5.1 / 2.3 |
+| `widom-only` (nested) | 11.2 / 8.9 / 4.8 | not computed | not computed | not computed |
+| Langmuir model | 20.0 / 12.0 / 6.6 | not computed | not computed | not computed |
+
 ## Errors at 298 K (201 test MOFs, models of the article, 0.05 to 100 bar)
 
 | Model | Median RMSRE (%) CO2 / CH4 / N2 | 90th percentile (%) | Mean absolute error (mol/kg) |

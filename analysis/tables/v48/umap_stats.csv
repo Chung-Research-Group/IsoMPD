@@ -1,9 +1,0 @@
-key,value
-n_inputs,17
-n_neighbors,15
-min_dist,0.1
-test_to_training_median,0.8043
-training_to_training_median,0.6316
-test_to_training_or_unused_median,0.7073
-test_nearest_is_unused,55
-n_test,206

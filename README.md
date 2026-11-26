@@ -71,14 +71,36 @@ Each model is trained for each gas on TMMC MPDs of MOFs of the CoRE MOF 2024 dat
 - `model_set="full"` (default): trained on all 2,064 MOFs of the data set. Use these models for new MOFs.
 - `model_set="article"`: trained on the 1,470 training MOFs of the article. They give the test-set results of the article and are used by `examples/benchmark/reproduce_test_set.py` and the screening example.
 
-| Model | Function | Inputs | Median error at 298 K, % (CO2 / CH4 / N2): cross-validation | test set |
-| --- | --- | --- | --- | --- |
-| `kx-extended` | `isompd.predict_extended` | the four inputs of each of the three gases and five geometric descriptors | 6.4 / 4.8 / 2.3 | 5.7 / 4.9 / 2.2 |
-| `kx` | `isompd.predict` | the four inputs of one gas | 8.1 / 5.7 / 2.6 | 6.9 / 5.6 / 2.6 |
-| `widom-only` | `isompd.predict_widom_only` | Widom results of the three gases and five geometric descriptors (no GCMC) | 11.2 / 8.9 / 4.8 | 10.1 / 9.3 / 5.1 |
-| Langmuir model (for comparison) | `isompd.langmuir_mpd` | Henry coefficient and saturation loading | 20.0 / 12.0 / 6.6 | 17.3 / 12.5 / 6.8 |
+| Model | Function | Inputs |
+| --- | --- | --- |
+| `kx-extended` | `isompd.predict_extended` | the four inputs of each of the three gases and five geometric descriptors |
+| `kx` | `isompd.predict` | the four inputs of one gas |
+| `widom-only` | `isompd.predict_widom_only` | Widom results of the three gases and five geometric descriptors (no GCMC) |
+| Langmuir model (for comparison) | `isompd.langmuir_mpd` | Henry coefficient and saturation loading |
 
-The error is the median root-mean-square relative error of the isotherms between 0.05 and 100 bar against TMMC. Cross-validation: five folds over the clusters of related structures of the 2,064 MOFs (nested for `widom-only`); it estimates the error of the default models for a new MOF. Test set: 201 test MOFs with the models of the article; `examples/benchmark/reproduce_test_set.py` reproduces these values. Do not evaluate the default models on the test MOFs: they were part of its training data. Errors at other temperatures are in [docs/model_card.md](docs/model_card.md).
+### Errors of the default models (`full`)
+
+The default models were trained on all 2,064 MOFs, so no MOF of the data set can test them. The five-fold cross-validation over the clusters of related structures of the 2,064 MOFs, with the same settings (nested for `widom-only`), estimates their error for a new MOF. RMSRE of the isotherms between 0.05 and 100 bar against TMMC, % (CO2 / CH4 / N2):
+
+| Model | Median, 298 K | 90th percentile, 298 K | Median, 250 K | Median, 350 K |
+| --- | --- | --- | --- | --- |
+| `kx-extended` | 6.4 / 4.8 / 2.3 | 14.7 / 10.9 / 6.0 | 5.2 / 5.1 / 2.6 | 6.2 / 4.3 / 2.0 |
+| `kx` | 8.1 / 5.7 / 2.6 | 18.2 / 14.1 / 7.6 | 6.6 / 5.9 / 3.0 | 7.7 / 5.1 / 2.3 |
+| `widom-only` | 11.2 / 8.9 / 4.8 | not computed | not computed | not computed |
+| Langmuir model | 20.0 / 12.0 / 6.6 | not computed | not computed | not computed |
+
+### Errors of the models of the article (`article`)
+
+Median RMSRE, % (CO2 / CH4 / N2), for the 201 test MOFs against TMMC at 298 K and for 20 test MOFs against GCMC at 250, 298, and 350 K (pooled). `examples/benchmark/reproduce_test_set.py` reproduces the test-set values.
+
+| Model | Test set, 298 K | Against GCMC, 20 test MOFs |
+| --- | --- | --- |
+| `kx-extended` | 5.7 / 4.9 / 2.2 | 6.2 / 5.7 / 3.1 |
+| `kx` | 6.9 / 5.6 / 2.6 | 7.4 / 6.6 / 4.1 |
+| `widom-only` | 10.1 / 9.3 / 5.1 | 11.9 / 11.4 / 6.7 |
+| Langmuir model | 17.3 / 12.5 / 6.8 | 14.8 / 9.3 / 7.2 |
+
+Do not evaluate the default models on the test MOFs or on the 20 GCMC MOFs: these MOFs were part of their training data. More errors (other temperatures, 90th percentiles, mean absolute errors) are in [docs/model_card.md](docs/model_card.md).
 
 ## Limits
 
@@ -99,7 +121,7 @@ The error is the median root-mean-square relative error of the isotherms between
 | `examples/` | quick start, screening example, RASPA templates, test set of the article |
 | `docs/` | inputs, model card, process simulators, figures |
 | `training/` | script that trains the models (needs scikit-learn) |
-| `analysis/` | scripts and tables behind the figures and tables of the article |
+| `analysis/` | evaluation chain of the article (`pipeline/`) and one folder per study (`studies/`), with the tables behind the figures and tables of the article |
 | `tests/` | pytest |
 
 The simulation data are on the branches `derived-data` (approximately 40 MB) and `delivered-data` (approximately 430 MB), which are not merged into `main`.
