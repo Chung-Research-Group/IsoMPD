@@ -105,4 +105,4 @@ Thong Siah, Muhammad Hassan, and Yongchul G. Chung, "IsoMPD: Predicting Macrosta
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+Code and trained models: MIT License, see [LICENSE](LICENSE). Data on the branches `derived-data` and `delivered-data`: CC BY 4.0, see the LICENSE file of each branch.
