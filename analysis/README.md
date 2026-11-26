@@ -8,6 +8,8 @@ scripts wrote. The LaTeX sources of the article are in [`../manuscript`](../manu
 The scripts were run in the workspace of the authors. They read and write absolute paths of that workspace
 (`/home/claude/...`), and they read the simulation results (reference MPDs from TMMC, Widom insertions, saturation
 simulations, GCMC benchmarks), which are not in this repository. These data will be deposited on Zenodo upon publication.
+The data that the scripts derived from them (reference MPDs reassembled with the Widom K(0), macrostate energies and
+variances, both sets of Widom insertions, clusters and split, test-set predictions) are on the branch `derived-data`.
 To run a script elsewhere, change the paths at its top and point them to the data record.
 
 The package itself (`../src/isompd`) does not depend on anything in this directory. `../examples/benchmark/reproduce_test_set.py`
