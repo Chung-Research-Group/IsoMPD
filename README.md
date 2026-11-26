@@ -6,9 +6,9 @@ simulation results and the process evaluation behind the article are kept with t
 is deposited on Zenodo upon publication. The branch has no common history with `main` and is not meant to be merged.
 
 The files are in one folder per sender (`thong_siah/`, `muhammad_hassan/`) and one subfolder per date on which they were
-received for the analysis (2026). They are unchanged; only the prefix that the upload added to the file names was removed. The
+received for the analysis (2026). They are unchanged; only the prefix that the upload added to the file names was removed. Drafts of the article that were sent with the data are not kept here. The
 data derived from these files by the analysis are on the branch `derived-data`, and the scripts are in the directory `analysis`
-of the branch `analysis-and-manuscript`.
+of the branch `main`.
 
 ## Files over 45 MB
 
@@ -26,7 +26,6 @@ are joined in place). `MANIFEST.sha256` lists the checksums of the files as stor
 
 | Folder | File | Content |
 | --- | --- | --- |
-| 2026-11-16 | `261113_Siah_Manuscript.docx`, `261113_Siah_SupportingInformation.docx` | First draft of the manuscript and the SI (13 Nov 2026) |
 | 2026-11-16 | `data.zip` (two parts) | Released data tree: MPDs from TMMC (transition probabilities and ln Pi of 2,095 MOFs for three gases), macrostate energies, Widom and saturation data, metadata, split, GCMC validation, process data, and earlier analyses |
 | 2026-11-16 | `MPD_MLprediction-main.zip` | Code repository of the first analysis (scripts, historical ML code, data manifest) |
 | 2026-11-18 | `261118_WIdom_results_CO2.zip` | First delivery to the PI: Widom insertions of CO2 (100,000 cycles) for 2,095 MOFs, inputs and scripts |
@@ -35,7 +34,6 @@ are joined in place). `MANIFEST.sha256` lists the checksums of the files as stor
 | 2026-11-22 | `saturation_energies_and_Br_outputs.zip` | Energies per molecule of the saturation simulations for the three gases; logs of the check of the bromine parameters |
 | 2026-11-22 | `affected_structures.csv` | The 31 structures with bromine |
 | 2026-11-23 | `M4_SI1_SI3_SI5.zip` | Responses to notes M4, SI1, SI3, and SI5; GCMC of N2 in ZIF-9 at 298 K rerun with framework charges (raw outputs); CIF files |
-| 2026-11-23 | `MPD_manuscript_v34_annotated.pdf` | Version 34 of the manuscript with comments of the student |
 | 2026-11-23 | `ZIF20_simulation_examples.zip` | Example inputs and outputs for ZIF-20: TMMC (NVT+W), Widom insertions |
 | 2026-11-23 | `SI1_UiO66_N2_298K_GCMC_rerun.zip` | GCMC of N2 in UiO-66 at 298 K rerun with framework charges (raw outputs) |
 | 2026-11-23 | `Item1_GCMC_20MOFs_3gases_3temperatures.zip` (four parts) | GCMC of 20 test MOFs, three gases, 250, 298, and 350 K, eight pressures: results table and the 1,440 raw outputs (tar.gz) |
