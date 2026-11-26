@@ -1,6 +1,0 @@
-"""Version 68: last paragraph of the Conclusions. The sentences that repeated the limits are removed; the paragraph has the outlook and ends on the earlier process-level evaluation of porous materials."""
-f = "/home/claude/x/v68/tex/b3_results_b.tex"; s = open(f).read()
-a = s.index(r"A predicted MPD does not replace the simulation of a selected MOF, and a new adsorbate needs reference MPDs of its own. The models are also limited"); assert s.count(r"A predicted MPD does not replace the simulation of a selected MOF, and a new adsorbate needs reference MPDs of its own. The models are also limited") == 1
-new = r"""Multicomponent MPDs may extend the approach to mixtures. Machine-learned interatomic potentials may describe the interactions between the adsorbed molecules and the interactions of these molecules with the framework, including those at open metal sites, more accurately than the force field used here. Because two short simulations per gas give the isotherms over the operating range of pressure and temperature, the isotherm models that process simulators need become available for thousands of structures, and the process-level evaluation of porous materials can begin earlier in a screening.
-"""
-assert s[a:].count("\n\n") == 0, "the paragraph is not the last one"; open(f, "w").write(s[:a] + new)

@@ -3,7 +3,7 @@
 This directory holds the scripts that train and evaluate the models and produce the tables and figures of the article
 "IsoMPD: Predicting Macrostate Probability Distributions of Gas Adsorption in Metal–Organic Frameworks" (Siah, Hassan, and
 Chung; prepared for submission to J. Chem. Theory Comput.) and of its Supporting Information, together with the CSV tables that these
-scripts wrote. The LaTeX sources of the article are in [`../manuscript`](../manuscript).
+scripts wrote. The text of the article and of the Supporting Information is not in this repository.
 
 The scripts were run in the workspace of the authors. They read and write absolute paths of that workspace
 (`/home/claude/...`), and they read the simulation results (reference MPDs from TMMC, Widom insertions, saturation
@@ -30,15 +30,14 @@ ext_cv/            five-fold cross-validation over clusters of related structure
                    (cv_per_structure.csv) of the K(x) model (baseline) and the extended K(x) model (A)
 retrain/           driver of the retraining with inputs from Widom insertions of 10,000 cycles (see v87/work and v88/work)
 tables/            CSV outputs of the pipeline; the SI tables and the figures are written from these files
-si/                Supporting Information: parts/*.tex (text), si_tables.py (writes the table bodies and the numbers that
-                   the text cites, with checks), si_figs.py, build_si.sh
+si/                Supporting Information: si_extra.py and si_target_learner.py (analyses), si_tables.py (writes the
+                   table bodies and the numbers that the text cites), si_figs.py
 figs/              figure scripts of the main text and the SI (fig_*.py)
 wf/                isotherm-model fits with the procedure of the process simulations of the group
 data_v48, data_v49 metadata of the structures and GCMC validation data used by the pipeline
 logs_v48, logs_v49, logs_v89   run logs
-v36 ... v99        one folder per version of the manuscript: work/ (scripts that edited the text or recomputed a
-                   quantity, with the checks run for that version), tex/ (LaTeX sources of the main text of that
-                   version), review/ (review reports of v36, v58, and v94)
+v36 ... v98        one folder per version of the analysis: scripts that recomputed a quantity, with the checks run
+                   for that version
 ```
 
 ## Versions that changed numbers

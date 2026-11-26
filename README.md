@@ -148,7 +148,6 @@ training/            train.py, make_benchmark.py
 tests/               pytest
 docs/                inputs.md, process_simulators.md, model_card.md, logo/
 analysis/            scripts and CSV tables behind the numbers, tables, and figures of the article (see analysis/README.md)
-manuscript/          LaTeX sources and PDFs of the article and its Supporting Information (see manuscript/README.md)
 ```
 
 The data of the article are kept on two branches that are not merged into `main`, so that a clone of the package stays small:
