@@ -8,7 +8,7 @@ common history with `main` and is not meant to be merged.
 The simulations themselves (TMMC transition probabilities and macrostate energies, Widom insertions of 100,000 and 10,000 cycles,
 saturation simulations, GCMC benchmarks and the GCMC isotherms of 20 test MOFs, CPU times) were run and delivered by the students.
 They are not in this branch. The files below are those that differ from that delivery or are new: they were written by the
-analysis scripts in the directory `analysis` of the branch `analysis-and-manuscript`. Files of the data tree that are identical to
+analysis scripts in the directory `analysis` of the branch `main`. Files of the data tree that are identical to
 the delivery are not repeated here.
 
 `MANIFEST.sha256` lists the SHA-256 checksum of every file.
@@ -40,7 +40,7 @@ the delivery are not repeated here.
 | `kcurve_nodes.npz` | ln K at the 14 nodes for all 2,064 MOFs: reference (`<gas>|true`) and descriptor baselines |
 
 Per-structure errors of the cross-validation and the CSV tables of the article are in `analysis/ext_cv` and `analysis/tables` of the
-branch `analysis-and-manuscript`.
+branch `main`.
 
 ## process/
 
