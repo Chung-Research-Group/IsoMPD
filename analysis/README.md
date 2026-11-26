@@ -35,10 +35,12 @@ si/                Supporting Information: si_extra.py and si_target_learner.py 
 figs/              figure scripts of the main text and the SI (fig_*.py)
 wf/                isotherm-model fits with the procedure of the process simulations of the group
 data_v48, data_v49 metadata of the structures and GCMC validation data used by the pipeline
-logs_v48, logs_v49, logs_v89   run logs
 v36 ... v98        one folder per version of the analysis: scripts that recomputed a quantity, with the checks run
                    for that version
 ```
+
+Run logs, backups, superseded drafts, scripts that only edited the manuscript, figure scripts of figures that are no longer
+in the article, and tables that no script reads were removed (November 2026); they remain in the history of the repository.
 
 ## Versions that changed numbers
 

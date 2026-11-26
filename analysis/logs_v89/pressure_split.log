@@ -1,9 +1,0 @@
-{'gas': 'CO2', 'route': 'kn3', 'n': 201, 'abs_err_pct_below_1bar': np.float64(7.434368089039188), 'abs_err_pct_from_10bar': np.float64(3.5020595738749307)}
-{'gas': 'CO2', 'route': 'kn3_geow', 'n': 201, 'abs_err_pct_below_1bar': np.float64(7.8062810409598296), 'abs_err_pct_from_10bar': np.float64(9.411786207809172)}
-{'gas': 'CO2', 'route': 'langmuir', 'n': 201, 'abs_err_pct_below_1bar': np.float64(14.656472397472509), 'abs_err_pct_from_10bar': np.float64(9.883517779066292)}
-{'gas': 'CH4', 'route': 'kn3', 'n': 201, 'abs_err_pct_below_1bar': np.float64(3.34912968865419), 'abs_err_pct_from_10bar': np.float64(3.299275452287372)}
-{'gas': 'CH4', 'route': 'kn3_geow', 'n': 201, 'abs_err_pct_below_1bar': np.float64(3.5140631773137407), 'abs_err_pct_from_10bar': np.float64(9.845791532282785)}
-{'gas': 'CH4', 'route': 'langmuir', 'n': 201, 'abs_err_pct_below_1bar': np.float64(5.447591702209327), 'abs_err_pct_from_10bar': np.float64(9.023737968163594)}
-{'gas': 'N2', 'route': 'kn3', 'n': 201, 'abs_err_pct_below_1bar': np.float64(0.8697925663090524), 'abs_err_pct_from_10bar': np.float64(2.9022336055682003)}
-{'gas': 'N2', 'route': 'kn3_geow', 'n': 201, 'abs_err_pct_below_1bar': np.float64(0.9803467019164868), 'abs_err_pct_from_10bar': np.float64(6.620765585972189)}
-{'gas': 'N2', 'route': 'langmuir', 'n': 201, 'abs_err_pct_below_1bar': np.float64(1.034274858907463), 'abs_err_pct_from_10bar': np.float64(6.92562545016378)}

@@ -56,7 +56,7 @@ for Ct, mk, row in ((T_full, "o", FULL), (T_200, "s", R200)):
         elif j < 2: bx.text(n_ * 0.84, v * 1.08, fmt(v), ha="right", va="bottom", fontsize=8, color=fs.INK)
         elif j == 2: bx.text(n_ * 0.9, lim * 1.1, fmt(v), ha="right", va="bottom", fontsize=8, color=fs.INK)
         else: bx.text(n_ * 1.12, lim * 1.1, fmt(v), ha="left", va="bottom", fontsize=8, color=fs.INK)
-bx.text(2.6e3, lim * 1.1, f"limit, {lim:.0f}", ha="left", va="bottom", fontsize=8, color=fs.INK); bx.text(8.6e5, 1.07, "equal computational cost", ha="right", va="bottom", fontsize=8, color=fs.INK, zorder=6, bbox=dict(fc="white", ec="none", pad=0.8))
+bx.text(2.6e3, lim * 1.1, f"limit, {lim:.0f}", ha="left", va="bottom", fontsize=8, color=fs.INK); bx.text(8.6e5, 1.12, "equal computational cost", ha="right", va="bottom", fontsize=8, color=fs.INK, zorder=6)   # version 108: no white box, so that the dotted lines stay visible
 bx.set_ylim(0.5, 160); bx.set_yticks([1, 2, 5, 10, 20, 50, 100]); bx.set_yticklabels(["1", "2", "5", "10", "20", "50", "100"]); bx.minorticks_off()
 bx.set_xlabel("Number of MOFs"); bx.set_ylabel("Computational cost of TMMC /\nthat of the $K(x)$ route"); bx.text(-0.27, 1.065, "b", transform=bx.transAxes, fontsize=10, fontweight="bold", va="center")
 boxed(fig.legend([l1, l2], [f"{NTR:,} training MOFs", "200 training MOFs"], loc="lower right", bbox_to_anchor=(0.988, 0.012), ncol=2, fontsize=8, handlelength=2.1, borderpad=0.4, columnspacing=1.2))
