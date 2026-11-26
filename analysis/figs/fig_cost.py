@@ -19,24 +19,20 @@ ROWS = [("head", "Simulation"),
         ("head", "Predicted MPD"),
         ("$K(x)$ and extended $K(x)$ models", [(w10, "widom"), (sat, "sat")], None, False),
         ("Widom-only model", [(w10, "widom")], None, False)]
-COL = {"iso": fs.MUTED, "widom": DARK, "sat": LIGHT}; XMAX = 40.0
+COL = {"iso": fs.MUTED, "widom": DARK, "sat": LIGHT}; X0, XMAX = 0.1, 3000.0   # version 102: logarithmic axis
 fig = plt.figure(figsize=(fs.W, 3.05)); ax = fig.add_axes([0.305, 0.275, 0.265, 0.635]); bx = fig.add_axes([0.685, 0.275, 0.295, 0.635])
 ypos = [-i for i in range(len(ROWS))]
 for r, y in zip(ROWS, ypos):
     if r[0] == "head": continue
-    lab, segs, three, est = r; left = 0.0; total = sum(v for v, k in segs)
-    for v, k in segs:
-        w = min(v, XMAX * 0.93 - left); ax.barh(y, w, left=left, height=0.62, color=COL[k], edgecolor="white", linewidth=0.8, zorder=3); left += v
-    if total > XMAX:                                    # clipped bar with a break mark
-        xb = XMAX * 0.74; ax.plot([xb - 0.45, xb + 0.45], [y - 0.42, y + 0.42], color="white", lw=3.0, zorder=4); ax.plot([xb - 0.95, xb - 0.05], [y - 0.42, y + 0.42], color=fs.INK, lw=0.7, zorder=5); ax.plot([xb + 0.05, xb + 0.95], [y - 0.42, y + 0.42], color=fs.INK, lw=0.7, zorder=5)
-        ax.text(XMAX * 0.955, y, f"{total:.0f}", va="center", ha="left", fontsize=8, fontweight="bold", clip_on=False)
-    else:
-        if three: ax.barh(y, three - total, left=total, height=0.62, facecolor="none", edgecolor=fs.MUTED, linewidth=0.8, linestyle=(0, (2.5, 1.5)), zorder=2)
-        ax.text((three or total) + 0.8, y, f"{total:.1f}" + (f" ({three:.0f})" if three else "") + ("*" if est else ""), va="center", ha="left", fontsize=8, clip_on=False)
+    lab, segs, three, est = r; left = X0; total = sum(v for v, k in segs)
+    for v, k in segs:                                   # stacked segments on the logarithmic axis: each ends at the cumulative value
+        ax.barh(y, (left if left > X0 else 0.0) + v - left, left=left, height=0.62, color=COL[k], edgecolor="white", linewidth=0.8, zorder=3); left = total if left == X0 and len(segs) == 1 else (v if left == X0 else left + v)
+    if three: ax.barh(y, three - total, left=total, height=0.62, facecolor="none", edgecolor=fs.MUTED, linewidth=0.8, linestyle=(0, (2.5, 1.5)), zorder=2)
+    ax.text((three or total) * 1.18, y, (f"{total:.0f}" if total >= 100 else f"{total:.1f}") + (f" ({three:.0f})" if three else "") + ("*" if est else ""), va="center", ha="left", fontsize=8, clip_on=False)
 ax.tick_params(axis="y", length=0); ax.set_ylim(min(ypos) - 0.7, 0.55)
 for r, y in zip(ROWS, ypos):
     if r[0] == "head" and y != 0: ax.axhline(y + 0.25, color=fs.GRID, lw=0.6, zorder=0)
-ax.set_xlim(0, XMAX); ax.set_xticks([0, 10, 20, 30]); ax.set_xlabel("Core-hours per MOF"); ax.grid(axis="x", visible=True)
+ax.set_xscale("log"); ax.set_xlim(X0, XMAX); ax.set_xticks([0.1, 1, 10, 100, 1000]); ax.set_xticklabels(["0.1", "1", "10", "100", "1000"]); ax.minorticks_off(); ax.set_xlabel("Core-hours per MOF (logarithmic axis)"); ax.grid(axis="x", visible=True)
 ax.set_yticks(ypos); ax.set_yticklabels([r[1] if r[0] == "head" else r[0] for r in ROWS])
 for t, r in zip(ax.get_yticklabels(), ROWS): t.set_fontweight("bold" if r[0] == "head" else "normal"); t.set_fontsize(8)
 ax.text(-1.14, 1.065, "a", transform=ax.transAxes, fontsize=10, fontweight="bold", va="center")
