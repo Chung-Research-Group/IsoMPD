@@ -96,8 +96,8 @@ def test_fit_of_predicted_mpds_and_command(tmp_path):
         res = cli.predict_table([rows["2019[Nd][nan]3[ASR]2"]], "kx", model_set="article")   # the fit of the article used this model
     m = fit.fit_extended_langmuir({g: res[g][0] for g in ("CO2", "N2", "CH4")})
     assert m.n_sites == 2
-    assert np.allclose(m.qs, [1.3809252, 3.8942170], rtol=1e-2)
-    assert np.allclose(m.b_ref["CO2"] * 1e5, [707.1212, 21.4342], rtol=2e-2) and np.isclose(m.dH["CO2"] / 1e3, -41.42, atol=0.3)
+    assert np.allclose(m.qs, [1.3024657, 3.9586541], rtol=1e-2)      # fit of the article with the weights also in step 2 (version 121)
+    assert np.allclose(m.b_ref["CO2"] * 1e5, [869.2633, 25.3044], rtol=2e-2) and np.isclose(m.dH["CO2"] / 1e3, -45.03, atol=0.3)
     cli.main(["fit", str(ROOT / "examples" / "example_inputs.csv"), "-o", str(tmp_path), "--gases", "CO2", "N2", "--format", "aspen", "json"])
     with (tmp_path / "fit_summary.csv").open() as fh:
         summary = list(csv.DictReader(fh))

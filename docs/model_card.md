@@ -29,7 +29,7 @@ In a five-fold cross-validation over the 2,064 MOFs, grouped by cluster, the med
 
 Four of the 201 predicted CO2 MPDs, four CH4 MPDs, and one N2 MPD of `kx` (five CO2 MPDs and one CH4 MPD of `kx-extended`) give an isotherm with a spurious step in the evaluation window.
 
-With a simulation cell of twice the size, the isotherms predicted by `kx` change by a median of 0.4% (CO2), 0.4% (CH4), and 0.3% (N2); with a cell of half the size, by 0.8%, 0.8%, and 0.6%.
+In a test that doubles K(0), N_max, and the cell mass, which leaves the inputs per mass unchanged, the isotherms predicted by `kx` change by a median of 0.4% (CO2), 0.4% (CH4), and 0.3% (N2), because the same g(x) is laid on twice as many macrostates (0.8%, 0.8%, and 0.6% when the three quantities are halved; a cell of half the size of those of the data set is smaller than twice the cutoff and is not a valid simulation cell). The test does not show that g(x) is independent of the cell size, because no reference MPD was computed in a larger cell. For CH4 and N2 systems whose N_max was set to 4, N_max per mass is not independent of the cell.
 
 `widom-only`: the first stage predicts the saturation loading and the saturation energy from the Widom results of the three gases and the five geometric descriptors. The loss of accuracy relative to `kx` grows with the pressure: on the test set, the median paired difference of the absolute error of the uptake is at most 0.5 percentage points below 1 bar and 4.1 to 6.5 percentage points at and above 10 bar.
 
