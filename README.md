@@ -105,4 +105,4 @@ Thong Siah, Muhammad Hassan, and Yongchul G. Chung, "IsoMPD: Predicting Macrosta
 
 ## License
 
-No license has been chosen. Until a license file is added, all rights are reserved by the authors.
+MIT License. See [LICENSE](LICENSE).
