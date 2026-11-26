@@ -3,6 +3,7 @@ message: "If you use IsoMPD, please cite the article below."
 title: "IsoMPD"
 type: software
 version: 0.5.0
+license: MIT
 authors:
   - family-names: Siah
     given-names: Thong
