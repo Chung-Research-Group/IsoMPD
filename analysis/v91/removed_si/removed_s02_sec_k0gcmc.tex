@@ -1,0 +1,14 @@
+\subsection{Widom $K(0)$ against the TMMC Simulations and GCMC}
+\label{sec:k0gcmc}
+
+The Widom simulation and the TMMC simulations are independent. The first simulated macrostate with $N \geq 1$, $k_1$, gives the TMMC node $K(k_1 - 1)$. For this comparison only, $\ln w$ was extrapolated linearly from the first two simulated macrostates to $k_1 - 1$. Figure~\ref{fig:k0} compares the two values for the \V{kt.CO2.n} (\ce{CO2}), \V{kt.CH4.n} (\ce{CH4}), and \V{kt.N2.n} (\ce{N2}) MPDs with at least two simulated macrostates with $N \geq 1$. For the regular schedule $k_1 - 1 = 3$, so that the difference includes the change of $K$ between $N = 0$ and $N = 3$.
+
+\begin{figure}[H]
+\centering
+\includegraphics{figS_k0.pdf}
+\caption{$\ln K(0)$ from Widom insertion against $\ln K(k_1 - 1)$ from the first TMMC node, with $\ln w$ extrapolated to $k_1 - 1$, for (a) \ce{CO2}, (b) \ce{CH4}, and (c) \ce{N2}. Open squares mark the structures with a relative uncertainty of the Widom Henry coefficient of 5\% or more. The line marks equality, and the number in each panel is the median of the Widom value minus the TMMC value.}
+\label{fig:k0}
+\end{figure}
+
+For the four benchmark structures of Section~\ref{sec:gcmc}, the Widom $K(0)$ was also compared with the Henry regime of the GCMC isotherm at 298~K. The GCMC value is the weighted mean of the ratio of uptake to pressure over the GCMC points with a mean loading below 0.1 molecules per simulation cell and a relative uncertainty below 35\%, with inverse-variance weights. \ce{CO2} in MFU-5 has no GCMC point in the Henry regime.
+

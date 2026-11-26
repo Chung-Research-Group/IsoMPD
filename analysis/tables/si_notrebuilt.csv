@@ -1,0 +1,4 @@
+gas,n,n_beyond,n_diff_gt1,n_diff_lt1e3,min_first_from_end,max_first_from_end
+CO2,17,0,14,2,0,16
+CH4,11,4,0,3,0,1
+N2,4,3,0,1,0,2

@@ -1,0 +1,5 @@
+findfont: Font family ['cursive'] not found. Falling back to DejaVu Sans.
+findfont: Generic family 'cursive' not found because none of the following families were found: Apple Chancery, Textile, Zapf Chancery, Sand, Script MT, Felipa, Comic Neue, Comic Sans MS, cursive
+reference MPDs against GCMC: {'CO2': 1.466796527857924, 'CH4': 1.5494186642264856, 'N2': 1.5410733886041899}
+rows: [('langmuir', [17.5, 12.5, 6.4]), ('kn2', [10.2, 6.8, 3.0]), ('kn3_nousat', [9.0, 6.3, 2.8]), ('kn3', [7.4, 5.5, 2.5]), ('kn3x', [5.8, 4.4, 2.3]), ('kn3_geow', [10.6, 9.5, 4.9]), ('all', [17.1, 15.1, 13.3]), ('all_kh', [8.3, 5.2, 2.5])]
+fig_accuracy: 0 texts raised to 8.0 pt; smallest 8.0 pt; 0 overlap/outside warnings

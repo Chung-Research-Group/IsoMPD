@@ -1,0 +1,9 @@
+{'gas': 'CO2', 'capacity': 'N_sat = N_max/1.1', 'rmsre_median': 17.337116644344867}
+{'gas': 'CO2', 'capacity': 'N_max = floor(1.1 N_sat)', 'rmsre_median': 24.880973254033627}
+{'gas': 'CO2', 'capacity': 'reference loading at 100 bar and 298 K', 'rmsre_median': 15.822842290954577}
+{'gas': 'CH4', 'capacity': 'N_sat = N_max/1.1', 'rmsre_median': 12.490677965992806}
+{'gas': 'CH4', 'capacity': 'N_max = floor(1.1 N_sat)', 'rmsre_median': 18.297759708723962}
+{'gas': 'CH4', 'capacity': 'reference loading at 100 bar and 298 K', 'rmsre_median': 10.53195700709861}
+{'gas': 'N2', 'capacity': 'N_sat = N_max/1.1', 'rmsre_median': 6.77264796037743}
+{'gas': 'N2', 'capacity': 'N_max = floor(1.1 N_sat)', 'rmsre_median': 9.795457989515718}
+{'gas': 'N2', 'capacity': 'reference loading at 100 bar and 298 K', 'rmsre_median': 5.364007076334112}

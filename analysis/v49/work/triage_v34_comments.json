@@ -1,0 +1,338 @@
+[
+ {
+  "n": 1,
+  "page_v34": 2,
+  "text": "GCMC simulation fixes the pressure and temperature of a gas reservoir and lets the number of adsorbed molecules, N, fluctuate.",
+  "comment": "By literature definition, GCMC fixes chemical potential, volume, and temperature. Could we revise the difinition of GCMC here?",
+  "status_v48": "applies",
+  "action": "accept: GCMC fixes the chemical potential (set by the pressure of the reservoir), the volume, and the temperature"
+ },
+ {
+  "n": 2,
+  "page_v34": 2,
+  "text": "The average of N is one point of the isotherm, so that an isotherm of 20 points at three temperatures takes 60 simulations.",
+  "comment": "Since this is an example and not necessarily everyone generate 20 points of isotherm via GCMC, this sentence should start with \"For instance/For example\" for clarity.",
+  "status_v48": "resolved",
+  "action": "the example with 20 points and 60 simulations is no longer in the text"
+ },
+ {
+  "n": 3,
+  "page_v34": 2,
+  "text": "Instead of the average, it yields the whole distribution of N. This macrostate probability distribution (MPD), Π(N), is the probability of finding N adsorbed molecules in the simulation cell (macrostate N) at one ref- erence pressure and temperature.",
+  "comment": "Connection from TMMC to introduction of MPD seems slightly abrupt.\n\n\"Instead of the average, it reconstructs the probabilities of different adsorbed molecule numbers over a prescribed range. These probabilities form the macrostate probability distribution...\"",
+  "status_v48": "resolved",
+  "action": "the passage was rewritten; TMMC is introduced as the method that yields the distribution of N"
+ },
+ {
+  "n": 4,
+  "page_v34": 2,
+  "text": "An MPD yields more than one isotherm point because its pressure dependence is known analytically: raising the pressure from P0 to P multiplies Π(N) by (P/P0 )N , apart from the normalization.",
+  "comment": "Since we have not introduce the formulation of how MPD is constructed here, should we explain this concept in words first and  reader can read the formula latter in the paper?",
+  "status_v48": "keep",
+  "action": "one short formula in the Introduction; the wording in words would be longer"
+ },
+ {
+  "n": 5,
+  "page_v34": 2,
+  "text": "MPD-based isotherms have been validated for pure components and mixtures 21 and for water, where GCMC converges slowly.",
+  "comment": "\"MPD-based isotherms have been validated for pure-component and mixture adsorption, including water adsorption, for which conventional GCMC sampling can converge slowly.\"",
+  "status_v48": "keep",
+  "action": "same content; optional"
+ },
+ {
+  "n": 6,
+  "page_v34": 2,
+  "text": "(see the cost comparison below)",
+  "comment": "We should maybe refer more precisely which section of the paper we are referring to the reader (or we can consider remove this bracketed note)",
+  "status_v48": "resolved",
+  "action": "the parenthesis is gone"
+ },
+ {
+  "n": 7,
+  "page_v34": 2,
+  "text": "Two properties",
+  "comment": "Three properties are mentioned here instead of two: (1) Henry coefficient, (2) adsorption energy at infinite dilution, and (3) saturation loading.\n\nCould we clarify that“two properties” refers to the Henry coefficient and saturation loading first, and then only introduce the infinite-dilution adsorption energy later for clarity? t can be rewritten to something like \"Two quantities that characterize the low- and high-pressure limits of an adsorption isotherm are comparatively inexpensive to obtain: the Henry coefficient and the saturation loading. At a specified temperature, Widom insertion into an empty framework provides the Henry coefficient and, additionally, the mean adsorption energy at infinite dilution, without separate simulations at each pressure. The saturation loading can be obtained from a high-pressure GCMC simulation or estimated from the pore geometry.\"",
+  "status_v48": "resolved",
+  "action": "the text now speaks of two simulations and four input quantities"
+ },
+ {
+  "n": 8,
+  "page_v34": 3,
+  "text": "The Langmuir model joins the two limits with one functional form, and isotherms have been predicted from these two properties alone, with the Langmuir model for MOFs 28 and with the statistical model of Ruthven for zeolites. 2",
+  "comment": "\"Previous studies have used the Henry coefficient and saturation loading to predict adsorption isotherms using the Langmuir model for MOFs and a statistical-mechanical model developed by Ruthven for zeolites.\"",
+  "status_v48": "keep",
+  "action": "the proposed sentence drops the statement that the Langmuir model joins the two limits"
+ },
+ {
+  "n": 9,
+  "page_v34": 3,
+  "text": "The aim of this work is a model that returns the MPD of a MOF from these inexpensive quantities, so that the isotherms at any pressure and over a range of temperatures, and with them the isotherm parameters of a process model, follow from one short calculCation.",
+  "comment": "Consider splitting the sentence for clarity:\n\n\"The aim of this work is to predict a MOF's MPD from these inexpensive quantities. The predicted MPD can then be used to calculate isotherms across pressures and a range of temperatures, and to obtain isotherm parameters for process modeling.\"",
+  "status_v48": "resolved",
+  "action": "the aim is now one short sentence"
+ },
+ {
+  "n": 10,
+  "page_v34": 3,
+  "text": "so that it is known from the Widom insertion,",
+  "comment": "consider removing this part from the sentence for clarity",
+  "status_v48": "resolved",
+  "action": "phrase gone"
+ },
+ {
+  "n": 11,
+  "page_v34": 3,
+  "text": "(Figure 1a)",
+  "comment": "If \"this shape\" is referring to \"K as a function of fractional loading\", we should be pointing readers to Figure 1b, not Figure 1a",
+  "status_v48": "resolved",
+  "action": "the paragraph cites Figure 1 without a panel"
+ },
+ {
+  "n": 12,
+  "page_v34": 3,
+  "text": "l;either MPD is reweighted to isotherms.",
+  "comment": "\"The resulting MPD from either route is then reweighted to obtain adsorption isotherms.\"",
+  "status_v48": "resolved",
+  "action": "sentence gone"
+ },
+ {
+  "n": 13,
+  "page_v34": 3,
+  "text": "three numbers",
+  "comment": "\"three inexpensive quantities\"",
+  "status_v48": "applies",
+  "action": "accept as a term fix: Four quantities instead of Four numbers (Introduction and Conclusions)"
+ },
+ {
+  "n": 14,
+  "page_v34": 3,
+  "text": "and tested the reweighted isotherms against GCMC at three temperatures.",
+  "comment": "split this part to the next sentence and explain why we did so: \"To assess the accuracy of the MPD-derived isotherms, we compared them with independent GCMC results at three temperatures.\"",
+  "status_v48": "resolved",
+  "action": "the comparison with GCMC has its own sentences in the Results"
+ },
+ {
+  "n": 15,
+  "page_v34": 3,
+  "text": "s, and compared them with models that use descriptors of the structure, with and without the Henry coefficient. An extended model takes, in addition, the same three numbers of the other two gases and five geometric descriptors.",
+  "comment": "Could we explicitly distinguish the basic, extended, and structural-descriptor models for clarity? Something like:\n\"...14 fractional loadings. The basic model uses three inputs for each gas–framework pair: the Henry coefficient, the adsorption energy at infinite dilution from Widom insertion, and the saturation loading. The extended model additionally uses these three properties for each of the other two gases and five geometric descriptors. For comparison, we trained models using structural descriptors, with and without the Henry coefficient. The predicted values reconstruct the MPD at 298 K, while the predicted mean energies and energy variances enable first- and second-order temperature extrapolation, respectively.\"",
+  "status_v48": "resolved",
+  "action": "the three models have names and Table 1"
+ },
+ {
+  "n": 16,
+  "page_v34": 4,
+  "text": "add and the accuracy when the saturation loading is estimated from the pore geometry.",
+  "comment": "\"...add, and assess how estimating saturation loading from pore geometry affects prediction accuracy\"",
+  "status_v48": "resolved",
+  "action": "replaced by the Widom-only model"
+ },
+ {
+  "n": 17,
+  "page_v34": 4,
+  "text": "The cost is given per MOF, in comparison with GCMC at a few pressures followed by an isotherm fit, and with the training set included, for sets of 103 to 106 MOFs.",
+  "comment": "change to \"We compare the computational cost per MOF of generating adsorption isotherms using the ML models, including the simulations needed to obtain their inputs, with that of performing GCMC simulations at multiple pressures and fitting an isotherm model to the resulting loadings. We additionally include the upfront computational cost of generating the ML training data.\"",
+  "status_v48": "resolved",
+  "action": "sentence rewritten"
+ },
+ {
+  "n": 18,
+  "page_v34": 5,
+  "text": "are exact for a rigid framework in contact with an ideal-gas reservoir.",
+  "comment": "",
+  "status_v48": "applies",
+  "action": "no comment given; the statement on eqs 1 to 5 stands before the equations: move it behind them"
+ },
+ {
+  "n": 19,
+  "page_v34": 5,
+  "text": "r. The last term of eq 6 is the first-order term of an expansion in the temperature. Assumptions about the adsorbed phase enter only through the closures in the last paragraph of the section.",
+  "comment": "",
+  "status_v48": "applies",
+  "action": "same as 18"
+ },
+ {
+  "n": 20,
+  "page_v34": 5,
+  "text": "First, the MPD is recovered from K,",
+  "comment": "\"First, K(N) determines the MPD:\"",
+  "status_v48": "applies",
+  "action": "accept in short form: First, K determines the MPD"
+ },
+ {
+  "n": 21,
+  "page_v34": 6,
+  "text": "with ln Π(0) set by normalization.",
+  "comment": "\"the probabilities of successive macrostates can be reconstructed using eq3, with the normalization condition determining Π(0).\"",
+  "status_v48": "keep",
+  "action": "the current clause is shorter and exact"
+ },
+ {
+  "n": 22,
+  "page_v34": 6,
+  "text": "Second, at N = 0",
+  "comment": "\"Second, the Henry coefficient determines the low-loading boundary of K(N). At N = 0, the average in eq2...\"",
+  "status_v48": "applies",
+  "action": "accept in short form: Second, the Henry coefficient fixes K(0)"
+ },
+ {
+  "n": 23,
+  "page_v34": 6,
+  "text": "Third, K(N) is proportional to P and depends on the pressure in no other way, so the MPD at one pressure gives the MPD at every pressure.",
+  "comment": "We should clearly state the third result help us with reweighting, maybe change the sentence to:\n\"Third, K(N) enables pressure reweighting at fixed temperature. For each N, K(N) scales linearly with reservoir pressure. Its values at a reference pressure therefore determine its values at other pressures, from which the corresponding MPDs and mean adsorption loadings can be calculated without further simulations.\"",
+  "status_v48": "keep",
+  "action": "the sentence already states the consequence"
+ },
+ {
+  "n": 24,
+  "page_v34": 6,
+  "text": "Fourth, macrostates N and N + 1 are equally probable at the pressure",
+  "comment": "\"Fourth, K(N) connects each loading step to an equal-probability pressure. Eq 5 gives the pressure at which macrostates N and N + 1 are equally probable:\"",
+  "status_v48": "keep",
+  "action": "same"
+ },
+ {
+  "n": 25,
+  "page_v34": 7,
+  "text": "Both forms",
+  "comment": "Replace \"Both forms\" with \"The Langmuir and Ruthven models\". as everal models and probability distributions are introduced before this sentence, which might confuse reader which model we are referring.",
+  "status_v48": "resolved",
+  "action": "phrase gone"
+ },
+ {
+  "n": 26,
+  "page_v34": 7,
+  "text": "In terms of the function",
+  "comment": "Replace with \"To separate the known Henry-law boundary from the loading dependence to be learned, we define the logarithmic ratio g(N) in Equation (8).\" to explain eq8's purpose",
+  "status_v48": "applies",
+  "action": "accept: say first that g is the quantity that the regression predicts"
+ },
+ {
+  "n": 27,
+  "page_v34": 7,
+  "text": "which is the change of the excess chemical potential with loading, the lattice gives g = ln(1 − N/Ns ) for every frame- work: one fixed function of the fractional loading. The free-volume form gives another fixed function.",
+  "comment": "Replacce with \"Here, g(N) describes the change in excess chemical potential relative to infinite dilution, expressed in dimensionless form. For the Langmuir model, g(N) follows ln(1 − N/Ns), giving the same dependence on fractional loading for every framework. The Ruthven model prescribes a different dependence through its free-volume expression. These models therefore assume a particular shape for the loading dependence rather than learning it from adsorption data.\" for more detailed explanation",
+  "status_v48": "applies",
+  "action": "with 26; short form"
+ },
+ {
+  "n": 28,
+  "page_v34": 7,
+  "text": "Deviations of g from the lattice form reflect the heterogeneity of the sites and the interactions between the adsorbed molecules.",
+  "comment": "Deviations of g from the Langmuir form reflect the combined effects of adsorption-site heterogeneity and adsorbate–adsorbate interactions.",
+  "status_v48": "applies",
+  "action": "accept as a term fix: Langmuir form instead of lattice form"
+ },
+ {
+  "n": 29,
+  "page_v34": 8,
+  "text": ", . . ., about 120,000 simulations in all.",
+  "comment": "Replace wtih \"..., with about 120,000 simulations in total.\"",
+  "status_v48": "resolved",
+  "action": "now 'approximately 119,000 in all'"
+ },
+ {
+  "n": 30,
+  "page_v34": 8,
+  "text": "Each ratio in eq 9 then lacks at least one of its two acceptance probabilities, so interpolation is required. 22 [M23: confirm which quantity ref 22 interpolates and state how the scheme used here differs from it] The acceptance probabilities themselves change steeply with N at low loading, whereas K(N) changes slowly, so we interpolated K.",
+  "comment": "Replace with \"Equation (9) requires the insertion acceptance probability at N and the deletion acceptance probability at N + 1. Because simulations were generally performed only at every fourth macrostate, these probabilities were not available at neighboring states. We therefore used a two-stage interpolation procedure: first, we interpolated the product (N + 1)ains(N) to calculate selected values of K; then, we interpolated ln K between those values.\" to explain in detail the interpolation process. \" for clearer explanation on introducing interpolation of K",
+  "status_v48": "applies",
+  "action": "accept one sentence: eq 9 needs the insertion probability at N and the deletion probability at N+1, which are not both available with every fourth macrostate"
+ },
+ {
+  "n": 31,
+  "page_v34": 12,
+  "text": "For each of the other temperatures, one factor that scales the pressure is fitted so that this model reproduces the isotherm, and ∆H is fitted to these factors.",
+  "comment": "replace with \"For each of the other temperatures, a pressure-scaling factor was fitted to align its isotherm with the initial CO2 fit at 278 K. The temperature dependence of these factors was then used to estimate ΔH.\"",
+  "status_v48": "applies",
+  "action": "SI: accept (initial fit at 278 K named)"
+ },
+ {
+  "n": 32,
+  "page_v34": 12,
+  "text": "The parameters are then fitted again to the isotherms at the three temperatures on the scaled pressures.",
+  "comment": "Replace with \"The Langmuir parameters were subsequently refined using the isotherms at all three temperatures, with pressures rescaled according to the fitted temperature dependence.\"",
+  "status_v48": "applies",
+  "action": "SI: accept (parameters refined)"
+ },
+ {
+  "n": 33,
+  "page_v34": 13,
+  "text": "(structures in Figure S3, all isotherms in Figure S4)",
+  "comment": "Make it into a sentence instead: \"Figure S3 shows the benchmark structures, and Figure S4 presents all benchmark isotherms.\"",
+  "status_v48": "resolved",
+  "action": "parenthesis gone"
+ },
+ {
+  "n": 34,
+  "page_v34": 13,
+  "text": "N2 in ZIF-9",
+  "comment": "I have sent over the GCMC results for ZIF9 N2 with corrected values, check again the error",
+  "status_v48": "applies",
+  "action": "data: corrected GCMC of N2 in ZIF-9 at 298 K; error 7.7% -> 2.2%"
+ },
+ {
+  "n": 35,
+  "page_v34": 14,
+  "text": "Two cases stand out.",
+  "comment": "\"Despite the generally close agreement with GCMC, two gas-MOF systems show larger discrepancies and warrant closer examination.\"",
+  "status_v48": "applies",
+  "action": "SI: after the correction only CO2 in MFU-5 remains"
+ },
+ {
+  "n": 36,
+  "page_v34": 15,
+  "text": "given below.",
+  "comment": "We can explain briefly at the end the K(x) and extended K(x) model are selected for following comparison. Something like \"We therefore focus on the three-input K(x) model as the simpler option requiring properties of the target gas only, and the extended model for its strong performance across all three gases when the additional inputs are available.\"",
+  "status_v48": "resolved",
+  "action": "phrase gone"
+ },
+ {
+  "n": 37,
+  "page_v34": 20,
+  "text": "Figure 6.",
+  "comment": "Consider labelling (b), (c), (e), (f) to \"Ideal selectivity\" instead of just \"selectivity\" for clarity",
+  "status_v48": "applies",
+  "action": "SI figure of the process quantities: label the panels 'Ideal selectivity'"
+ },
+ {
+  "n": 38,
+  "page_v34": 25,
+  "text": "GCMC at 8 pressures, dual-site Langmuir fitc,d",
+  "comment": "Could we consistently label the eight-pressure accuracy comparison as \"emulated GCMC\" to remind readers that it uses reference-isotherm loadings with added noise, rather than independent GCMC simulations?",
+  "status_v48": "resolved",
+  "action": "no emulated GCMC results in the text"
+ },
+ {
+  "n": 39,
+  "page_v34": 26,
+  "text": "three temperatures,",
+  "comment": "do we need to clarify why only this case show estimated cost for three temperatures?",
+  "status_v48": "resolved",
+  "action": "Figure 6a and its caption explain the value for three temperatures"
+ },
+ {
+  "n": 40,
+  "page_v34": 28,
+  "text": "Three subsets of the same size differ by up to 2.3 points, so that the differences between neighboring sizes are within this scatter.",
+  "comment": "This sentence should be more clear that we are referring to \"three randomly selected subsets ar a fixed-training-set size\" ",
+  "status_v48": "resolved",
+  "action": "SI now says 'the three random subsets of one size'"
+ },
+ {
+  "n": 41,
+  "page_v34": 31,
+  "text": "the quantities that a process model uses,",
+  "comment": "\"process-relevant adsorption properties\" shoud be clearer",
+  "status_v48": "resolved",
+  "action": "now 'process-relevant quantities'"
+ },
+ {
+  "n": 42,
+  "page_v34": 31,
+  "text": "quantities that a process model",
+  "comment": "\"process-relevant adsorption properties\"",
+  "status_v48": "resolved",
+  "action": "same as 41"
+ }
+]

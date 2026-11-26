@@ -1,0 +1,8 @@
+set,quantity,spearman,median_abs_rel_err_pct
+reference with 3% noise (E),wc,0.9996960937444784,0.587935842826981
+reference with 3% noise (E),wc_psa,0.9993540225173332,1.044573757395939
+reference with 3% noise (E),s_n2,0.9998162427292195,0.5552506476364238
+reference with 3% noise (E),s_n2_01,0.9999180159868826,0.45446034581910766
+reference with 3% noise (E),s_ch4,0.9996536882204522,0.5336342418605089
+reference with 3% noise (E),s_ch4_01,0.9999194295043501,0.4431840076165927
+reference with 3% noise (E),same_model,,100.0

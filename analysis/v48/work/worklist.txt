@@ -1,0 +1,12 @@
+## main text: CPU time of the regression
+   old ("31", "0.004")
+   new ("30", "0.004")
+## main text: example MOF of Figure 1
+   old ("10.2", "21.4")
+   new ("7.8", "17.6")
+
+==== manual
+## main text: break-even, one temperature
+   assert (rnd(full["breakeven_gcmc8_1T_lo"], 1000), rnd(r200["breakeven_gcmc8_1T_lo"], 1000), rnd(r200["breakeven_gcmc8_1T_hi"], 1000)) == ("58,000", "8,000", "25,000") and 195000 < float(full["breakeven_gcmc8_1T_hi"]) < 205000, "main text: break-even, one temperature"
+## main text: K(x) model against the Langmuir model
+   assert _pd("kn3", "langmuir") == [("-11.2", "-13.4", "-8.8"), ("-6.7", "-8.2", "-5.7"), ("-4.1", "-5.1", "-2.9")] and sorted(round(float(PR[(g, "kn3", "langmuir", "rmsre")]["first_better_pct"])) for g in GASES) in ([87, 87, 88], [87, 88, 88]), "main text: K(x) model against the Langmuir model"

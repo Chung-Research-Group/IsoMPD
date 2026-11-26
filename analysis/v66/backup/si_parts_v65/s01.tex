@@ -1,0 +1,89 @@
+% ----------------------------------------------------------------------------
+\section{Simulation Details}
+\label{sec:sim}
+
+\subsection{Force Field}
+\label{sec:ff}
+
+The same two force-field files, \texttt{force\_field\_mixing\_rules.def} and \texttt{pseudo\_atoms.def}, were used for the grand canonical Monte Carlo (GCMC), Widom, and transition-matrix Monte Carlo (TMMC) simulations. The first file sets the Lennard-Jones (LJ) potentials: they are truncated at the cutoff without a shift, analytical tail corrections are applied, and the parameters of unlike atom types follow the Lorentz--Berthelot mixing rules. The second file sets the masses and the partial charges of the adsorbate sites. Table~\ref{tab:ff} lists the LJ parameters and partial charges of the adsorbate models, and Table~\ref{tab:ffframework} lists the LJ parameters of the framework atom types. The LJ cutoff was 10~\AA{}, and Coulomb interactions were computed by Ewald summation with a relative precision of $10^{-6}$. The simulation cell was a supercell that spanned at least twice the LJ cutoff in each direction, and the frameworks were rigid. All simulations used RASPA~2;\cite{Dubbeldam2016} the TMMC simulations used the modified version of Mazur et al.\cite{Mazur2024} The fugacity coefficient was set to one in all simulations, so that all quoted pressures are fugacities of an ideal-gas reservoir, and all loadings and uptakes are absolute quantities.
+
+\begin{table}[H]
+\caption{Lennard-Jones Parameters and Partial Charges of the Adsorbate Models\tn{a}}
+\label{tab:ff}
+\tablestyle
+\begin{tabular}{ll S[table-format=3.1] S[table-format=1.2] S[table-format=+1.4]}
+\toprule
+Molecule & Site & {$\varepsilon/k_{\mathrm{B}}$ (K)} & {$\sigma$ (\AA)} & {Charge ($e$)} \\
+\midrule
+\tabinput{si_tables_v14/ff}
+\bottomrule
+\end{tabular}
+\tablenotes{\tn{a}All three molecules are rigid. \ce{CO2}: linear, C--O distance of 1.16~\AA. \ce{N2}: N--N distance of 1.10~\AA, with the positive charge at the center of mass.}
+\end{table}
+
+\begin{table}[H]
+\caption{Lennard-Jones Parameters of the Framework Atom Types\tn{a}}
+\label{tab:ffframework}
+\centering\setstretch{1.0}\footnotesize\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{l S[table-format=3.2] S[table-format=1.2] @{\hspace{16pt}} l S[table-format=3.2] S[table-format=1.2] @{\hspace{16pt}} l S[table-format=3.2] S[table-format=1.2] @{\hspace{16pt}} l S[table-format=3.2] S[table-format=1.2]}
+\toprule
+Element & {$\varepsilon/k_{\mathrm{B}}$} & {$\sigma$} & Element & {$\varepsilon/k_{\mathrm{B}}$} & {$\sigma$} & Element & {$\varepsilon/k_{\mathrm{B}}$} & {$\sigma$} & Element & {$\varepsilon/k_{\mathrm{B}}$} & {$\sigma$} \\
+\midrule
+\tabinput{si_tables_v14/ffframework}
+\bottomrule
+\end{tabular}
+\tablenotes{\tn{a}$\varepsilon/k_{\mathrm{B}}$ in K and $\sigma$ in \AA{}. \tn{b}From DREIDING; the other elements are from UFF.}
+\end{table}
+
+\paragraph{Adsorbates.} The three molecules are rigid. \ce{CO2} has the LJ parameters and charges of the Transferable Potentials for Phase Equilibria (TraPPE) force field.\cite{Potoff2001} \ce{N2} has LJ sites on the two atoms with the parameters of TraPPE\cite{Potoff2001} and point charges of $-0.4048\,e$ on the atoms and $+0.8096\,e$ at the center of mass. \ce{CH4} is one LJ site with the parameters of the united-atom model of Dubbeldam et al.\cite{Dubbeldam2004}
+
+\paragraph{Framework atoms.} The LJ parameters of N, O, C, H, S, F, B, Al, Si, P, Cl, Ca, Zn, and Fe are those of DREIDING,\cite{Mayo1990} and the parameters of the other elements are those of the universal force field (UFF).\cite{Rappe1992} The force field has parameters for \V{ff.nel} elements (Table~\ref{tab:ffframework}). The framework atoms carry the PACMAN partial charges that are supplied with the structure files of the database.\cite{Zhao2024pacman}
+
+\subsection{Widom Insertion}
+\label{sec:widom}
+
+One Widom insertion simulation in the empty framework at 298~K gave the Henry coefficient $\KH$ and the adsorption energy at infinite dilution $\UW$ of each gas in each metal--organic framework (MOF). Each simulation had 100,000 cycles and no initialization cycles. The force field, the framework charges, the LJ cutoff of 10~\AA{}, and the Ewald summation were those of the TMMC simulations. \ce{CH4} and \ce{N2} were inserted in one simulation. $\UW$ is the difference between the mean energy of the framework with one molecule and the mean energy of the empty framework,
+\begin{equation}
+\UW = \frac{\left\langle U \exp(-\beta U) \right\rangle}{\left\langle \exp(-\beta U) \right\rangle} ,
+\label{eq:uw}
+\end{equation}
+where $U$ is the energy of the inserted molecule, $\beta = 1/k_{\mathrm{B}}T_0$ with $T_0 = 298$~K, and the averages are over the insertions.
+
+Table~\ref{tab:widom} gives the statistics of the \V{w.n} simulations per gas. The relative uncertainty of $\KH$ is the uncertainty reported by the code divided by $\KH$. For \ce{CO2}, \V{w.CO2.n10} structures have a relative uncertainty above 10\% and \V{w.CO2.n30} structures have one above 30\%; these values were kept.
+
+\begin{table}[H]
+\caption{Statistics of the Widom Insertion Simulations (100,000 Cycles) for the \V{w.n} Structures}
+\label{tab:widom}
+\tablestyle
+\begin{tabular}{l S[table-format=1.2] S[table-format=1.1] S[table-format=2.0] S[table-format=2.0] S[table-format=+4.0] S[table-format=1.2]}
+\toprule
+ & \multicolumn{2}{c}{Relative uncertainty of $\KH$ (\%)} & \multicolumn{2}{c}{Structures above} & & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Gas & {Median} & {90th percentile} & {10\%} & {30\%} & {Median $\UW/k_{\mathrm{B}}$ (K)} & {Mean cost (core-h)\tn{a}} \\
+\midrule
+\tabinput{si_tables_v14/widom}
+\bottomrule
+\end{tabular}
+\tablenotes{\tn{a}\ce{CH4} and \ce{N2} share one simulation; its cost is given in both rows and counts once per structure. The mean cost for the three gases is \V{w.cpu.tot} core-hours per structure.}
+\end{table}
+
+\subsection{Monte Carlo Moves, Ghost Trials, and Code Versions}
+
+The macrostate probability distributions (MPDs) were computed by TMMC with a window of one macrostate: one canonical simulation per macrostate $N$ with Widom-type ghost insertions and deletions (the NVT+W method of the main text). Translation, rotation, reinsertion, and ghost-swap moves were selected with equal probability. A ghost-swap move was an insertion or a deletion with a probability of one-half each, with configurational-bias sampling with ten trial positions. A ghost trial is never accepted. It records the acceptance probability that the move would have at the reference fugacity $P_0 = 0.1$~bar, $\min[1,\ \beta P_0 V W_{\mathrm{new}}/(N+1)]$ for an insertion and $\min[1,\ N/(\beta P_0 V W_{\mathrm{old}})]$ for a deletion. Here $V$ is the volume of the simulation cell and $W$ is the Rosenbluth weight of the molecule normalized by its ideal-gas value. The simulations used the code of Mazur et al.\cite{Mazur2024} (RASPA2\_GC-TMMC, commit fd65f23) with a change of one function declaration, to \texttt{REAL CFBiasingLambda(int system, int comp);}. The saturation simulations and the benchmark GCMC simulations used translation, rotation, reinsertion, and insertion or deletion moves, selected with equal probability. $\Usat$ is the sum of the mean framework--adsorbate and adsorbate--adsorbate energies of the saturation simulation divided by the mean loading. It does not contain the tail corrections, which the macrostate energies contain. The TMMC code reports version 2.0.47 and was compiled with gcc 15.1. The saturation simulations and the Widom insertions used RASPA 2.0.50, compiled with gcc 8.5. The benchmark GCMC simulations (Section~\ref{sec:gcmc}) used version 2.0.50, except those at 298~K of the three gases in ZIF-20 and of \ce{CO2} and \ce{CH4} in UiO-66 and in ZIF-9, which used the installation of the TMMC code with the regular insertion and deletion moves.
+
+\subsection{Reported Probabilities and Their Normalization}
+\label{sec:norm}
+
+The code normalizes the reported probabilities by the number of counted trials and not by the number of attempted trials, which leaves a bounded error in the assembled MPDs. For each macrostate the code reports $\Pup(N) = S_{\mathrm{ins}}/n_{\mathrm{c}}$ and $\Pdown(N) = S_{\mathrm{del}}/n_{\mathrm{c}}$, where $S_{\mathrm{ins}}$ and $S_{\mathrm{del}}$ are the accumulated acceptance probabilities of the insertion and deletion trials and $n_{\mathrm{c}}$ is the number of counted trials of both kinds. An insertion trial in which every trial position overlaps with the framework or with an adsorbed molecule returns before it is counted (line 6960 of \texttt{mc\_moves.c}). With $\phi_N$ the fraction of the insertion trials at macrostate $N$ that are not counted, the mean acceptance probabilities over all trials are, for $N \geq 1$,
+\begin{equation}
+\ains(N) = (2 - \phi_N)\,\Pup(N) , \qquad \adel(N) = (2 - \phi_N)\,\Pdown(N) .
+\label{eq:phi}
+\end{equation}
+The output does not contain $n_{\mathrm{c}}$, so that $\phi_N$ is not known, and the assembly (Section~\ref{sec:assembly}) uses $\ains = 2\Pup$ and $\adel = 2\Pdown$. Each ratio $\Pi(N+1)/\Pi(N)$ with $N \geq 1$ then differs from its true value by the factor $(2 - \phi_{N+1})/(2 - \phi_N)$. These factors cancel along the sequence of macrostates, and $\Pi(N)/\Pi(1)$ differs by $(2 - \phi_N)/(2 - \phi_1)$, which lies between one-half and two.
+
+The uncounted trials are visible in the data, because $\Pdown$ cannot exceed 0.5 when all trials are counted. $\Pdown$ exceeds 0.5 in \V{pd.CO2.frac}\% (\ce{CO2}), \V{pd.CH4.frac}\% (\ce{CH4}), and \V{pd.N2.frac}\% (\ce{N2}) of the simulated macrostates with $N \geq 1$. To estimate the size of the effect, $2 - \phi_N$ was set to $\min[2,\ 1/\Pdown(N)]$ at every simulated macrostate, which is exact where the deletion is always accepted, and the factors of eq~\ref{eq:phi} were restored in all MPDs. The isotherms at 298~K changed by a root-mean-square relative difference between 0.05 and 100~bar with a median of \V{ov.CO2.med}\%, \V{ov.CH4.med}\%, and \V{ov.N2.med}\% and a maximum of \V{ov.CO2.max}\%, \V{ov.CH4.max}\%, and \V{ov.N2.max}\% for \ce{CO2}, \ce{CH4}, and \ce{N2}. This estimate covers only the macrostates at which the uncounted trials can be detected. Where $\Pdown$ is below 0.5, $\phi_N$ is not known, so that the estimate does not bound the effect. The bound is that of the preceding paragraph: no ratio $\Pi(N)/\Pi(1)$ is wrong by more than a factor of two, and an isotherm is affected only as far as $2 - \phi_N$ varies over the macrostates that carry the probability at a given pressure. The comparison with GCMC simulations in Section~\ref{sec:gcmc} tests the net effect for four MOFs. No correction was applied. \fillin[SI11]{Print the number of counted trials, $n_{\mathrm{c}}$, in the TMMC output and rerun the benchmark MOFs, so that $\phi_N$ is known and the size of the effect can be stated.}
+
+\subsection{The Macrostate $N = 0$}
+\label{sec:n0}
+
+The insertion probability recorded at $N = 0$ is not suitable for the first step of the MPD, for two reasons. First, the regular insertion move of RASPA sets the charge-scaling factors of the inserted molecule to one, but the ghost insertion does not, and in a simulation without adsorbate molecules these factors are still zero. The ghost insertions at $N = 0$ are therefore evaluated without the electrostatic interactions of the adsorbate. In an independent evaluation of the empty-framework insertion for UiO-66, the reported $\Pup(0)$ of \ce{CO2} and \ce{N2} (0.633 and 0.214) were reproduced without charges (0.626 and 0.215) and not with charges (0.435 and 0.138). Second, a deletion trial at $N = 0$ returns without being counted, and the insertion trials that end in an overlap are not counted either, so that $\ains(0) = (1 - \phi_0)\,\Pup(0)$ with an unknown $\phi_0$. The Widom insertion move of the same code includes the electrostatic interactions and counts every insertion. The first step of every MPD, $K(0)$, was therefore taken from the Widom simulation for the three gases (eq~\ref{eq:widom}), and $\Pup(0)$ was not used.

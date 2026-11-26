@@ -1,0 +1,23 @@
+\subsection{Error against the Distance to the Training Set}
+\label{sec:domain}
+
+The models interpolate in the space of their inputs, so that the distance of a MOF to the training MOFs in this space is a candidate for a measure of whether a prediction can be trusted. The inputs of each model were standardized with the mean and the standard deviation of the training MOFs, and the distance $d$ of a MOF was taken as its mean Euclidean distance to the five nearest training MOFs. For this distance only, a $\Usat$ that is not defined was replaced by $\UW$ of the gas. Table~\ref{tab:domain} gives the errors of the \V{sp.testused} test MOFs by quartile of $d$. For the $K(x)$ model, the farthest quartile has higher errors than the nearest for the three gases, but the errors do not grow steadily from quartile to quartile. The rank correlation between $d$ and the RMSRE is weak (\V{dm.rho.kx.min} to \V{dm.rho.kx.max}, with $p$ values of 0.04 to 0.10). For the extended $K(x)$ model, the errors grow with $d$ for \ce{CO2} (rank correlation of \V{dm.rho.ext.max}), whereas for \ce{CH4} and \ce{N2} the correlation is 0.11 and the farthest quartile has lower errors than the two middle quartiles. The test MOFs have no related structure in the training set, so that a small distance does not indicate a nearly identical training structure. For the test MOFs of the nearest quartile of its $d$, the extended $K(x)$ model is more accurate than the $K(x)$ model for \V{dm.better.q1.min}\% to \V{dm.better.q1.max}\% of the MOFs, and for those of the farthest quartile, for \V{dm.better.q4.min}\% to \V{dm.better.q4.max}\%.
+
+\begin{table}[H]
+\caption{Median RMSRE of the Test MOFs by Quartile of the Distance to the Training Set\tn{a}}
+\label{tab:domain}
+\tablestyle
+\begin{tabular}{ll c cccc cc c}
+\toprule
+ & & & \multicolumn{4}{c}{Median RMSRE (\%)} & \multicolumn{2}{c}{90th percentile (\%)} & \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-9}
+Gas & Model & $\rho$\tn{b} & Q1 & Q2 & Q3 & Q4 & Q1 & Q4 & $n_{95}$\tn{c} \\
+\midrule
+\tabinput{si_tables_v14/domain}
+\bottomrule
+\end{tabular}
+\tablenotes{\tn{a}298~K, 0.05 to 100~bar, \V{sp.testused} test MOFs, each counted once. Q1 is the quartile nearest to the training MOFs. The distance is computed in the space of the inputs of each model (4 and 17 input quantities). \tn{b}Spearman coefficient between the distance and the RMSRE. \tn{c}Number of test MOFs beyond the 95th percentile of the distance of the training MOFs.}
+\end{table}
+
+The test set says little about MOFs far from the training set. Only \V{dm.n95.min} to \V{dm.n95.max} of the \V{sp.testused} test MOFs have a $d$ above the 95th percentile of the training MOFs, for which $d$ was computed with respect to the other training MOFs. The use of the models for a database with other kinds of structures therefore requires TMMC simulations for a random sample of the new structures; because the distance is a weak indicator of the error, it does not replace this check.
+

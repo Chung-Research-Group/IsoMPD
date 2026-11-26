@@ -1,0 +1,13 @@
+{'gas': 'CO2', 'model': 'kx', 'spearman': 0.142, 'p_value': 0.04447043877382087, 'median_q1': 7.0119, 'median_q2': 7.5987, 'median_q3': 7.3452, 'median_q4': 9.0213, 'p90_q1': 14.92, 'p90_q4': 21.99, 'n_beyond_p95': 13, 'median_beyond_p95': 8.93, 'median_within_p95': 7.59, 'n_beyond_p99': 1, 'median_beyond_p99': 2.35}
+   same MOFs, K(x) model: nearest quartile 6.57 farthest 11.14 | extended better for 0.66 and 0.63
+{'gas': 'CO2', 'model': 'kx_ext', 'spearman': 0.41, 'p_value': 1.5668071806083201e-09, 'median_q1': 4.0382, 'median_q2': 5.5636, 'median_q3': 6.6431, 'median_q4': 9.4867, 'p90_q1': 8.87, 'p90_q4': 17.79, 'n_beyond_p95': 8, 'median_beyond_p95': 14.46, 'median_within_p95': 6.15, 'n_beyond_p99': 1, 'median_beyond_p99': 8.18}
+{'gas': 'CH4', 'model': 'kx', 'spearman': 0.117, 'p_value': 0.09723765314963076, 'median_q1': 4.4826, 'median_q2': 7.5756, 'median_q3': 6.826, 'median_q4': 5.6853, 'p90_q1': 11.31, 'p90_q4': 14.36, 'n_beyond_p95': 8, 'median_beyond_p95': 8.12, 'median_within_p95': 5.51, 'n_beyond_p99': 1, 'median_beyond_p99': 0.06}
+   same MOFs, K(x) model: nearest quartile 4.77 farthest 5.69 | extended better for 0.68 and 0.55
+{'gas': 'CH4', 'model': 'kx_ext', 'spearman': 0.112, 'p_value': 0.11447694440520319, 'median_q1': 3.6258, 'median_q2': 5.7076, 'median_q3': 5.7024, 'median_q4': 5.4572, 'p90_q1': 8.41, 'p90_q4': 10.39, 'n_beyond_p95': 8, 'median_beyond_p95': 4.35, 'median_within_p95': 5.11, 'n_beyond_p99': 1, 'median_beyond_p99': 0.06}
+{'gas': 'N2', 'model': 'kx', 'spearman': 0.136, 'p_value': 0.053829881009261525, 'median_q1': 2.6241, 'median_q2': 2.7501, 'median_q3': 2.667, 'median_q4': 3.3926, 'p90_q1': 7.28, 'p90_q4': 6.65, 'n_beyond_p95': 9, 'median_beyond_p95': 3.77, 'median_within_p95': 2.7, 'n_beyond_p99': 0, 'median_beyond_p99': ''}
+   same MOFs, K(x) model: nearest quartile 2.39 farthest 3.09 | extended better for 0.68 and 0.63
+{'gas': 'N2', 'model': 'kx_ext', 'spearman': 0.113, 'p_value': 0.10926439465144841, 'median_q1': 1.8875, 'median_q2': 2.7116, 'median_q3': 2.9357, 'median_q4': 2.3818, 'p90_q1': 5.4, 'p90_q4': 6.46, 'n_beyond_p95': 8, 'median_beyond_p95': 2.22, 'median_within_p95': 2.46, 'n_beyond_p99': 1, 'median_beyond_p99': 0.82}
+{'quartile': 1, 'nsat_co2_lo': 6.4, 'nsat_co2_hi': 50.0, 'n': 498, 'tmmc': 49.9, 'inputs': 1.85, 'ratio': 27.0}
+{'quartile': 2, 'nsat_co2_lo': 50.0, 'nsat_co2_hi': 77.3, 'n': 525, 'tmmc': 128.5, 'inputs': 2.87, 'ratio': 44.8}
+{'quartile': 3, 'nsat_co2_lo': 77.3, 'nsat_co2_hi': 111.8, 'n': 518, 'tmmc': 282.8, 'inputs': 4.32, 'ratio': 65.4}
+{'quartile': 4, 'nsat_co2_lo': 111.8, 'nsat_co2_hi': 186.4, 'n': 523, 'tmmc': 578.1, 'inputs': 6.11, 'ratio': 94.6}

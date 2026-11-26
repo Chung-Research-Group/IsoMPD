@@ -1,0 +1,15 @@
+quantity,value
+tmmc_mean,262.1982
+tmmc_median,176.9236
+tmmc_q25,76.9493
+tmmc_q75,374.7862
+inputs_mean,3.8091
+inputs_median,3.3103
+inputs_q25,2.2376
+inputs_q75,4.9963
+ratio_13512,8.0364
+ratio_137953,39.8388
+ratio_280000,50.9438
+ratio_300000,51.8801
+ratio_325000,52.9277
+train_cost,395796.0000

@@ -1,0 +1,45 @@
+check,gas,value,reference,unit,abs_difference
+"first stage, array geo",all,0.0,0.0,max abs difference,0.0
+"first stage, array lnMc",all,0.0,0.0,max abs difference,0.0
+"first stage, array lnVp",all,0.0,0.0,max abs difference,0.0
+"first stage, array lnVg",all,0.0,0.0,max abs difference,0.0
+"first stage, array SAc",all,0.0,0.0,max abs difference,0.0
+"first stage, NH (all 2,064 structures)",CO2,0.0,0.0,"max abs difference, ln N_max",0.0
+"first stage, UH (all 2,064 structures)",CO2,0.0,0.0,"max abs difference, K",0.0
+"first stage, NH (all 2,064 structures)",CH4,0.0,0.0,"max abs difference, ln N_max",0.0
+"first stage, UH (all 2,064 structures)",CH4,0.0,0.0,"max abs difference, K",0.0
+"first stage, NH (all 2,064 structures)",N2,0.0,0.0,"max abs difference, ln N_max",0.0
+"first stage, UH (all 2,064 structures)",N2,0.0,0.0,"max abs difference, K",0.0
+"second stage, ln Pi of the 201 test MOFs against routes_CO2.pkl",CO2,0.0,0.0,max abs difference,0.0
+"kn3_geow rmsre_median, recomputed from the retrained models",CO2,10.100289997578999,10.100289997578999,%,0.0
+"kn3_geow rmsre_median, recomputed from the stored ln Pi",CO2,10.100289997578999,10.100289997578999,%,0.0
+"kn3_geow rmsre_lo, recomputed from the retrained models",CO2,9.091549001485564,9.091549001485564,%,0.0
+"kn3_geow rmsre_lo, recomputed from the stored ln Pi",CO2,9.091549001485564,9.091549001485564,%,0.0
+"kn3_geow rmsre_hi, recomputed from the retrained models",CO2,11.851639691935345,11.851639691935345,%,0.0
+"kn3_geow rmsre_hi, recomputed from the stored ln Pi",CO2,11.851639691935345,11.851639691935345,%,0.0
+"kn3_geow rmsre_p90, recomputed from the retrained models",CO2,28.963656020195153,28.963656020195153,%,0.0
+"kn3_geow rmsre_p90, recomputed from the stored ln Pi",CO2,28.963656020195153,28.963656020195153,%,0.0
+"second stage, ln Pi of the 201 test MOFs against routes_CH4.pkl",CH4,0.0,0.0,max abs difference,0.0
+"kn3_geow rmsre_median, recomputed from the retrained models",CH4,9.315114096775606,9.315114096775606,%,0.0
+"kn3_geow rmsre_median, recomputed from the stored ln Pi",CH4,9.315114096775606,9.315114096775606,%,0.0
+"kn3_geow rmsre_lo, recomputed from the retrained models",CH4,7.842313990014003,7.842313990014003,%,0.0
+"kn3_geow rmsre_lo, recomputed from the stored ln Pi",CH4,7.842313990014003,7.842313990014003,%,0.0
+"kn3_geow rmsre_hi, recomputed from the retrained models",CH4,11.192965300169085,11.192965300169085,%,0.0
+"kn3_geow rmsre_hi, recomputed from the stored ln Pi",CH4,11.192965300169085,11.192965300169085,%,0.0
+"kn3_geow rmsre_p90, recomputed from the retrained models",CH4,25.126549779763383,25.126549779763383,%,0.0
+"kn3_geow rmsre_p90, recomputed from the stored ln Pi",CH4,25.126549779763383,25.126549779763383,%,0.0
+"second stage, ln Pi of the 201 test MOFs against routes_N2.pkl",N2,0.0,0.0,max abs difference,0.0
+"kn3_geow rmsre_median, recomputed from the retrained models",N2,5.100913852880605,5.100913852880605,%,0.0
+"kn3_geow rmsre_median, recomputed from the stored ln Pi",N2,5.100913852880605,5.100913852880605,%,0.0
+"kn3_geow rmsre_lo, recomputed from the retrained models",N2,4.1286045088946794,4.1286045088946794,%,0.0
+"kn3_geow rmsre_lo, recomputed from the stored ln Pi",N2,4.1286045088946794,4.1286045088946794,%,0.0
+"kn3_geow rmsre_hi, recomputed from the retrained models",N2,5.867961404191984,5.867961404191984,%,0.0
+"kn3_geow rmsre_hi, recomputed from the stored ln Pi",N2,5.867961404191984,5.867961404191984,%,0.0
+"kn3_geow rmsre_p90, recomputed from the retrained models",N2,14.030264080203775,14.030264080203775,%,0.0
+"kn3_geow rmsre_p90, recomputed from the stored ln Pi",N2,14.030264080203775,14.030264080203775,%,0.0
+"first stage, median |U_sat error| on the test set (c_sat_models_test.csv)",CO2,132.8745125443702,132.8745125443702,K,0.0
+"first stage, median ratio of predicted to simulated N_max on the test set (c_sat_models_test.csv)",CO2,0.9722543521175778,0.9722543521175778,-,0.0
+"first stage, median |U_sat error| on the test set (c_sat_models_test.csv)",CH4,61.754053373651914,61.754053373651914,K,0.0
+"first stage, median ratio of predicted to simulated N_max on the test set (c_sat_models_test.csv)",CH4,0.9904539074267873,0.9904539074267873,-,0.0
+"first stage, median |U_sat error| on the test set (c_sat_models_test.csv)",N2,33.28265425802829,33.28265425802829,K,0.0
+"first stage, median ratio of predicted to simulated N_max on the test set (c_sat_models_test.csv)",N2,0.9795364923911999,0.9795364923911999,-,0.0

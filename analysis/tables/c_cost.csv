@@ -1,0 +1,14 @@
+route,core_hours_per_MOF_three_gases,basis
+"TMMC, every fourth macrostate (reference MPDs)",262.198,"measured, 2,064 MOFs"
+"GCMC, 22 pressures, one temperature",29.160,estimated from the benchmark structures
+"GCMC, 5 pressures, one temperature",6.627,estimated
+"GCMC, 3 pressures, one temperature",3.976,estimated
+"Widom (100,000 cycles) + saturation GCMC",8.413,measured
+"Widom (10,000 cycles) + saturation GCMC",3.808,"measured, 2,064 MOFs"
+"Widom (100,000 cycles), N_sat from geometry",5.117,measured
+"Widom (10,000 cycles), N_sat from geometry",0.512,"measured, 2,064 MOFs"
+
+gas,TMMC_mean,saturation_GCMC_mean,isotherm_22P_estimate,isotherm_22P_benchmark_mean,widom_100k_mean
+CO2,149.925,1.6728,17.789,17.174,2.322
+CH4,21.040,0.2656,2.560,2.133,2.795
+N2,91.233,1.3584,8.811,7.661,2.795

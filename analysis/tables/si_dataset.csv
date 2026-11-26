@@ -1,0 +1,4 @@
+gas,n_mof,macrostates_all,sampled_states,planned_every4,Nmax_median,Nmax_min,Nmax_max,n_Nmax4,n_full_low,n_train,n_val,n_test,g_train,g_val,g_test,g_all,n_test_used,g_test_used,n_single_groups_test
+CO2,2064,187712,47660,47660,85.0,7,205,0,0,1470,182,206,1029,143,170,1315,201,165,147
+CH4,2064,149548,38379,38172,69.0,4,184,66,65,1470,182,206,1029,143,170,1315,201,165,147
+N2,2064,126213,32485,32320,59.0,4,155,58,54,1470,182,206,1029,143,170,1315,201,165,147

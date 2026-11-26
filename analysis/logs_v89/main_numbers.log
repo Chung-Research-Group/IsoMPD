@@ -1,0 +1,222 @@
+
+=== data set
+{'n_before': 2095, 'n_after': 2064, 'split': {'train': 1653, 'val': 205, 'test': 206}, 'groups': {'train': 1284, 'val': 172, 'test': 177}, 'groups_total': 1633}
+test used 201 groups 165 | systems with floor(1.1 Nsat) < 4: {'CO2': '0', 'CH4': '65', 'N2': '54'} | sampled states 118524
+key coverage {'topology_unknown': 850, 'full_key': 1100, 'no_MOFid': 114} no valid topology label: 964 (47%)
+top 10% = 20 MOFs; top 20% = 40
+CO2 U_sat undefined for 0 structures
+CH4 U_sat undefined for 56 structures
+N2 U_sat undefined for 32 structures
+
+=== Widom statistics (Methods)
+median rel. error %: 0.8 / 0.5 / 0.3 | > 10%: {'CO2': '67', 'CH4': '1', 'N2': '0'}
+
+=== K(0): Widom against TMMC (benchmark paragraph)
+median difference: -0.03 / -0.01 / 0.04 | 5th/95th: {'CO2': ('-0.09', '0.13'), 'CH4': ('-0.06', '0.10'), 'N2': ('-0.02', '0.15')} | n: {'CO2': '2062', 'CH4': '2051', 'N2': '2048'}
+columns of si_k0_tmmc_by_mof: ['gas', 'mof', 'first_k', 'widom_rel', 'd_held', 'd_ext', 'U_widom', 'U_tmmc']
+
+=== cost (abstract, intro, cost section)
+TMMC 262.20 | inputs 8.413 | inputs short Widom 3.808 | Widom only 5.117 / short 0.512 | GCMC 22 P 29.16, 8 P 10.60, 8 P x 3 T 31.8 | TMMC/GCMC22 9.0 | TMMC/inputs 31.2 | inputs/TMMC 3.2% | limit 32.2 | GCMC8/inputs 1.26 | Widom-only/GCMC8 0.48, short 0.048
+gas,TMMC_mean,saturation_GCMC_mean,isotherm_22P_estimate,isotherm_22P_benchmark_mean,widom_100k_mean
+CO2,149.925,1.6728,17.789,17.174,2.322
+CH4,21.040,0.2656,2.560,2.133,2.795
+N2,91.233,1.3584,8.811,7.661,2.795
+
+
+=== example MOF (Figure 1c)
+2011[V][bpq]3[ASR]1 CO2 RMSRE K(x) 7.4 Langmuir 17.6 | test median 6.9
+  x = 0.2: reference K below the Langmuir line by a factor of 0.85
+  x = 0.5: reference K below the Langmuir line by a factor of 1.64
+  x = 0.8: reference K below the Langmuir line by a factor of 8.99
+  CO2: reference K at x = 0.5 below the Langmuir line for 71% of the test MOFs, median factor 1.55
+  CH4: reference K at x = 0.5 below the Langmuir line for 75% of the test MOFs, median factor 1.37
+  N2: reference K at x = 0.5 below the Langmuir line for 72% of the test MOFs, median factor 1.21
+14-node representation: 0.5 / 0.5 / 0.2
+
+=== accuracy at 298 K (Table 1)
+  langmuir                           median 17.3 / 12.5 / 6.8 | p90 44.7 / 27.2 / 14.4 | MAE 0.62 / 0.29 / 0.09 | bias 14 / 9 / 4 | steps 0 / 0 / 0 | CI 15.7 / 10.8 / 5.7 to 21.5 / 14.1 / 7.2
+  kn2                                median 10.1 / 7.2 / 2.8 | p90 23.7 / 17.5 / 9.2 | MAE 0.29 / 0.15 / 0.04 | bias -3 / -2 / -0 | steps 1 / 4 / 0 | CI 9.2 / 6.4 / 2.3 to 12.1 / 7.7 / 3.1
+  kn3_nousat                         median 8.8 / 6.4 / 3.0 | p90 23.0 / 16.9 / 9.0 | MAE 0.28 / 0.14 / 0.04 | bias -2 / -0 / -1 | steps 2 / 2 / 0 | CI 7.9 / 5.5 / 2.4 to 9.6 / 7.3 / 3.4
+  kn3                                median 6.9 / 5.6 / 2.6 | p90 17.3 / 14.4 / 7.7 | MAE 0.22 / 0.12 / 0.04 | bias -2 / -0 / -0 | steps 4 / 4 / 1 | CI 6.1 / 5.0 / 2.3 to 8.1 / 6.4 / 3.0
+  kn3_geow                           median 10.1 / 9.3 / 5.1 | p90 29.0 / 25.1 / 14.0 | MAE 0.37 / 0.23 / 0.08 | bias -2 / -1 / -1 | steps 4 / 2 / 0 | CI 9.1 / 7.8 / 4.1 to 11.9 / 11.2 / 5.9
+  kn3_geo                            median 12.2 / 10.6 / 6.0 | p90 37.3 / 28.8 / 17.6 | MAE 0.45 / 0.26 / 0.10 | bias -3 / -3 / -0 | steps 2 / 3 / 0 | CI 10.3 / 8.6 / 4.9 to 14.6 / 11.6 / 6.7
+  kn3x_nousat                        median 7.0 / 5.1 / 2.4 | p90 17.1 / 13.0 / 6.6 | MAE 0.20 / 0.10 / 0.04 | bias -1 / -1 / -0 | steps 5 / 1 / 0 | CI 6.2 / 4.6 / 2.1 to 8.4 / 5.8 / 2.8
+  kn3x                               median 5.7 / 4.9 / 2.2 | p90 13.1 / 10.5 / 6.1 | MAE 0.16 / 0.09 / 0.03 | bias -1 / -1 / -0 | steps 5 / 1 / 0 | CI 5.2 / 4.2 / 1.9 to 6.4 / 5.6 / 2.6
+  all_kh                             median 8.2 / 5.3 / 2.6 | p90 18.9 / 13.4 / 7.0 | MAE 0.24 / 0.12 / 0.04 | bias -1 / -0 / -0 | steps 3 / 4 / 0 | CI 7.2 / 4.4 / 2.2 to 9.9 / 6.4 / 2.9
+  nn_kh                              median 9.9 / 6.7 / 2.5 | p90 26.7 / 18.0 / 8.7 | MAE 0.31 / 0.15 / 0.04 | bias 1 / -0 / -0 | steps 0 / 0 / 0 | CI 8.5 / 5.4 / 2.2 to 11.2 / 7.5 / 3.2
+  all                                median 16.2 / 14.9 / 13.7 | p90 75.1 / 38.9 / 40.9 | MAE 0.34 / 0.18 / 0.08 | bias 2 / -1 / -1 | steps 7 / 1 / 0 | CI 14.6 / 12.8 / 10.7 to 19.5 / 16.1 / 16.4
+  nearest                            median 22.3 / 17.8 / 17.5 | p90 78.2 / 56.4 / 55.8 | MAE 0.45 / 0.23 / 0.11 | bias -2 / -1 / 0 | steps 0 / 0 / 0 | CI 18.0 / 14.8 / 13.1 to 26.6 / 22.3 / 20.6
+  pcamlp (median of seeds; range)    median 21.3 / 19.1 / 17.8 | p90 100.6 / 52.2 / 49.2 | MAE 0.44 / 0.28 / 0.12 | bias 6 / 2 / -0 | steps 139 / 120 / 123 | CI 19.5 / 17.7 / 17.5 to 24.8 / 21.0 / 19.4
+  deeponet                           median 26.1 / 25.3 / 27.9 | p90 91.2 / 54.5 / 47.3 | MAE 0.47 / 0.26 / 0.12 | bias 4 / -3 / -5 | steps 1 / 2 / 1 | CI 22.2 / 22.2 / 24.9 to 31.1 / 28.9 / 29.4
+  rank30                             median 0.1 / 0.2 / 0.3 | p90 0.3 / 0.7 / 0.8 | MAE 0.00 / 0.00 / 0.00 | bias 0 / 0 / -0 | steps 2 / 2 / 0 | CI 0.1 / 0.1 / 0.2 to 0.1 / 0.2 / 0.3
+  kn3 - langmuir: CO2: -11.2 (-12.74, -8.79) better 82% | CH4: -7.2 (-8.53, -5.71) better 81% | N2: -4.2 (-5.18, -3.10) better 84%
+  kn3 - kn3_nousat: CO2: -1.8 (-2.17, -0.98) better 64% | CH4: -0.3 (-0.88, +0.00) better 57% | N2: -0.2 (-0.37, -0.04) better 60%
+  kn3_nousat - kn2: CO2: -0.8 (-1.73, +0.15) better 57% | CH4: -0.4 (-1.08, -0.09) better 62% | N2: +0.0 (-0.11, +0.20) better 47%
+  kn3 - kn2: CO2: -2.6 (-4.03, -1.33) better 69% | CH4: -1.6 (-2.14, -0.50) better 63% | N2: -0.2 (-0.45, +0.02) better 56%
+  kn3x - kn3: CO2: -1.6 (-1.98, -1.01) better 68% | CH4: -1.1 (-1.48, -0.44) better 64% | N2: -0.4 (-0.57, -0.09) better 61%
+  kn3x - kn3x_nousat: CO2: -1.1 (-2.01, -0.44) better 61% | CH4: -0.3 (-0.68, -0.16) better 61% | N2: -0.1 (-0.22, +0.00) better 58%
+  kn3x_nousat - kn3_nousat: CO2: -2.2 (-2.99, -1.45) better 72% | CH4: -0.8 (-1.83, -0.60) better 68% | N2: -0.4 (-0.63, -0.27) better 65%
+  kn3 - all_kh: CO2: -1.0 (-1.97, -0.20) better 59% | CH4: +0.0 (-0.43, +0.76) better 50% | N2: +0.2 (-0.15, +0.43) better 47%
+  kn3x - all_kh: CO2: -2.1 (-3.09, -1.46) better 69% | CH4: -0.4 (-1.08, -0.14) better 59% | N2: -0.1 (-0.24, -0.00) better 58%
+  kn3 - nn_kh: CO2: -2.3 (-3.83, -0.56) better 61% | CH4: +0.0 (-0.75, +1.06) better 50% | N2: -0.1 (-0.60, +0.25) better 52%
+  all_kh - nn_kh: CO2: -1.5 (-3.15, +0.48) better 55% | CH4: -1.4 (-2.50, -0.19) better 59% | N2: -0.1 (-0.45, +0.07) better 55%
+  kn3_geow - kn3: CO2: +2.8 (+1.52, +4.33) better 32% | CH4: +3.1 (+1.52, +4.38) better 31% | N2: +2.1 (+1.28, +3.00) better 29%
+  kn3_geow - langmuir: CO2: -7.7 (-10.69, -5.39) better 71% | CH4: -3.6 (-4.99, -1.02) better 62% | N2: -1.2 (-2.58, +0.41) better 58%
+  relative reduction extended vs K(x): 17 / 12 / 15 % | K(x) vs Langmuir: 60 / 55 / 61 % | K(x) vs 3 inputs: 22 / 13 / 13 %
+  Langmuir, fitted capacity: c = 0.85 / 0.85 / 0.90 errors 12.6 / 8.3 / 4.9 | free volume fitted 12.9 / 9.0 / 5.8 | K(x) better for 76 / 76 / 85 % | relative reduction 45 / 33 / 46 %
+  transfer [K(x) model]: same 6.9 / 5.6 / 2.6 | loo 12.8 / 7.5 / 5.6 | pooled 7.4 / 5.8 / 2.5 | loo/same 1.85 / 1.35 / 2.11
+  transfer [without U_sat]: same 8.8 / 6.4 / 3.0 | loo 15.3 / 10.1 / 9.2 | pooled 9.4 / 6.3 / 2.9 | loo/same 1.73 / 1.59 / 3.06
+  transfer [without U_W and U_sat]: same 10.1 / 7.2 / 2.8 | loo 13.1 / 10.9 / 10.0 | pooled 9.6 / 6.2 / 3.4 | loo/same 1.30 / 1.51 / 3.57
+  rms ln K (window): K(x) 0.42 / 0.28 / 0.08 Langmuir 1.10 / 0.66 / 0.27
+  energy per molecule, error at x >= 0.8 [kn3_nousat]: 117 / 85 / 46 K (3.3 / 3.2 / 2.4 %); all nodes 69 / 42 / 22 K
+  energy per molecule, error at x >= 0.8 [kn3]: 44 / 26 / 19 K (1.2 / 1.0 / 1.1 %); all nodes 33 / 17 / 10 K
+  energy per molecule, error at x >= 0.8 [kn3x_nousat]: 108 / 51 / 30 K (3.0 / 1.9 / 1.6 %); all nodes 60 / 26 / 15 K
+  energy per molecule, error at x >= 0.8 [kn3x]: 50 / 31 / 22 K (1.4 / 1.2 / 1.2 %); all nodes 38 / 18 / 10 K
+  ablation [test set] kx             6.9 / 5.6 / 2.6 | p90 17.3 / 14.4 / 7.7
+  ablation [test set] kx_nousat      8.8 / 6.4 / 3.0 | p90 23.0 / 16.9 / 9.0
+  ablation [test set] kx_geo         6.3 / 5.0 / 2.6 | p90 16.0 / 11.3 / 6.4
+  ablation [test set] kx_xn          6.5 / 5.0 / 2.5 | p90 13.5 / 11.7 / 7.1
+  ablation [test set] kx_xw          7.3 / 5.2 / 2.6 | p90 16.0 / 13.5 / 7.2
+  ablation [test set] kx_xu          7.4 / 5.6 / 2.4 | p90 17.8 / 13.9 / 6.8
+  ablation [test set] kx_cross       6.0 / 4.5 / 2.3 | p90 13.2 / 11.7 / 6.0
+  ablation [test set] kx_ext_nousat  7.0 / 5.1 / 2.4 | p90 17.1 / 13.0 / 6.6
+  ablation [test set] kx_ext         5.7 / 4.9 / 2.2 | p90 13.1 / 10.5 / 6.1
+  ablation [five-fold cross-validation] kx             8.1 / 5.7 / 2.6 | p90 18.2 / 14.1 / 7.6
+  ablation [five-fold cross-validation] kx_nousat      9.7 / 6.8 / 2.9 | p90 23.8 / 17.7 / 8.7
+  ablation [five-fold cross-validation] kx_ext         6.4 / 4.8 / 2.3 | p90 14.7 / 10.9 / 6.0
+  ablation [five-fold cross-validation] kx_ext_nousat  7.5 / 5.4 / 2.4 | p90 18.7 / 12.8 / 6.6
+
+=== temperature
+  250-350 K kn3_median             6.3-7.1 / 5.1-6.0 / 2.3-2.9 | 278-318 K 6.9-7.1 / 5.3-5.8 / 2.5-2.7 | 200-400 K 3.2-7.1 / 4.3-6.0 / 2.1-3.4
+  250-350 K kn3_nousat_median      8.3-9.2 / 5.8-7.1 / 2.7-3.5 | 278-318 K 8.7-9.0 / 6.1-6.8 / 2.9-3.0 | 200-400 K 3.7-9.2 / 5.1-7.1 / 2.2-4.6
+  250-350 K kn3x_median            5.3-6.1 / 4.5-5.1 / 2.0-2.5 | 278-318 K 5.7-6.1 / 4.8-5.1 / 2.2-2.3 | 200-400 K 3.2-6.1 / 3.9-5.1 / 1.9-3.1
+  250-350 K kn3x_nousat_median     6.1-7.4 / 4.6-5.6 / 2.2-2.8 | 278-318 K 6.7-7.4 / 5.0-5.2 / 2.3-2.5 | 200-400 K 3.7-7.4 / 3.9-5.9 / 1.9-4.0
+  250-350 K kn3_geow_median        8.2-11.7 / 7.2-11.4 / 3.5-7.0 | 278-318 K 9.1-11.2 / 8.7-10.4 / 4.2-5.9 | 200-400 K 6.8-11.7 / 5.2-12.5 / 2.6-9.4
+  250-350 K langmuir_median        14.7-20.0 / 12.3-13.1 / 6.3-7.1 | 278-318 K 17.1-18.6 / 12.5-12.9 / 6.6-7.1 | 200-400 K 5.9-20.8 / 9.4-13.5 / 5.7-8.4
+  250-350 K second_order_median    0.0-1.4 / 0.0-0.7 / 0.0-1.0 | 278-318 K 0.0-0.2 / 0.0-0.1 / 0.0-0.2 | 200-400 K 0.0-5.6 / 0.0-2.3 / 0.0-4.6
+  250-350 K second_order_p90       0.0-2.7 / 0.0-1.3 / 0.0-2.2 | 278-318 K 0.0-0.4 / 0.0-0.2 / 0.0-0.3 | 200-400 K 0.0-11.1 / 0.0-4.3 / 0.0-10.5
+  250 K: K(x) 6.3 / 5.9 / 2.9 (3 inputs 8.8 / 6.9 / 3.5) | extended 5.3 / 5.1 / 2.5 (15 inputs 7.1 / 5.6 / 2.8) | Langmuir 14.7 / 12.4 / 6.9 | geow 11.5 / 11.4 / 7.0 | 2nd order change 0.6 / 0.6 / 1.0 p90 1.8 / 1.3 / 2.2 | P(Nmax)>1%: 10 bar 2 / 1 / 0, 30 bar 9 / 8 / 9, 100 bar 36 / 58 / 92
+  278 K: K(x) 6.9 / 5.8 / 2.7 (3 inputs 9.0 / 6.8 / 3.0) | extended 6.1 / 5.1 / 2.3 (15 inputs 7.4 / 5.2 / 2.5) | Langmuir 17.1 / 12.7 / 7.1 | geow 11.2 / 10.4 / 5.9 | 2nd order change 0.1 / 0.1 / 0.2 p90 0.4 / 0.2 / 0.3 | P(Nmax)>1%: 10 bar 1 / 1 / 0, 30 bar 2 / 2 / 1, 100 bar 11 / 21 / 47
+  298 K: K(x) 6.9 / 5.6 / 2.6 (3 inputs 8.8 / 6.4 / 3.0) | extended 5.7 / 4.9 / 2.2 (15 inputs 7.0 / 5.1 / 2.4) | Langmuir 17.3 / 12.5 / 6.8 | geow 10.1 / 9.3 / 5.1 | 2nd order change 0.0 / 0.0 / 0.0 p90 0.0 / 0.0 / 0.0 | P(Nmax)>1%: 10 bar 0 / 0 / 0, 30 bar 1 / 1 / 0, 100 bar 4 / 9 / 13
+  318 K: K(x) 7.1 / 5.3 / 2.5 (3 inputs 8.7 / 6.1 / 2.9) | extended 5.7 / 4.8 / 2.2 (15 inputs 6.7 / 5.0 / 2.3) | Langmuir 18.6 / 12.9 / 6.6 | geow 9.1 / 8.7 / 4.2 | 2nd order change 0.2 / 0.1 / 0.1 p90 0.4 / 0.2 / 0.3 | P(Nmax)>1%: 10 bar 0 / 0 / 0, 30 bar 1 / 1 / 0, 100 bar 2 / 5 / 5
+  350 K: K(x) 7.0 / 5.1 / 2.3 (3 inputs 8.3 / 5.8 / 2.7) | extended 5.4 / 4.5 / 2.0 (15 inputs 6.1 / 4.6 / 2.2) | Langmuir 20.0 / 13.0 / 6.3 | geow 8.2 / 7.2 / 3.5 | 2nd order change 1.4 / 0.7 / 0.8 p90 2.7 / 1.3 / 1.6 | P(Nmax)>1%: 10 bar 0 / 0 / 0, 30 bar 0 / 1 / 0, 100 bar 1 / 3 / 2
+  373 K: K(x) 6.9 / 5.0 / 2.2 (3 inputs 7.5 / 5.5 / 2.4) | extended 5.2 / 4.3 / 2.1 (15 inputs 5.7 / 4.5 / 2.0) | Langmuir 20.4 / 13.5 / 6.1 | geow 7.4 / 6.2 / 3.1 | 2nd order change 3.0 / 1.4 / 1.5 p90 5.9 / 2.6 / 3.1 | P(Nmax)>1%: 10 bar 0 / 0 / 0, 30 bar 0 / 0 / 0, 100 bar 1 / 1 / 1
+  398 K: K(x) 6.6 / 4.5 / 2.1 (3 inputs 6.8 / 5.2 / 2.2) | extended 5.0 / 4.1 / 2.0 (15 inputs 5.2 / 3.9 / 1.9) | Langmuir 20.6 / 13.0 / 5.8 | geow 6.8 / 5.3 / 2.7 | 2nd order change 5.4 / 2.3 / 2.5 p90 10.7 / 4.2 / 4.9 | P(Nmax)>1%: 10 bar 0 / 0 / 0, 30 bar 0 / 0 / 0, 100 bar 1 / 1 / 0
+  400 K: K(x) 6.6 / 4.4 / 2.1 (3 inputs 6.8 / 5.1 / 2.2) | extended 5.0 / 4.1 / 1.9 (15 inputs 5.1 / 3.9 / 1.9) | Langmuir 20.8 / 13.0 / 5.7 | geow 6.8 / 5.2 / 2.6 | 2nd order change 5.6 / 2.3 / 2.6 p90 11.1 / 4.3 / 5.1 | P(Nmax)>1%: 10 bar 0 / 0 / 0, 30 bar 0 / 0 / 0, 100 bar 0 / 1 / 0
+  [langmuir] 278 K 17.1 / 12.7 / 7.1 | 318 K 18.6 / 12.9 / 6.6
+  [kn2] 278 K 10.7 / 7.9 / 4.2 | 318 K 10.5 / 7.4 / 3.8
+  [kn3_nousat] 278 K 9.0 / 6.8 / 3.0 | 318 K 8.7 / 6.1 / 2.9
+  [kn3] 278 K 6.9 / 5.8 / 2.7 | 318 K 7.1 / 5.3 / 2.5
+  [kn3_geo] 278 K 13.4 / 11.5 / 6.8 | 318 K 11.8 / 9.2 / 5.0
+  [kn3_geow] 278 K 11.2 / 10.4 / 5.9 | 318 K 9.1 / 8.7 / 4.2
+  [reference MPD, predicted energies (kn3)] 278 K 0.5 / 0.3 / 0.2 | 318 K 0.5 / 0.3 / 0.1
+  [kn3 MPD, simulated energies] 278 K 6.8 / 5.6 / 2.6 | 318 K 7.0 / 5.4 / 2.5
+  [reference MPD, second order] 278 K 0.1 / 0.1 / 0.2 | 318 K 0.2 / 0.1 / 0.1
+  [kn3x] 278 K 6.1 / 5.1 / 2.3 | 318 K 5.7 / 4.8 / 2.2
+  [kn3x_nousat] 278 K 7.4 / 5.2 / 2.5 | 318 K 6.7 / 5.0 / 2.3
+  second-order change at 373 K: median 3.0 / 1.4 / 1.5 | p90 5.9 / 2.6 / 3.1
+  second-order change at 398 K: median 5.4 / 2.3 / 2.5 | p90 10.7 / 4.2 / 4.9
+  variance nodes, median relative error %: K(x) 12 / 10 / 11 extended 10 / 9 / 7
+  400 K kn3_second         6.8 / 4.7 / 2.3
+  400 K kn3_first          9.7 / 5.7 / 4.0
+  400 K kn3x_second        5.2 / 4.1 / 2.0
+  400 K kn3_second_refvar  6.6 / 4.5 / 2.1
+  400 K kn3x_first         8.3 / 5.2 / 3.6
+  K(x), second-order form, 250-400 K: 6.2-7.2 / 4.7-6.1 / 2.2-3.0 | extended: 5.1-6.1 / 4.1-5.1 / 2.0-2.5
+  truncation at 278 K, 100 bar: P(Nmax) > 1% for 11 / 21 / 47 % | loss > 1% for 2 / 6 / 10 % (values of the table are percentages)
+
+=== process-relevant quantities (Table 2)
+  kn3          rho 0.94 0.95 0.95 0.91 0.97 0.97 | err 12 14 9 10 7 7 | kept of top 10% 20 20 20 20 20 20 of 20
+  kn3_nousat   rho 0.94 0.94 0.94 0.89 0.96 0.96 | err 15 17 12 12 8 7 | kept of top 10% 20 20 20 20 20 20 of 20
+  kn3x         rho 0.97 0.96 0.97 0.96 0.97 0.98 | err 9 13 6 6 5 5 | kept of top 10% 20 20 20 20 20 20 of 20
+  kn3x_nousat  rho 0.96 0.94 0.96 0.94 0.97 0.98 | err 12 17 8 9 6 6 | kept of top 10% 20 20 19 20 20 20 of 20
+  langmuir     rho 0.92 0.88 0.89 0.87 0.91 0.95 | err 30 33 19 14 12 10 | kept of top 10% 17 20 19 20 20 20 of 20
+  kn3_geow     rho 0.95 0.87 0.96 0.93 0.97 0.98 | err 13 19 8 9 7 5 | kept of top 10% 20 20 20 20 19 20 of 20
+  all          rho 0.90 0.89 0.75 0.69 0.57 0.67 | err 23 23 17 18 31 33 | kept of top 10% 19 19 17 19 12 15 of 20
+  nearest      rho 0.90 0.86 0.74 0.62 0.43 0.49 | err 21 27 23 26 34 41 | kept of top 10% 18 17 15 17 14 15 of 20
+  all_kh       rho 0.96 0.94 0.95 0.93 0.96 0.97 | err 11 15 10 9 7 7 | kept of top 10% 20 20 20 20 20 20 of 20
+  kn3: MOFs with a non-positive value (per quantity): [0, 0, 0, 0, 0, 0]
+  kn3x: MOFs with a non-positive value (per quantity): [0, 0, 0, 0, 0, 0]
+
+=== isotherm-model fits (Table 3)
+  [P] kn3        rho 0.94 0.94 0.94 0.95 0.92 0.92 | err 11 13 17 16 21 20 | dH CO2 0.30 kJ/mol
+  [P] kn3_geow   rho 0.95 0.87 0.96 0.96 0.92 0.93 | err 11 20 15 15 17 18 | dH CO2 0.93 kJ/mol
+  [P] langmuir   rho 0.92 0.86 0.92 0.92 0.87 0.87 | err 30 33 26 26 30 29 | dH CO2 2.50 kJ/mol
+  [P] pcamlp     rho 0.91 0.83 0.31 0.32 0.34 0.33 | err 21 27 61 59 61 57 | dH CO2 0.20 kJ/mol
+  [P] reference: single-site fits 24 | deviation of the fit 0.1-10 bar (CO2, N2, CH4): 1.6 / 10.6 / 7.1
+  [P] whole isotherm reference  vs reference fit (CO2, N2, CH4): 0 / 0 / 0 | vs reference MPD: 2 / 11 / 8
+  [P] whole isotherm kn3        vs reference fit (CO2, N2, CH4): 9 / 8 / 9 | vs reference MPD: 9 / 11 / 12
+  [P] whole isotherm kn3_geow   vs reference fit (CO2, N2, CH4): 11 / 10 / 14 | vs reference MPD: 12 / 15 / 15
+  [P] whole isotherm langmuir   vs reference fit (CO2, N2, CH4): 18 / 20 / 21 | vs reference MPD: 17 / 31 / 25
+  [P] Henry constants of the fits, kn3 against reference (CO2, N2, CH4): 11 / 9 / 14
+  [Pb] kn3        rho 0.94 0.95 0.98 0.99 0.95 0.98 | err 10 13 5 4 10 6 | dH CO2 0.92 kJ/mol
+  [Pb] kn3_geow   rho 0.94 0.88 0.99 0.99 0.97 0.98 | err 12 22 5 4 8 5 | dH CO2 1.18 kJ/mol
+  [Pb] langmuir   rho 0.92 0.87 0.98 0.98 0.95 0.96 | err 23 22 10 10 12 9 | dH CO2 2.19 kJ/mol
+  [Pb] pcamlp     rho 0.89 0.87 0.35 0.35 0.41 0.38 | err 24 26 60 60 58 58 | dH CO2 1.00 kJ/mol
+  [Pb] reference: single-site fits 68 | deviation of the fit 0.1-10 bar (CO2, N2, CH4): 2.2 / 3.5 / 5.8
+  [Pb] Henry constants of the fits, kn3 against reference (CO2, N2, CH4): 2 / 2 / 3
+  [Pord] kn3        rho 0.94 0.94 0.94 0.95 0.92 0.92 | err 11 13 17 16 21 20 | dH CO2 0.30 kJ/mol
+  [Pord] kn3_geow   rho 0.95 0.87 0.96 0.96 0.92 0.93 | err 11 20 15 15 17 18 | dH CO2 0.93 kJ/mol
+  [Pord] langmuir   rho 0.92 0.86 0.92 0.92 0.87 0.87 | err 30 33 28 26 30 29 | dH CO2 2.50 kJ/mol
+  [Pord] pcamlp     rho 0.91 0.83 0.31 0.32 0.34 0.33 | err 21 27 61 59 61 57 | dH CO2 0.20 kJ/mol
+  [Pord] reference: single-site fits 24 | deviation of the fit 0.1-10 bar (CO2, N2, CH4): 1.6 / 10.6 / 7.1
+  [Pord] Henry constants of the fits, kn3 against reference (CO2, N2, CH4): 11 / 9 / 14
+  [Px] kn3x       rho 0.97 0.96 0.97 0.97 0.96 0.95 | err 9 14 11 12 14 15 | dH CO2 0.35 kJ/mol
+  [Px] reference: single-site fits 24 | deviation of the fit 0.1-10 bar (CO2, N2, CH4): 1.6 / 10.6 / 7.1
+  [Px] whole isotherm reference  vs reference fit (CO2, N2, CH4): 0 / 0 / 0 | vs reference MPD: 2 / 11 / 8
+  [Px] whole isotherm kn3x       vs reference fit (CO2, N2, CH4): 7 / 6 / 8 | vs reference MPD: 7 / 12 / 11
+  [Px] Henry constants of the fits, kn3x against reference (CO2, N2, CH4): 10 / 8 / 13
+  control (3% noise): [('wc', '0.96', '0.9995'), ('wc_psa', '1.69', '0.9987'), ('s_n2', '1.67', '0.9992'), ('s_n2_01', '1.75', '0.9991'), ('s_ch4', '1.95', '0.9985'), ('s_ch4_01', '2.03', '0.9983'), ('same_model', '97.51', '')]
+
+=== saturation loading from geometry
+  ratio median 0.97 / 0.99 / 0.98 | p10 0.82 / 0.79 / 0.85 | p90 1.29 / 1.21 / 1.25
+  kn3_geow: abs err below 1 bar 7.8 / 3.5 / 1.0 | from 10 bar 9.4 / 9.8 / 6.6
+  kn3: abs err below 1 bar 7.4 / 3.3 / 0.9 | from 10 bar 3.5 / 3.3 / 2.9
+
+=== cost section
+  short Widom: K(x) 8.2 / 6.3 / 3.6 | geow 11.3 / 10.5 / 6.3
+  GCMC k=3 ssl noise 0.0: 8.2 / 6.7 / 4.5
+  GCMC k=5 ssl noise 0.0: 6.6 / 5.3 / 3.3
+  GCMC k=8 dsl noise 0.0: 1.4 / 1.4 / 0.4
+  GCMC k=22 dsl noise 0.0: 1.3 / 1.3 / 0.4
+  GCMC k=8 dsl noise 0.02: 1.9 / 1.9 / 1.3
+  reference MPDs against GCMC, median first order: 1.5 / 1.5 / 1.5
+
+=== cost including the training set
+  random   n=   50 C_train     13879 | K(x) 10.7 / 7.8 / 4.4 | ext 11.9 / 7.8 / 4.3 | 5x/10x/20x 281 609 1462 | ratios 25.2562 55.0149 68.0565 | totals 21739.0 vs 549036.0
+  random   n=  100 C_train     26183 | K(x) 9.2 / 6.9 / 3.5 | ext 9.2 / 7.3 / 3.5 | 5x/10x/20x 530 1149 2758 | ratios 16.1277 46.2958 66.5381 | totals 34043.0 vs 549036.0
+  random   n=  200 C_train     54147 | K(x) 8.8 / 7.1 / 3.2 | ext 8.4 / 6.6 / 2.9 | 5x/10x/20x 1096 2376 5704 | ratios 8.8544 34.0363 63.3271 | totals 62007.0 vs 549036.0
+  random   n=  400 C_train    108309 | K(x) 8.1 / 6.1 / 3.0 | ext 7.2 / 5.4 / 2.5 | 5x/10x/20x 2193 4752 11410 | ratios 4.7262 22.4975 57.914 | totals 116169.0 vs 549036.0
+  random   n=  800 C_train    207939 | K(x) 7.8 / 5.9 / 2.8 | ext 6.5 / 5.1 / 2.4 | 5x/10x/20x 4210 9123 21906 | ratios 2.5442 13.8565 50.0452 | totals 215799.0 vs 549036.0
+  random   n= 1200 C_train    324451 | K(x) 7.3 / 5.7 / 2.8 | ext 5.9 / 4.7 / 2.3 | 5x/10x/20x 6569 14235 34180 | ratios 1.6522 9.5617 43.1835 | totals 332310.0 vs 549036.0
+  full     n= 1470 C_train    395796 | K(x) 6.9 / 5.6 / 2.6 | ext 5.7 / 4.9 / 2.2 | 5x/10x/20x 8013 17365 41697 | ratios 1.3602 8.0364 39.8387 | totals 403656.0 vs 549036.0
+  spread of three subsets (max over sizes and gases): 1.0010000000000003
+  fit core-seconds: {'kx': '23.3', 'kx_ext': '38.6'} | prediction per MOF: {'kx': '0.0031', 'kx_ext': '0.0033'}
+  break-even: {'breakeven_gcmc8_3T_lo': '14134', 'breakeven_gcmc8_3T_hi': '16916', 'breakeven_gcmc8_1T_lo': '58243', 'breakeven_gcmc8_1T_hi': '180676'} | 200: {'breakeven_gcmc8_3T_lo': '1934', 'breakeven_gcmc8_3T_hi': '2314', 'breakeven_gcmc8_1T_lo': '7968', 'breakeven_gcmc8_1T_hi': '24718'}
+  distance [kx] nearest quartile 7.0 / 4.5 / 2.6 | farthest 9.0 / 5.7 / 3.4 | Spearman 0.14 / 0.12 / 0.14
+  distance [kx_ext] nearest quartile 4.0 / 3.6 / 1.9 | farthest 9.5 / 5.5 / 2.4 | Spearman 0.41 / 0.11 / 0.11
+  extended better: nearest quartile 66 / 68 / 68 % | farthest 63 / 55 / 63 %
+  cost by quartile of N_sat: [('1', '49.9', '1.85'), ('2', '128.5', '2.87'), ('3', '282.8', '4.32'), ('4', '578.1', '6.11')]
+
+=== cross-validation at three temperatures
+  250 K nousat    8.3 / 7.5 / 3.5 | p90 20.3 / 18.6 / 9.8
+  250 K baseline  6.6 / 5.9 / 3.0 | p90 14.6 / 13.5 / 7.9
+  250 K A_nousat  6.5 / 6.2 / 2.9 | p90 16.7 / 13.8 / 7.6
+  250 K A         5.2 / 5.1 / 2.6 | p90 11.9 / 11.0 / 6.5
+  298 K nousat    9.7 / 6.8 / 2.9 | p90 23.8 / 17.7 / 8.7
+  298 K baseline  8.1 / 5.7 / 2.6 | p90 18.2 / 14.1 / 7.6
+  298 K A_nousat  7.5 / 5.4 / 2.4 | p90 18.7 / 12.8 / 6.6
+  298 K A         6.4 / 4.8 / 2.3 | p90 14.7 / 10.9 / 6.0
+  350 K nousat    8.9 / 5.8 / 2.5 | p90 21.8 / 15.6 / 7.5
+  350 K baseline  7.7 / 5.1 / 2.3 | p90 18.1 / 13.4 / 7.0
+  350 K A_nousat  6.6 / 4.8 / 2.1 | p90 17.0 / 11.2 / 5.7
+  350 K A         6.2 / 4.3 / 2.0 | p90 14.6 / 9.9 / 5.3
+  250 K baseline - nousat: CO2 -1.70 (-2.03, -1.41) folds 5/5 | CH4 -1.22 (-1.50, -1.04) folds 5/5 | N2 -0.36 (-0.45, -0.28) folds 5/5
+  298 K baseline - nousat: CO2 -1.51 (-1.83, -1.24) folds 5/5 | CH4 -0.70 (-0.90, -0.52) folds 5/5 | N2 -0.18 (-0.25, -0.13) folds 5/5
+  350 K baseline - nousat: CO2 -0.90 (-1.13, -0.69) folds 5/5 | CH4 -0.37 (-0.47, -0.25) folds 5/5 | N2 -0.11 (-0.15, -0.08) folds 5/5
+  250 K A - A_nousat: CO2 -1.22 (-1.38, -1.03) folds 5/5 | CH4 -0.70 (-0.85, -0.59) folds 5/5 | N2 -0.21 (-0.27, -0.16) folds 5/5
+  298 K A - A_nousat: CO2 -0.91 (-1.13, -0.71) folds 5/5 | CH4 -0.36 (-0.50, -0.29) folds 5/5 | N2 -0.10 (-0.14, -0.06) folds 5/5
+  350 K A - A_nousat: CO2 -0.49 (-0.62, -0.37) folds 5/5 | CH4 -0.20 (-0.30, -0.12) folds 5/5 | N2 -0.08 (-0.11, -0.05) folds 5/5
+  250 K A - baseline: CO2 -1.14 (-1.38, -0.94) folds 5/5 | CH4 -0.84 (-0.99, -0.67) folds 5/5 | N2 -0.24 (-0.33, -0.16) folds 5/5
+  298 K A - baseline: CO2 -1.55 (-1.81, -1.23) folds 5/5 | CH4 -0.90 (-1.08, -0.70) folds 5/5 | N2 -0.27 (-0.35, -0.19) folds 5/5
+  350 K A - baseline: CO2 -1.33 (-1.62, -1.12) folds 5/5 | CH4 -0.74 (-0.94, -0.60) folds 5/5 | N2 -0.24 (-0.30, -0.19) folds 5/5

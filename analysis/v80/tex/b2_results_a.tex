@@ -1,0 +1,67 @@
+\section{Results and Discussion}
+
+\subsection{Accuracy at 298 K}
+
+The errors reported below are RMSREs of the uptake between 0.05 and 100~bar relative to the reference MPDs, which are also the training data. The reference MPDs themselves were tested against independent GCMC simulations. For four benchmark MOFs of the training set, their isotherms agree with GCMC at 278, 298, and 318~K with a median RMSRE of 1.5\% for each of the three gases. This is the level of the statistical uncertainty of the GCMC loadings (median, 1.4\%). For one of the twelve systems, \ce{CO2} in MFU-5, the RMSRE is 7\% to 16\% (Section~\SIref{sec:gcmc}). For 20 test MOFs at 250, 298, and 350~K, the medians are 2.2\%, 2.7\%, and 2.1\%. Against the same GCMC data, the $K(x)$ model has errors of 7.7\%, 6.0\%, and 4.1\% (Table~\SIref{tab:gcmc20}).
+
+A reference MPD and its prediction take $K(0)$ from the same Widom insertion. Their isotherms therefore agree in the Henry regime by construction, and an error of the Henry coefficient does not appear in the errors relative to the reference MPDs. Where three values are given without the names of the gases, they refer to \ce{CO2}, \ce{CH4}, and \ce{N2}, in this order.
+
+Figure~\ref{fig:route}c shows what the model has to learn, for a test MOF whose RMSRE for \ce{CO2} (7.8\%; Langmuir model, 17.6\%) is close to the median of the test set. The reference $K$ starts at the Widom value and stays within 20\% of the Langmuir line up to a fractional loading of 0.4. It then falls below the line, by a factor of 1.6 in $K$ at $x = 0.5$ and of 9.0 at $x = 0.8$. The Langmuir model, which has the same two limits, therefore overestimates the uptake at intermediate and high pressure. This deviation is typical in direction and in size. For 71\% to 74\% of the test MOFs, the reference $K$ at $x = 0.5$ lies below the Langmuir line, by a median factor of 1.5 for \ce{CO2}, 1.4 for \ce{CH4}, and 1.2 for \ce{N2}.
+
+The cross-validation over the clusters measures how well the $K(x)$ model accounts for this deviation. Each of the 2,064 structures is predicted by models that were not trained on its cluster, and these results are the primary measure of the accuracy in this work. The $K(x)$ model reproduces the reference isotherms with median RMSREs of 7.9\% for \ce{CO2} (95\% CI, 7.6 to 8.3), 5.5\% for \ce{CH4} (5.3 to 6.0), and 2.5\% for \ce{N2} (2.4 to 2.7) (Table~\ref{tab:models}). The Langmuir model with the same Henry coefficient and saturation loading, which has no fitted parameter, gives 20.1\%, 12.0\%, and 6.5\% for the same structures. The $K(x)$ model is the more accurate of the two for 84\% to 88\% of the 1,315 clusters. The median paired differences are $-12.0$ percentage points for \ce{CO2} (95\% CI, $-12.9$ to $-11.0$), $-6.8$ for \ce{CH4} ($-7.4$ to $-6.2$), and $-4.0$ for \ce{N2} ($-4.3$ to $-3.7$).
+
+\begin{table}[H]
+\caption{Simulations, Cost per MOF for the Three Gases, and Median RMSRE (\%) of the Isotherms by Route\tn{a}}
+\label{tab:models}
+\tablestyle\footnotesize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{l l c S[table-format=3.1] ccc ccc ccc}
+\toprule
+ & & & & \multicolumn{3}{c}{Cross-validation} & \multicolumn{6}{c}{Test set} \\
+\cmidrule(lr){5-7}\cmidrule(lr){8-13}
+ & & & {Cost} & \multicolumn{3}{c}{298 K} & \multicolumn{3}{c}{298 K} & \multicolumn{3}{c}{250 to 350 K} \\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+Route & Simulations\tn{b} & Inputs & {(core-h)} & \ce{CO2} & \ce{CH4} & \ce{N2} & \ce{CO2} & \ce{CH4} & \ce{N2} & \ce{CO2} & \ce{CH4} & \ce{N2} \\
+\midrule
+\tabinput{tables_v14/tab_models.tex}
+\bottomrule
+\end{tabular}
+\tablenotes{\tn{a}Errors relative to the reference MPDs between 0.05 and 100~bar; cross-validation over the clusters of the 2,064 MOFs (nested for the Widom-only model) and 201 test MOFs. Costs are means over the 2,064 MOFs without the TMMC simulations of the training MOFs. Last three columns: range of the medians at nine temperatures. Inputs, number of input quantities. \tn{b}Widom, Widom insertion; GCMC, saturation simulation. \tn{c}And $\UW$ at temperatures other than 298~K. \tn{d}Needs the simulations of the three gases. \tn{e}TMMC simulations alone.}
+\end{table}
+
+The remaining analyses use the test set, for which the models were trained on the 1,470 training MOFs. For the 201 test MOFs, the $K(x)$ model gives median RMSREs of 7.4\%, 5.5\%, and 2.5\% (Figure~\ref{fig:accuracy}) and mean absolute errors of 0.22, 0.12, and 0.04~mol/kg. The Langmuir model gives 17.5\%, 12.5\%, and 6.4\% and overestimates the uptake by a median of 14\%, 9\%, and 4\%. As in the cross-validation, the $K(x)$ model is the more accurate of the two for most clusters, here 82\% to 84\% of the 165 test clusters. The median paired differences are $-11.2$, $-6.7$, and $-4.1$ percentage points, and their CIs exclude zero (Table~\SIref{tab:paired}).
+
+\begin{figure}[H]
+\centering
+\includegraphics{fig_accuracy.pdf}
+\caption{Inputs of the models and median RMSRE of the isotherms at 298~K for the 201 test MOFs: (a) \ce{CO2}, (b) \ce{CH4}, and (c) \ce{N2}. The shaded rows are the three models of the package IsoMPD. Inputs, number of input quantities. $K(x)$ without energies, the $K(x)$ model without $\UW$ and $\Usat$ among its inputs; $K(x)$ without $\Usat$, the $K(x)$ model without $\Usat$. Structure descriptors, GBT model of the same nodes of $\ln K$ from the geometric descriptors, $\Nmax$ per mass, and energy histograms. Bars, 95\% CIs, which are smaller than the symbols for some rows; dashed line, $K(x)$ model; dotted line, median RMSRE of the reference MPDs against GCMC for the benchmark MOFs.}
+\label{fig:accuracy}
+\end{figure}
+
+The test set is a single draw of 165 clusters. For random sets of clusters of this size drawn from the cross-validation, the central 95\% of the medians of the $K(x)$ model span 7.0\% to 9.1\% for \ce{CO2}, 4.7\% to 6.6\% for \ce{CH4}, and 2.1\% to 3.1\% for \ce{N2}. The medians of the test set lie within these ranges (Section~\SIref{sec:twins}). Differences of a few tenths of a percentage point between the test set and the cross-validation are therefore within the variation between draws.
+
+Related structures in the training set lower the errors. When the 183 structures that share a cluster with a test MOF are added to the training set, the $K(x)$ model gives 7.0\%, 4.9\%, and 2.3\% for the test MOFs. The errors fall most for the 53 test MOFs that have such a structure in their cluster, from 8.5\%, 5.0\%, and 2.5\% to 5.3\%, 3.5\%, and 1.2\%. For the other 148 test MOFs, the errors are 7.1\%, 5.8\%, and 2.5\% without these structures in the training set and 7.1\%, 5.4\%, and 2.7\% with them.
+
+Part of the gain of the $K(x)$ model over the Langmuir model requires no property of the MOF beyond the two limits. A Langmuir model whose capacity is scaled by one constant per gas, fitted on the training set, gives 12.8\%, 8.3\%, and 5.0\% for the test MOFs. The mean curve of $\ln K(x) - \ln K(0)$ over the training MOFs of each gas, applied to every test MOF, gives 13.2\%, 7.3\%, and 5.4\% (Section~\SIref{sec:models}).
+
+The distribution of the errors has an upper tail. For one test cluster in ten, the RMSRE exceeds 17.4\% (\ce{CO2}), 14.1\% (\ce{CH4}), and 7.4\% (\ce{N2}). Two of the 201 predicted MPDs for \ce{CO2}, one for \ce{CH4}, and one for \ce{N2} give an isotherm with a spurious step.
+
+The MPDs themselves are predicted less accurately than the isotherms that follow from them. The median root-mean-square difference between the predicted and the reference $\ln K$ is 0.60, 0.43, and 0.10, compared with 1.30, 0.81, and 0.46 for the Langmuir model. In addition, $P^{\ast}_N$ of eq~\ref{eq:pn} does not increase over the whole range for 11, 21, and 5 of the 201 predicted MPDs, compared with 8, 1, and 0 of the reference MPDs of the same MOFs. The nodes are predicted by separate regressors, without a constraint on the shape of $K$. The errors of $\ln K$ are largest near saturation, where the loading depends weakly on the pressure (Table~\SIref{tab:mpderr}).
+
+\subsection{Temperature Range}
+
+Process models need isotherms at more than one temperature. With GCMC, these isotherms come from simulations at each temperature or from one temperature and the isosteric heat. With eq~\ref{eq:reweight}, they follow from the predicted MPD at 298~K and the predicted macrostate energies without a further simulation (Figure~\ref{fig:temperature}). At 278 and 318~K, the temperatures of the comparison with GCMC, the errors of the $K(x)$ model are within 0.5 percentage points of those at 298~K. Over the wider range from 250 to 350~K, they are 6.2\% to 7.4\% for \ce{CO2}, 5.3\% to 5.9\% for \ce{CH4}, and 2.2\% to 2.9\% for \ce{N2}. The Langmuir model with a constant energy $\UW$ per molecule gives 14.7\% to 20.0\%, 12.4\% to 13.1\%, and 6.3\% to 7.0\%.
+
+\begin{figure}[H]
+\centering
+\includegraphics{fig_temperature.pdf}
+\caption{Median RMSRE of the isotherms of the 201 test MOFs between 250 and 350~K: (a) \ce{CO2}, (b) \ce{CH4}, and (c) \ce{N2}. Predicted MPDs and the reference MPDs are reweighted with the first-order form. Open symbols, $K(x)$ model and reference MPDs against GCMC for 20 test MOFs (Table~\SIref{tab:gcmc20}). At 250~K, the largest macrostate limits the reference isotherms at 4\% to 9\% of the pressures (Table~\SIref{tab:trunc}).}
+\label{fig:temperature}
+\end{figure}
+
+In the cross-validation, the errors of the $K(x)$ model are 6.4\%, 5.8\%, and 2.9\% at 250~K and 7.7\%, 5.1\%, and 2.2\% at 350~K. The predicted energies contribute little to these errors. At 278 and 318~K, the reference MPDs reweighted with the predicted energies give isotherms with median RMSREs of 0.1\% to 0.5\% (Table~\SIref{tab:temp}).
+
+The low end of this range was checked for an effect of the largest macrostate. At low temperature and high pressure, the reweighted MPD reaches its largest macrostate, and the reference isotherm and the predicted isotherm are then truncated alike. At 250~K, this truncation affects 4\% (\ce{CO2}), 5\% (\ce{CH4}), and 9\% (\ce{N2}) of the pressures of the test MOFs and at least one pressure of 74, 96, and 183 of the 201 MOFs. To test whether this truncation lowers the errors, the errors were computed a second time without these pressures. At 250~K, the errors of the $K(x)$ model are then 6.0\%, 5.8\%, and 2.9\%, compared with 6.2\%, 5.9\%, and 2.9\% with these pressures. At the other temperatures, the two values differ by at most 0.2 percentage points (Table~\SIref{tab:trunc}). The truncation therefore does not lower the errors at low temperature. At the excluded pressures, where the reference isotherm is truncated, the predictions are not tested.
+
+How far the MPD at 298~K can be extrapolated depends on the terms beyond first order. For the reference MPDs, the second-order term was computed from the energy variances of the TMMC simulations. Between 250 and 350~K, this term changes the loading by a median of at most 1.4\% and a 90th percentile of at most 2.7\% (Section~\SIref{sec:temp}), which is comparable to the agreement of the reference MPDs with GCMC. The range of the first-order form is therefore taken as 250 to 350~K; the size of the third-order term was not estimated. GCMC simulations of 20 test MOFs cover this range. At 250 and 350~K, the reference MPDs agree with GCMC with median RMSREs of 1.5\% to 3.1\%, and the $K(x)$ model with 3.7\% to 8.1\% (Figure~\ref{fig:temperature} and Table~\SIref{tab:gcmc20}).
+
+Above 350~K the second-order term grows, to a median of 2.3\% to 5.6\% at 400~K. With energy variances predicted by the same regression, the second-order form gives 6.8\%, 4.6\%, and 2.2\% at 400~K, against 9.6\%, 5.5\%, and 4.1\% with the first-order form (Figure~\SIref{fig:tempsi}). The regeneration temperatures of a temperature swing process therefore need the second-order form, which was not tested against GCMC.

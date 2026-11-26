@@ -1,0 +1,61 @@
+% ----------------------------------------------------------------------------
+\section{Comparison with GCMC}
+\label{sec:gcmc}
+
+Independent GCMC isotherms were computed for the three gases in four benchmark MOFs (Figure~\ref{fig:structures}): UiO-66 (2014[Zr][fcu]3[ASR]3), ZIF-9 (2015[Co][sod]3[ASR]1), ZIF-20 (2007[Zn][lta]3[ASR]1), and MFU-5 (2010[Cu][nan]3[ASR]17). Each isotherm at 278, 298, and 318~K has 22 pressures ($10^{-5}$, $5 \times 10^{-5}$, $10^{-4}$, $5 \times 10^{-4}$, $10^{-3}$, $5 \times 10^{-3}$, 0.01, 0.05, 0.1, 0.5, 1, 5, and 10~bar, and every 10~bar from 20 to 100~bar), and each GCMC simulation had 10,000 initialization and 20,000 production cycles. The four structures belong to the training set.
+
+\begin{figure}[H]
+\centering
+\includegraphics{figS1_structures.pdf}
+\caption{Structures of the four benchmark MOFs, (a) UiO-66, (b) ZIF-9, (c) ZIF-20, and (d) MFU-5, drawn as slabs of the periodic framework viewed along [110], [111], [001], and [001], respectively, with the identifier of the Computation-Ready, Experimental (CoRE) MOF 2024 database, the pore-limiting diameter (PLD), and the largest-cavity diameter (LCD). Hydrogen atoms are omitted, the dashed line is the outline of the projected unit cell, and the scale bar is 10~\AA{}. Panel c shows the conventional cubic cell of the database entry, which is stored as its primitive cell, with the largest cavity at the center of the cell.}
+\label{fig:structures}
+\end{figure}
+
+The loadings of these GCMC simulations have a relative statistical uncertainty with a mean of \V{gn.mean}\% and a median of \V{gn.median}\% for their \V{gn.n} points at and above 0.05~bar.
+
+Figure~\ref{fig:gcmc} compares the isotherms from the reference MPDs (every fourth macrostate, Widom $K(0)$) with GCMC. The isotherms at 278 and 318~K follow from the MPD at 298~K by the first-order temperature extrapolation of Section~\ref{sec:temp}. Table~\ref{tab:gcmc} gives the RMSRE over the 15 GCMC pressures at and above 0.05~bar for the first-order extrapolation and with the second-order term. The second-order term changes the RMSRE of the individual systems by at most \V{bg.somax} percentage points. Over the twelve cases of each gas, the median RMSRE is \V{bg.CO2.all}\% for \ce{CO2}, \V{bg.CH4.all}\% for \ce{CH4}, and \V{bg.N2.all}\% for \ce{N2}. One system has larger errors. For \ce{CO2} in MFU-5 the RMSRE is \V{bgi.MFU5.CO2.278.fo}\%, \V{bgi.MFU5.CO2.298.fo}\%, and \V{bgi.MFU5.CO2.318.fo}\% at the three temperatures, because the interpolation between every fourth macrostate fails for this structure (Section~\ref{sec:interval}). \fillin[SI1]{The GCMC isotherms of \ce{N2} at 298~K in ZIF-9 and in UiO-66 are the repeated ones with the framework charges (files of 22 and 23 Nov; RMSRE 7.7\% and 3.2\% before, \V{bgi.ZIF9.N2.298.fo}\% and \V{bgi.UiO66.N2.298.fo}\% now). The GCMC inputs at 298~K of \ce{CH4} in UiO-66 and in ZIF-9 also did not read the framework charges. The \ce{CH4} model has no charges, so that these isotherms are not affected and were not repeated.}
+
+\begin{figure}[H]
+\centering
+\includegraphics{figS_gcmc.pdf}
+\caption{Isotherms of the four benchmark MOFs from the reference MPDs (lines) and from GCMC (symbols) at 278, 298, and 318~K. The MPDs were assembled from every fourth macrostate with the Widom $K(0)$; the isotherms at 278 and 318~K use the first-order temperature extrapolation. Rows, MOFs; columns, gases. The panel under each set of isotherms gives the deviation of the GCMC loading from the isotherm of the reference MPD at 0.05~bar and above; its scale is wider for \ce{CO2} in MFU-5. The dotted vertical line marks 0.05~bar, the lowest pressure at which the errors are evaluated.}
+\label{fig:gcmc}
+\end{figure}
+
+\begin{table}[H]
+\caption{RMSRE (\%) of the Isotherms from the Reference MPDs with Respect to GCMC for the Four Benchmark MOFs\tn{a}}
+\label{tab:gcmc}
+\tablestyle
+\begin{tabular}{ll S[table-format=2.1] S[table-format=2.1] S[table-format=2.1] S[table-format=2.1] S[table-format=2.1]}
+\toprule
+ & & \multicolumn{3}{c}{First order} & \multicolumn{2}{c}{Second order} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}
+MOF & Gas & {278 K} & {298 K} & {318 K} & {278 K} & {318 K} \\
+\midrule
+\tabinput{si_tables_v14/gcmc}
+\bottomrule
+\end{tabular}
+\tablenotes{\tn{a}MPDs at 298~K from every fourth macrostate with $K(0)$ from the Widom insertion and run-averaged energies; errors at the 15 GCMC pressures at or above 0.05~bar. First order and second order refer to the temperature extrapolation (Section~\ref{sec:temp}); at 298~K the two are equal. Median and Maximum: over the four MOFs. The maxima for \ce{CO2} are those of MFU-5.}
+\end{table}
+
+\subsection{Test MOFs between 250 and 350 K}
+\label{sec:gcmc20}
+
+The four benchmark MOFs belong to the training set, and their GCMC simulations cover 278 to 318~K. GCMC isotherms were therefore also computed for 20 test MOFs from 20 clusters, chosen to span the saturation loadings of \ce{CO2} in the test set (0.6 to 13.2~mol/kg). They cover 250, 298, and 350~K and eight pressures between 0.05 and 100~bar, with 10,000 initialization and 20,000 production cycles (1,440 simulations). Table~\ref{tab:gcmc20} gives the RMSRE of the isotherms from the reference MPDs and from the predicted MPDs relative to these GCMC loadings. The isotherms at 250 and 350~K follow from the first-order extrapolation, with the simulated energies for the reference MPDs and the predicted energies for the models.
+
+\begin{table}[H]
+\caption{Median RMSRE (\%) of the Isotherms against GCMC for 20 Test MOFs at 250, 298, and 350 K\tn{a}}
+\label{tab:gcmc20}
+\tablestyle
+\begin{tabular}{l c S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=2.1] S[table-format=2.1]}
+\toprule
+Gas & {$T$ (K)} & {GCMC\tn{b}} & {Reference MPD} & {$K(x)$} & {Extended $K(x)$} & {Widom-only} & {Langmuir} \\
+\midrule
+\tabinput{si_tables_v14/gcmc20}
+\bottomrule
+\end{tabular}
+\tablenotes{\tn{a}RMSRE over the eight pressures relative to the GCMC loading; medians over the 20 MOFs, and over the 60 cases of the three temperatures in the rows ``All''. \tn{b}Median relative statistical uncertainty of the GCMC loadings (\%).}
+\end{table}
+
+Over the three temperatures, the reference MPDs agree with GCMC with medians of \V{g20.CO2.All.ref}\%, \V{g20.CH4.All.ref}\%, and \V{g20.N2.All.ref}\%, and the medians at the single temperatures lie between \V{g20.ref.min}\% and \V{g20.ref.max}\%. These values are close to the statistical uncertainty of the GCMC loadings, which has a median of approximately 2\%. Against GCMC, the $K(x)$ model has errors of \V{g20.CO2.All.kx}\%, \V{g20.CH4.All.kx}\%, and \V{g20.N2.All.kx}\%. For the same MOFs and pressures, its errors relative to the reference MPDs are \V{g20.CO2.All.kxref}\%, \V{g20.CH4.All.kxref}\%, and \V{g20.N2.All.kxref}\%.
+

@@ -1,0 +1,44 @@
+"""Figure of the fits: quantities from the extended Langmuir model fitted to the isotherms of a predicted MPD against those from the same model fitted to the
+isotherms of the reference MPD (201 test MOFs, 298 K, fit with relative weighting; ext_fit_port.py Pb and ext_fit_port_x.py Pxb).
+(a-c) CO2 working capacity between 1 and 0.1 bar and competitive selectivities at 1 bar for the K(x) model and the Langmuir model.
+(d) Median absolute relative error of the six quantities for the four models.
+Legends: one boxed legend with the four models for all panels, between the two rows (color);
+in panels a to c a boxed key with the median errors of the two models."""
+import sys; sys.path.insert(0, "/home/claude/x/v14/c/figs")
+from common import *
+from metrics_c_const import EXCL
+from matplotlib.patches import Patch
+setup(); NAVY = "#1d3f72"
+B = read("c_extfitwf_Pb_by_mof.csv"); BX = read("c_extfitwf_Pxb_by_mof.csv"); M = {(r["set"], r["quantity"]): r for r in read("c_extfitwf_Pb_metrics.csv") + [r for r in read("c_extfitwf_Pxb_metrics.csv") if r["set"] == "kn3x"]}
+ref = {r["mof"]: r for r in B if r["set"] == "reference"}; refx = {r["mof"]: r for r in BX if r["set"] == "reference"}
+QS = ("wc", "wc_psa", "s_n2", "s_n2_01", "s_ch4", "s_ch4_01")
+assert len(ref) == 201 and set(ref) == set(refx) and not set(ref) & EXCL and all(abs(float(ref[m][q]) - float(refx[m][q])) <= 1e-6 * abs(float(ref[m][q])) for m in ref for q in QS), "reference fits of the two runs differ"
+PAN = (("wc", "CO$_2$ working capacity (mol/kg)", "1 to 0.1 bar", (0.03, 12)), ("s_n2", "CO$_2$/N$_2$ selectivity", "1 bar, 15% CO$_2$", (1.5, 3000)), ("s_ch4", "CO$_2$/CH$_4$ selectivity", "1 bar, equimolar", (0.6, 600)))
+fig = plt.figure(figsize=(fs.W, 4.7)); gs = fig.add_gridspec(2, 3, height_ratios=[1.0, 0.56], left=0.085, right=0.985, top=0.945, bottom=0.12, hspace=0.58, wspace=0.34); out = {}
+for j, ((key, lab, cond, (lo, hi)), let) in enumerate(zip(PAN, "abc")):
+    ax = fig.add_subplot(gs[0, j])
+    for route, kw in (("langmuir", dict(marker="s", ms=2.8, mfc="none", mec=fs.ORANGE, mew=0.6, alpha=0.9, zorder=2)), ("kn3", dict(marker="o", ms=3.3, mfc=fs.BLUE, mec="white", mew=0.35, zorder=3))):
+        s = [r for r in B if r["set"] == route]; assert len(s) == 201; x = np.array([float(ref[r["mof"]][key]) for r in s]); y = np.array([float(r[key]) for r in s])
+        out[(key, route)] = int(((x < lo) | (x > hi) | (y < lo) | (y > hi)).sum()); ax.plot(np.clip(x, lo, hi), np.clip(y, lo, hi), ls="none", clip_on=False, **kw)
+    ax.plot([lo, hi], [lo, hi], color=fs.INK, lw=0.7, zorder=1); ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(lo, hi); ax.set_ylim(lo, hi); ax.set_aspect("equal")
+    ax.set_xlabel("Fit to reference MPD"); ax.set_ylabel("Fit to predicted MPD" if j == 0 else ""); ax.set_title(lab, fontsize=8, fontweight="bold", pad=5); fs.tag(ax, cond, loc="lower right", color=fs.INK); fs.letter(ax, let, dx=-27 if j == 0 else -20)
+    tk = [t for t in (0.1, 1, 10, 100, 1000) if lo <= t <= hi]; fs.log_ticks(ax, "x", tk); fs.log_ticks(ax, "y", tk)
+    h = [fs.line(fs.BLUE, ls="none", marker="o", ms=3.6, mfc=fs.BLUE, mec="white", mew=0.35), fs.line(fs.ORANGE, ls="none", marker="s", ms=3.2, mfc="none", mec=fs.ORANGE, mew=0.7)]
+    boxed(ax.legend(h, [f"{float(M[('kn3', key)]['median_abs_rel_err_pct']):.0f}%", f"{float(M[('langmuir', key)]['median_abs_rel_err_pct']):.0f}%"], loc="upper left", ncol=2, fontsize=8, handlelength=0.8, handletextpad=0.15,
+                    columnspacing=0.9, borderpad=0.35, borderaxespad=0.45))
+# (d) median errors of the six quantities
+ax = fig.add_subplot(gs[1, :]); MODELS = (("langmuir", "Langmuir model", fs.ORANGE), ("kn3_geow", "Widom-only model", fs.AQUA), ("kn3", "$K(x)$ model", fs.BLUE), ("kn3x", "extended $K(x)$ model", NAVY))
+QLAB = ("1 to 0.1 bar", "5 to 1 bar", "1 bar", "0.1 bar", "1 bar", "0.1 bar"); QGRP = ((0, 1, "CO$_2$ working capacity"), (2, 3, "CO$_2$/N$_2$ selectivity"), (4, 5, "CO$_2$/CH$_4$ selectivity"))
+bw = 0.19
+for i, q in enumerate(QS):
+    for k, (s, lab, col) in enumerate(MODELS):
+        v = float(M[(s, q)]["median_abs_rel_err_pct"]); x = i + (k - 1.5) * bw; ax.bar(x, v, width=bw * 0.9, color=col, edgecolor="white", linewidth=0.5, zorder=3)
+        ax.text(x, v + 0.5, f"{v:.0f}", ha="center", va="bottom", fontsize=8, color=fs.INK)
+ax.set_xticks(range(len(QS))); ax.set_xticklabels(QLAB); ax.tick_params(axis="x", length=0); ax.set_xlim(-0.5, len(QS) - 0.5); ax.set_ylim(0, 29.5); ax.set_yticks([0, 10, 20]); ax.set_ylabel("Median error (%)"); ax.grid(axis="x", visible=False); fs.letter(ax, "d", dx=-27)
+for a_, b_, t in QGRP:
+    ax.plot([a_ - 0.42, b_ + 0.42], [-0.205, -0.205], transform=ax.get_xaxis_transform(), color=fs.INK, lw=0.6, clip_on=False)
+    ax.text((a_ + b_) / 2, -0.24, t, transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=8, fontweight="bold", color=fs.INK)
+lg = fig.legend([Patch(fc=c, ec="white") for _, _, c in MODELS], [l for _, l, _ in MODELS], loc="center", bbox_to_anchor=(0.535, 0.432), ncol=4, fontsize=8,
+                handlelength=1.1, handletextpad=0.5, columnspacing=1.8, borderpad=0.45); boxed(lg)
+print("MOFs outside the axes:", out); print({q: [round(float(M[(s, q)]["median_abs_rel_err_pct"]), 1) for s, _, _ in MODELS] for q in QS}); print({q: [round(float(M[(s, q)]["spearman"]), 2) for s, _, _ in MODELS] for q in QS})
+fs.save(fig, OUT + "fig_fits")

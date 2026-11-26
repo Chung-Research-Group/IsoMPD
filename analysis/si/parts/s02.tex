@@ -1,0 +1,72 @@
+% ----------------------------------------------------------------------------
+\section{Assembly of the MPDs and $K(0)$}
+\label{sec:assembly}
+
+\subsection{Relations between the MPD, $K(N)$, and the Isotherm}
+\label{sec:theory}
+
+The relations between the MPD, the function $K(N)$, and the isotherm are derived in the main text (eqs~\Mref{eq:mpd} to \Mref{eq:g} of the main text). Two steps that the main text states without derivation are given here. For a lattice of $N_{\mathrm{s}}$ equal and independent sites, each of which is occupied with probability $p$, $\Pi(N) = \binom{N_{\mathrm{s}}}{N}\,p^N (1-p)^{N_{\mathrm{s}}-N}$, so that $K(N) = (N+1)\,\Pi(N+1)/\Pi(N) = (N_{\mathrm{s}} - N)\,p/(1-p) = K(0)\,(1 - N/N_{\mathrm{s}})$ with $K(0) = N_{\mathrm{s}}\,p/(1-p)$. With $p/(1-p) = bP$, the mean loading $N_{\mathrm{s}}\,p$ is the Langmuir isotherm $N_{\mathrm{s}}\,bP/(1 + bP)$, and $K(0) = N_{\mathrm{s}}\,bP$ is the loading that Henry's law gives. Equation~\Mref{eq:db} of the main text follows from detailed balance between neighboring macrostates. In a grand canonical simulation at the reference state in which insertions and deletions are attempted with equal probability, $\Pi(N)\,\ains(N) = \Pi(N+1)\,\adel(N+1)$, where $\ains(N)$ and $\adel(N)$ are the mean acceptance probabilities of an insertion and of a deletion in macrostate $N$. Hence $K(N) = (N+1)\,\Pi(N+1)/\Pi(N) = (N+1)\,\ains(N)/\adel(N+1)$. Figure~\ref{fig:concept} illustrates the two operations of eqs~\Mref{eq:reweight} and \Mref{eq:loading} of the main text, reweighting in the pressure and averaging, for one MPD of the data set. The truncation of the MPD at $\Nmax$ is examined in Section~\ref{sec:trunc}, and the terms of the temperature expansion beyond first order in Section~\ref{sec:temp}.
+
+\begin{figure}[H]
+\centering
+\includegraphics{figS_concept.pdf}
+\caption{One MPD gives the whole isotherm, shown for \ce{CO2} in UiO-66 at 298~K. (a) Reweighting the MPD from the reference pressure $P_0 = 0.1$~bar to a pressure $P$ adds $N\ln(P/P_0)$ to $\lnPi(N)$. (b) The distribution $\Pi(N)$ moves to higher $N$; the numbers are the mean loadings in molecules per simulation cell. (c) The mean loadings at the three pressures (filled circles) lie on the isotherm obtained by reweighting to all pressures (line), which agrees with GCMC (open circles). The MPD is that of the data set, from TMMC at every fourth macrostate with the first step from a Widom insertion.}
+\label{fig:concept}
+\end{figure}
+
+\subsection{Sampling Schedule and Assembly}
+\label{sec:schedule}
+
+Simulations were run at $N = 0, 4, 8, \ldots$ up to the largest multiple of four that does not exceed the largest macrostate $\Nmax = \lfloor 1.1\,\Nsat \rfloor$, where $\Nsat$ is the saturation loading. For the \V{ds.CH4.low} \ce{CH4} and \V{ds.N2.low} \ce{N2} systems with $\lfloor 1.1\,\Nsat \rfloor < 4$, every macrostate from 0 to 4 was simulated, and $\Nmax$ was set to 4. The macrostate ranges of the three gases contain \V{ds.all.tot} macrostates, of which \V{ds.states.tot} were simulated (\V{ds.CO2.states} for \ce{CO2}, \V{ds.CH4.states} for \ce{CH4}, and \V{ds.N2.states} for \ce{N2}). Two simulations that contain no adsorbate molecule were excluded (\ce{CO2} in 2003[Cd][pcu]3[ASR]1 at $N = 72$ and \ce{N2} in 2013[Gd][nan]3[ASR]3 at $N = 16$); the assembly uses the neighboring simulated macrostates.
+
+In grand canonical TMMC,\cite{Errington2003,Siderius2013} every attempted insertion or deletion adds its acceptance probability to a collection matrix, whether or not the move is accepted, and this matrix gives the transition probabilities between neighboring macrostates. With a window of one macrostate, each simulation is a canonical simulation at one value of $N$, and the ghost trials only record the probabilities with which a GCMC simulation at the reference state would accept the transitions $N \rightarrow N+1$ and $N \rightarrow N-1$. Detailed balance requires that the probability flow from $N$ to $N+1$ equal the reverse flow, which gives eq~\Mref{eq:db} of the main text.
+
+One simulation per macrostate has a high computational cost, so that only every fourth macrostate was simulated. Each ratio of eq~\Mref{eq:db} of the main text then lacks at least one of its two acceptance probabilities, and interpolation is required.\cite{Mazur2024} The acceptance probabilities themselves change steeply with $N$ at low loading, whereas $K(N) = (N+1)\,\Pi(N+1)/\Pi(N)$ is constant for an ideal adsorbed phase and changes slowly with $N$ otherwise, so that $K$ was interpolated. Reference~\citenum{Tu2025} used the same sampling interval, sampled $N = 1$ to 3 as well, and interpolated the transition probabilities with cubic splines. The steps are as follows.
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item At each simulated macrostate with $N \geq 1$, $\ains(N) = 2\Pup(N)$ and $\adel(N) = 2\Pdown(N)$ (Section~\ref{sec:norm}).
+\item With $w(N) = (N+1)\,\ains(N)$, $\ln w$ is interpolated linearly in $N$ between the simulated macrostates with $N \geq 1$ and held constant below the first of them.
+\item Each simulated macrostate $k \geq 1$ gives one node,
+\begin{equation}
+K(k-1) = \frac{w(k-1)}{\adel(k)} ,
+\end{equation}
+which uses the deletion probability simulated at $k$ and the interpolated $w(k-1)$.
+\item The node at $N = 0$ is taken from the Widom simulation with 100,000 cycles (Section~\ref{sec:widom}),
+\begin{equation}
+K(0) = \frac{\Pi(1)}{\Pi(0)} = \KH\, P_0\, M ,
+\label{eq:widom}
+\end{equation}
+with $\KH$ in mol/(kg\,Pa), the reference fugacity $P_0 = 10^{4}$~Pa, and the mass $M$ of the framework atoms in one mole of simulation cells (the cell mass) in kg/mol. Equation~\ref{eq:widom} is exact, because the Widom average is the ratio of the configurational integrals of one molecule and of the empty framework. For the systems that were simulated at $N = 1$, the Widom value replaces the node that the simulation at $N = 1$ gives.
+\item $\ln K$ is interpolated linearly in $N$ between the nodes ($N = 0, 3, 7, 11, \ldots$ for the regular schedule) and held constant above the last node. Then $\Pi(N+1)/\Pi(N) = K(N)/(N+1)$ for $N = 0$ to $\Nmax - 1$, and the MPD is normalized.
+\item The macrostate energies are the run-averaged total potential energies of the simulated macrostates minus the energy of the empty framework, which is a constant tail-correction term. They contain the tail corrections of the adsorbate. They are interpolated linearly in $N$ and held constant above the last simulated macrostate. The variances of the energy (Section~\ref{sec:temp}) are interpolated in the same way.
+\end{enumerate}
+
+\subsection{Test of the Sampling Interval}
+\label{sec:interval}
+
+The interval of four macrostates was tested with twelve benchmark runs at 298~K that sampled every macrostate. MPDs were assembled as in Section~\ref{sec:schedule} from every macrostate and from every second, fourth, sixth, and eighth macrostate of the same run, all with the Widom $K(0)$. Table~\ref{tab:interval} gives the root-mean-square relative error (RMSRE) of the isotherms between 0.05 and 100~bar relative to the isotherm from every macrostate, and the RMSRE relative to GCMC. At an interval of four the RMSRE relative to the isotherm from every macrostate is at most \V{iv.max4x}\% for eleven systems and \V{iv.MFU5.CO2.4.full}\% for \ce{CO2} in MFU-5.
+
+\begin{table}[H]
+\caption{Isotherm Errors at 298 K for MPDs Assembled from a Part of the Macrostates of Benchmark Runs That Sampled Every Macrostate\tn{a}}
+\label{tab:interval}
+\tablestyle
+\begin{tabular}{ll S[table-format=3.0] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=2.1] S[table-format=1.1] S[table-format=1.1]}
+\toprule
+ & & & \multicolumn{4}{c}{RMSRE relative to every macrostate (\%)} & \multicolumn{2}{c}{RMSRE relative to GCMC (\%)} \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-9}
+MOF & Gas & {$\Nmax$} & {Every 2nd} & {Every 4th} & {Every 6th} & {Every 8th} & {Every 1st} & {Every 4th} \\
+\midrule
+\tabinput{si_tables_v14/interval}
+\bottomrule
+\end{tabular}
+\tablenotes{\tn{a}All MPDs use the Widom $K(0)$. $\Nmax$: largest macrostate of the benchmark run. Relative to every macrostate: 47 logarithmically spaced pressures from 0.05 to 100~bar. Relative to GCMC: the GCMC pressures at and above 0.05~bar.}
+\end{table}
+
+In MFU-5, $K(N)$ of \ce{CO2} changes fast and irregularly at low loading: in the run that sampled every macrostate, $\ln K$ varies between 1.7 and 6.4 for $N = 1$ to 8, against 5.3 at $N = 0$ from the Widom insertion. This is consistent with a small number of strong sites that fill first and with a large statistical error of the individual simulations at these loadings. An interpolation between every fourth macrostate cannot follow such values. At 298~K, the MPD from every macrostate of that run agrees with GCMC within \V{iv.MFU5.CO2.1.gcmc}\%, the MPD from every fourth macrostate of the same run within \V{iv.MFU5.CO2.4.gcmc}\%, and the MPD of the data set, which comes from separate simulations, within \V{bgi.MFU5.CO2.298.fo}\% (Section~\ref{sec:gcmc}).
+
+Such cases are uncommon in the data set. The difference between the Widom value and the first TMMC value of $\ln K$, which is 1.0 for MFU-5, is the second largest among the 2,062 \ce{CO2} systems for which both values exist, and it exceeds 0.5 for 11 of them. For frameworks with a small number of strong sites per simulation cell, the macrostates $N = 1$ to 3 need to be sampled as well.\cite{Tu2025} The error does not increase uniformly with the interval, because the statistical error of the individual simulations contributes to it.
+
+\subsection{Truncation at the Largest Macrostate}
+\label{sec:trunc}
+
+The MPDs end at $\Nmax = \lfloor 1.1\,\Nsat \rfloor$, with $\Nsat$ from GCMC at 273~K and 100~bar. When an MPD is reweighted to a state near these conditions, the largest macrostate is populated, and the mean loading lacks the contribution of the macrostates above $\Nmax$. At 278~K and 100~bar, the largest macrostate holds more than 1\% of the probability for \V{tr.p01} of the reference MPDs of \ce{CO2}, \ce{CH4}, and \ce{N2}; at 298~K and 100~bar, for \V{tr.p01b}; and at 10~bar, for less than 1\% at 278, 298, and 318~K. To estimate the loading that is lost, each MPD was continued above $\Nmax$ with $\ln K$ linear in $N$, with the slope of the last eight values below the tail in which the assembly holds $\ln K$ constant. At 278~K and 100~bar, the loading with this continuation is higher by more than 1\% for \V{tr.g1} of the MPDs and by more than 5\% for \V{tr.g5}; the 90th percentile of the difference is \V{tr.p90}. At 298~K and 100~bar, the difference exceeds 1\% for \V{tr.g1b}. The isotherms of these systems above approximately 10~bar are therefore lower bounds. The MPDs predicted by the $K(x)$ model and by the extended $K(x)$ model have the same $\Nmax$ as the reference MPDs, so that the comparison between them contains the same truncation on both sides; Section~\ref{sec:temp} gives the errors without the truncated pressures.

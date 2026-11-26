@@ -1,0 +1,1 @@
+{'gas': 'all', 'n': 540, 'median_pct': np.float64(1.4474341008844438), 'mean_pct': np.float64(1.951856711687065), 'p90_pct': np.float64(3.9464293723372963), 'max_pct': np.float64(12.458731684100195)}

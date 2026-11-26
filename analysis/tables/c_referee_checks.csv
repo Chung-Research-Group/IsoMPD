@@ -1,0 +1,64 @@
+check,gas,case,value,n,note
+A supercell,CO2,cell doubled,0.35570325828965993,201,"median change of the predicted isotherm per mass (%), all test MOFs"
+A supercell,CO2,cell halved,0.7772491354882776,201,"median change of the predicted isotherm per mass (%), all test MOFs"
+"A supercell, per-cell inputs",CO2,cell doubled,4.181775535472434,201,"median change of the predicted isotherm per mass (%), all test MOFs"
+"A supercell, per-cell inputs",CO2,cell halved,6.109722698083691,201,"median change of the predicted isotherm per mass (%), all test MOFs"
+A per-cell inputs,CO2,"K(x) regression with per-cell inputs, 250 K",6.284116689933354,201,median RMSRE (%)
+A per-cell inputs,CO2,"K(x) model, 250 K",6.333144286853576,201,median RMSRE (%)
+A per-cell inputs,CO2,"K(x) regression with per-cell inputs, 278 K",6.757589121536112,201,median RMSRE (%)
+A per-cell inputs,CO2,"K(x) model, 278 K",6.875702212185411,201,median RMSRE (%)
+A per-cell inputs,CO2,"K(x) regression with per-cell inputs, 298 K",7.048698581035973,201,median RMSRE (%)
+A per-cell inputs,CO2,"K(x) model, 298 K",6.933298992408045,201,median RMSRE (%)
+A per-cell inputs,CO2,"K(x) regression with per-cell inputs, 318 K",7.325059628271939,201,median RMSRE (%)
+A per-cell inputs,CO2,"K(x) model, 318 K",7.110627305099908,201,median RMSRE (%)
+A per-cell inputs,CO2,"K(x) regression with per-cell inputs, 350 K",6.9782565038510675,201,median RMSRE (%)
+A per-cell inputs,CO2,"K(x) model, 350 K",7.028685342681283,201,median RMSRE (%)
+C pore-limiting diameter,CO2,test MOFs with PLD below 3.30 A,61.0,201,count
+C pore-limiting diameter,CO2,"kn3, PLD at or above the kinetic diameter",6.384538112789803,140,median RMSRE (%) at 298 K
+C pore-limiting diameter,CO2,"langmuir, PLD at or above the kinetic diameter",16.391769654221733,140,median RMSRE (%) at 298 K
+C pore-limiting diameter,CO2,"kn3_geow, PLD at or above the kinetic diameter",8.98290064505915,140,median RMSRE (%) at 298 K
+C pore-limiting diameter,CO2,"kn3, PLD below the kinetic diameter",9.378819116418358,61,median RMSRE (%) at 298 K
+C pore-limiting diameter,CO2,"langmuir, PLD below the kinetic diameter",24.160105603900803,61,median RMSRE (%) at 298 K
+C pore-limiting diameter,CO2,"kn3_geow, PLD below the kinetic diameter",17.318530360928406,61,median RMSRE (%) at 298 K
+A supercell,CH4,cell doubled,0.4082683988838613,201,"median change of the predicted isotherm per mass (%), all test MOFs"
+A supercell,CH4,cell halved,0.8358037832313697,201,"median change of the predicted isotherm per mass (%), all test MOFs"
+"A supercell, per-cell inputs",CH4,cell doubled,4.267801174177814,201,"median change of the predicted isotherm per mass (%), all test MOFs"
+"A supercell, per-cell inputs",CH4,cell halved,4.372382098503268,201,"median change of the predicted isotherm per mass (%), all test MOFs"
+A per-cell inputs,CH4,"K(x) regression with per-cell inputs, 250 K",5.614171797252914,201,median RMSRE (%)
+A per-cell inputs,CH4,"K(x) model, 250 K",5.8684920283301985,201,median RMSRE (%)
+A per-cell inputs,CH4,"K(x) regression with per-cell inputs, 278 K",5.355844970512814,201,median RMSRE (%)
+A per-cell inputs,CH4,"K(x) model, 278 K",5.841534087974188,201,median RMSRE (%)
+A per-cell inputs,CH4,"K(x) regression with per-cell inputs, 298 K",5.313098045358011,201,median RMSRE (%)
+A per-cell inputs,CH4,"K(x) model, 298 K",5.558803857217462,201,median RMSRE (%)
+A per-cell inputs,CH4,"K(x) regression with per-cell inputs, 318 K",5.259156108216775,201,median RMSRE (%)
+A per-cell inputs,CH4,"K(x) model, 318 K",5.271946836229687,201,median RMSRE (%)
+A per-cell inputs,CH4,"K(x) regression with per-cell inputs, 350 K",5.262580823478972,201,median RMSRE (%)
+A per-cell inputs,CH4,"K(x) model, 350 K",5.126636934214614,201,median RMSRE (%)
+C pore-limiting diameter,CH4,test MOFs with PLD below 3.80 A,99.0,201,count
+C pore-limiting diameter,CH4,"kn3, PLD at or above the kinetic diameter",4.829974223676125,102,median RMSRE (%) at 298 K
+C pore-limiting diameter,CH4,"langmuir, PLD at or above the kinetic diameter",10.811597785695007,102,median RMSRE (%) at 298 K
+C pore-limiting diameter,CH4,"kn3_geow, PLD at or above the kinetic diameter",7.403110226460898,102,median RMSRE (%) at 298 K
+C pore-limiting diameter,CH4,"kn3, PLD below the kinetic diameter",8.092179124303682,99,median RMSRE (%) at 298 K
+C pore-limiting diameter,CH4,"langmuir, PLD below the kinetic diameter",13.710946263038496,99,median RMSRE (%) at 298 K
+C pore-limiting diameter,CH4,"kn3_geow, PLD below the kinetic diameter",12.174811916081701,99,median RMSRE (%) at 298 K
+A supercell,N2,cell doubled,0.28392856022694163,201,"median change of the predicted isotherm per mass (%), all test MOFs"
+A supercell,N2,cell halved,0.6006946821156444,201,"median change of the predicted isotherm per mass (%), all test MOFs"
+"A supercell, per-cell inputs",N2,cell doubled,1.4273414339978039,201,"median change of the predicted isotherm per mass (%), all test MOFs"
+"A supercell, per-cell inputs",N2,cell halved,2.0351782671648055,201,"median change of the predicted isotherm per mass (%), all test MOFs"
+A per-cell inputs,N2,"K(x) regression with per-cell inputs, 250 K",2.86412090975047,201,median RMSRE (%)
+A per-cell inputs,N2,"K(x) model, 250 K",2.9132742937445264,201,median RMSRE (%)
+A per-cell inputs,N2,"K(x) regression with per-cell inputs, 278 K",2.6299678388233607,201,median RMSRE (%)
+A per-cell inputs,N2,"K(x) model, 278 K",2.722625960846781,201,median RMSRE (%)
+A per-cell inputs,N2,"K(x) regression with per-cell inputs, 298 K",2.5128833646809405,201,median RMSRE (%)
+A per-cell inputs,N2,"K(x) model, 298 K",2.641629458996991,201,median RMSRE (%)
+A per-cell inputs,N2,"K(x) regression with per-cell inputs, 318 K",2.45567704030901,201,median RMSRE (%)
+A per-cell inputs,N2,"K(x) model, 318 K",2.4755367192358007,201,median RMSRE (%)
+A per-cell inputs,N2,"K(x) regression with per-cell inputs, 350 K",2.308216408408537,201,median RMSRE (%)
+A per-cell inputs,N2,"K(x) model, 350 K",2.2675213933162275,201,median RMSRE (%)
+C pore-limiting diameter,N2,test MOFs with PLD below 3.64 A,87.0,201,count
+C pore-limiting diameter,N2,"kn3, PLD at or above the kinetic diameter",2.303582911979453,114,median RMSRE (%) at 298 K
+C pore-limiting diameter,N2,"langmuir, PLD at or above the kinetic diameter",5.7040929601914065,114,median RMSRE (%) at 298 K
+C pore-limiting diameter,N2,"kn3_geow, PLD at or above the kinetic diameter",3.811794235497908,114,median RMSRE (%) at 298 K
+C pore-limiting diameter,N2,"kn3, PLD below the kinetic diameter",3.315615499034589,87,median RMSRE (%) at 298 K
+C pore-limiting diameter,N2,"langmuir, PLD below the kinetic diameter",7.059483751575804,87,median RMSRE (%) at 298 K
+C pore-limiting diameter,N2,"kn3_geow, PLD below the kinetic diameter",8.243250861233761,87,median RMSRE (%) at 298 K
