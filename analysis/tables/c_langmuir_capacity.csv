@@ -1,0 +1,10 @@
+gas,capacity,rmsre_median
+CO2,N_sat = N_max/1.1,17.337116644344867
+CO2,N_max = floor(1.1 N_sat),24.880973254033627
+CO2,reference loading at 100 bar and 298 K,15.822842290954577
+CH4,N_sat = N_max/1.1,12.490677965992806
+CH4,N_max = floor(1.1 N_sat),18.297759708723962
+CH4,reference loading at 100 bar and 298 K,10.53195700709861
+N2,N_sat = N_max/1.1,6.77264796037743
+N2,N_max = floor(1.1 N_sat),9.795457989515718
+N2,reference loading at 100 bar and 298 K,5.364007076334112

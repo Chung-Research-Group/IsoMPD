@@ -1,0 +1,8 @@
+(a) against GCMC, 20 test MOFs, median RMSRE: 298 K | pooled over 250, 298, 350 K (energies of the K(x) model)
+   inputs of the three gases (baseline)         6.5 / 6.5 / 2.1   |   7.0 / 6.2 / 3.2
+   + loading at 1 bar of the three gases        6.0 / 4.6 / 1.9   |   5.2 / 4.9 / 2.4
+   + ln K at half loading of the three gases    4.7 / 3.8 / 1.6   |   4.3 / 4.1 / 2.5
+(b) five-fold cross-validation over the clusters, 2,064 MOFs, against the reference MPDs, median RMSRE (90th percentile)
+   inputs of the three gases (baseline)         6.5 / 5.0 / 2.4   (14.8 / 11.4 / 6.7)
+   + loading at 1 bar of the three gases        5.2 / 3.5 / 1.7   (12.3 / 7.6 / 4.1)
+   + ln K at half loading of the three gases    3.7 / 2.7 / 1.4   (8.9 / 5.5 / 2.8)

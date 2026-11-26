@@ -1,0 +1,43 @@
+calc_B b1_test.py EXIT=0 WALL_S=26
+calc_B b1b_alpha.py EXIT=0 WALL_S=7
+calc_B b2_temperature.py EXIT=0 WALL_S=11
+calc_B b3_cv.py EXIT=0 WALL_S=139
+calc_B b3b_tail.py EXIT=0 WALL_S=2
+calc_B b4_learning.py EXIT=0 WALL_S=137
+calc_B b5_target.py EXIT=0 WALL_S=17
+calc_B b5b_target_cv.py EXIT=0 WALL_S=64
+calc_B b6_coefficients.py EXIT=0 WALL_S=2
+calc_B b6_verify.py EXIT=0 WALL_S=4
+calc_B b7_extended.py EXIT=0 WALL_S=20
+CALC_B_DONE
+calc_C c1_window.py EXIT=0 WALL_S=60
+calc_C c2_second_order.py EXIT=0 WALL_S=6
+calc_C c3_monotonic.py EXIT=0 WALL_S=34
+calc_C c4_ranges.py EXIT=0 WALL_S=16
+calc_C check_independent.py EXIT=0 WALL_S=4
+CALC_C_DONE
+calc_D d1_reproduce.py EXIT=0 WALL_S=37
+calc_D d234_variants.py A EXIT=0 WALL_S=268
+calc_D d234_variants.py B EXIT=0 WALL_S=180
+calc_D d234_variants.py C EXIT=0 WALL_S=235
+calc_D d4_perm_check.py EXIT=0 WALL_S=17
+calc_D d5_cv.py 0 1 2 3 4 EXIT=0 WALL_S=250
+calc_D d5_pressure.py EXIT=0 WALL_S=7
+CALC_D_PART_DONE
+calc_A89 cv_folds89.py EXIT=0 WALL_S=857
+CALC_A_CV_DONE
+calc_iso iso_control.py EXIT=0 WALL_S=627
+ISO_DONE
+calc_S s2_clusters.py EXIT=0 WALL_S=122
+calc_S s3_cv_more.py EXIT=0 WALL_S=7
+CALC_S_DONE
+out_gcmc /home/claude/x/v64/work/gcmc20.py /home/claude/x/v64/item1_zip/item1_GCMC_results.csv /home/claude/x/v89/out_gcmc EXIT=0 WALL_S=3
+out_pilot /home/claude/x/v75/work/pilot_extra_input.py EXIT=0 WALL_S=135
+out_gcmc /home/claude/x/v70/work/g1.py /home/claude/x/v64/item1_zip/item1_GCMC_results.csv /home/claude/x/v89/out_gcmc/g1_summary.csv EXIT=0 WALL_S=24
+out_gcmc /home/claude/x/v72/work/g1_ext.py /home/claude/x/v64/item1_zip/item1_GCMC_results.csv EXIT=0 WALL_S=3
+GCMC_DONE
+calc_D d5_cv.py agg EXIT=0 WALL_S=19
+calc_D d_assemble.py EXIT=0 WALL_S=3
+CALC_D_DONE
+out_pilot /home/claude/x/v75/work/pilot_step1.py EXIT=0 WALL_S=367
+PILOT_DONE

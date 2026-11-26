@@ -1,0 +1,15 @@
+CO2 routes: ['all', 'all_kh', 'kn2', 'kn3', 'kn3_geo', 'kn3_geow', 'kn3_geow8', 'kn3_nousat', 'langmuir', 'nearest', 'nn_kh']
+  langmuir  pooled 0.9057  298 K 0.8879  per MOF mean 0.5616 median 0.8400 min -5.769
+  kn3_geow  pooled 0.9534  298 K 0.9504  per MOF mean 0.6991 median 0.9152 min -4.182
+  kn3       pooled 0.9865  298 K 0.9841  per MOF mean 0.9123 median 0.9735 min -0.752
+  missing kn3x
+CH4 routes: ['all', 'all_kh', 'kn2', 'kn3', 'kn3_geo', 'kn3_geow', 'kn3_geow8', 'kn3_nousat', 'langmuir', 'nearest', 'nn_kh']
+  langmuir  pooled 0.9528  298 K 0.9484  per MOF mean 0.8706 median 0.9478 min -0.263
+  kn3_geow  pooled 0.9619  298 K 0.9629  per MOF mean 0.7482 median 0.9554 min -7.175
+  kn3       pooled 0.9910  298 K 0.9901  per MOF mean 0.9674 median 0.9885 min 0.308
+  missing kn3x
+N2 routes: ['all', 'all_kh', 'kn2', 'kn3', 'kn3_geo', 'kn3_geow', 'kn3_geow8', 'kn3_nousat', 'langmuir', 'nearest', 'nn_kh']
+  langmuir  pooled 0.9843  298 K 0.9846  per MOF mean 0.9704 median 0.9867 min 0.615
+  kn3_geow  pooled 0.9826  298 K 0.9842  per MOF mean 0.9399 median 0.9870 min -0.227
+  kn3       pooled 0.9974  298 K 0.9969  per MOF mean 0.9930 median 0.9982 min 0.854
+  missing kn3x

@@ -1,0 +1,4 @@
+gas,n_states,n_equal,z_mean,z_sd,z_robust_sd,frac_abs_gt2_pct
+CO2,45595,0,nan,nan,nan,60.039478012940016
+CH4,36303,0,nan,nan,nan,56.942952373082115
+N2,30417,0,nan,nan,nan,54.84433047309071

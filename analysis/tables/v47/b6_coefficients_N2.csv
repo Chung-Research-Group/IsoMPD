@@ -1,0 +1,468 @@
+gas,target,quantity,node,x,term,powers,value
+N2,,scaler_mean,,,ln[K(0)/M],1,-3.708725253136203
+N2,,scaler_scale,,,ln[K(0)/M],1,1.6812014905582089
+N2,,scaler_mean,,,ln[N_max/M],2,1.2105449859640003
+N2,,scaler_scale,,,ln[N_max/M],2,0.7887909813139325
+N2,,scaler_mean,,,U_W,3,-1797.5213573314147
+N2,,scaler_scale,,,U_W,3,400.3846186565934
+N2,,scaler_mean,,,U_sat,4,-1765.3610148898151
+N2,,scaler_scale,,,U_sat,4,350.0151327483405
+N2,lnK_minus_lnK0,alpha,1,0.02,,,0.1
+N2,lnK_minus_lnK0,intercept,1,0.02,,,-0.02004191501048631
+N2,lnK_minus_lnK0,coefficient,1,0.02,1,0 0 0 0,0.0
+N2,lnK_minus_lnK0,coefficient,1,0.02,z1,1 0 0 0,-0.0093667407875542
+N2,lnK_minus_lnK0,coefficient,1,0.02,z2,0 1 0 0,0.012943557075708979
+N2,lnK_minus_lnK0,coefficient,1,0.02,z3,0 0 1 0,-0.007404218902153684
+N2,lnK_minus_lnK0,coefficient,1,0.02,z4,0 0 0 1,-0.008253133990898259
+N2,lnK_minus_lnK0,coefficient,1,0.02,z1^2,2 0 0 0,-0.008701415589977252
+N2,lnK_minus_lnK0,coefficient,1,0.02,z1 z2,1 1 0 0,0.015342411798804356
+N2,lnK_minus_lnK0,coefficient,1,0.02,z1 z3,1 0 1 0,-0.06341944915659228
+N2,lnK_minus_lnK0,coefficient,1,0.02,z1 z4,1 0 0 1,0.0512106064305398
+N2,lnK_minus_lnK0,coefficient,1,0.02,z2^2,0 2 0 0,-0.004065039816687866
+N2,lnK_minus_lnK0,coefficient,1,0.02,z2 z3,0 1 1 0,0.0400286905247093
+N2,lnK_minus_lnK0,coefficient,1,0.02,z2 z4,0 1 0 1,-0.03184300222723082
+N2,lnK_minus_lnK0,coefficient,1,0.02,z3^2,0 0 2 0,-0.034485924062293546
+N2,lnK_minus_lnK0,coefficient,1,0.02,z3 z4,0 0 1 1,0.046087351262165496
+N2,lnK_minus_lnK0,coefficient,1,0.02,z4^2,0 0 0 2,-0.011571581624198057
+N2,lnK_minus_lnK0,alpha,2,0.05,,,0.1
+N2,lnK_minus_lnK0,intercept,2,0.05,,,-0.061235701158261324
+N2,lnK_minus_lnK0,coefficient,2,0.05,1,0 0 0 0,0.0
+N2,lnK_minus_lnK0,coefficient,2,0.05,z1,1 0 0 0,-0.02509757821442929
+N2,lnK_minus_lnK0,coefficient,2,0.05,z2,0 1 0 0,0.017297857464793988
+N2,lnK_minus_lnK0,coefficient,2,0.05,z3,0 0 1 0,-0.013803466938461247
+N2,lnK_minus_lnK0,coefficient,2,0.05,z4,0 0 0 1,-0.010324835249890245
+N2,lnK_minus_lnK0,coefficient,2,0.05,z1^2,2 0 0 0,-0.012323612350264454
+N2,lnK_minus_lnK0,coefficient,2,0.05,z1 z2,1 1 0 0,0.01886724811460372
+N2,lnK_minus_lnK0,coefficient,2,0.05,z1 z3,1 0 1 0,-0.10978683494621921
+N2,lnK_minus_lnK0,coefficient,2,0.05,z1 z4,1 0 0 1,0.08901936826694713
+N2,lnK_minus_lnK0,coefficient,2,0.05,z2^2,0 2 0 0,-0.003437843248631306
+N2,lnK_minus_lnK0,coefficient,2,0.05,z2 z3,0 1 1 0,0.06806440951872864
+N2,lnK_minus_lnK0,coefficient,2,0.05,z2 z4,0 1 0 1,-0.05207860645233256
+N2,lnK_minus_lnK0,coefficient,2,0.05,z3^2,0 0 2 0,-0.08009898958439945
+N2,lnK_minus_lnK0,coefficient,2,0.05,z3 z4,0 0 1 1,0.13356782608677806
+N2,lnK_minus_lnK0,coefficient,2,0.05,z4^2,0 0 0 2,-0.05185534243494224
+N2,lnK_minus_lnK0,alpha,3,0.1,,,0.31622776601683794
+N2,lnK_minus_lnK0,intercept,3,0.1,,,-0.1445558542431456
+N2,lnK_minus_lnK0,coefficient,3,0.1,1,0 0 0 0,0.0
+N2,lnK_minus_lnK0,coefficient,3,0.1,z1,1 0 0 0,-0.05971193060909266
+N2,lnK_minus_lnK0,coefficient,3,0.1,z2,0 1 0 0,0.0238969527235193
+N2,lnK_minus_lnK0,coefficient,3,0.1,z3,0 0 1 0,0.013902995145085008
+N2,lnK_minus_lnK0,coefficient,3,0.1,z4,0 0 0 1,-0.035615281433845944
+N2,lnK_minus_lnK0,coefficient,3,0.1,z1^2,2 0 0 0,-0.005669043349655262
+N2,lnK_minus_lnK0,coefficient,3,0.1,z1 z2,1 1 0 0,-0.005589968878502438
+N2,lnK_minus_lnK0,coefficient,3,0.1,z1 z3,1 0 1 0,-0.09518013462325597
+N2,lnK_minus_lnK0,coefficient,3,0.1,z1 z4,1 0 0 1,0.07394852362293255
+N2,lnK_minus_lnK0,coefficient,3,0.1,z2^2,0 2 0 0,0.013316243100425104
+N2,lnK_minus_lnK0,coefficient,3,0.1,z2 z3,0 1 1 0,0.06489222976317874
+N2,lnK_minus_lnK0,coefficient,3,0.1,z2 z4,0 1 0 1,-0.045815555865321406
+N2,lnK_minus_lnK0,coefficient,3,0.1,z3^2,0 0 2 0,-0.11444042390273972
+N2,lnK_minus_lnK0,coefficient,3,0.1,z3 z4,0 0 1 1,0.2046792250879072
+N2,lnK_minus_lnK0,coefficient,3,0.1,z4^2,0 0 0 2,-0.08976926755029094
+N2,lnK_minus_lnK0,alpha,4,0.15,,,0.31622776601683794
+N2,lnK_minus_lnK0,intercept,4,0.15,,,-0.21849077303249845
+N2,lnK_minus_lnK0,coefficient,4,0.15,1,0 0 0 0,0.0
+N2,lnK_minus_lnK0,coefficient,4,0.15,z1,1 0 0 0,-0.09644944900626179
+N2,lnK_minus_lnK0,coefficient,4,0.15,z2,0 1 0 0,0.038465026421992926
+N2,lnK_minus_lnK0,coefficient,4,0.15,z3,0 0 1 0,0.03213550198515322
+N2,lnK_minus_lnK0,coefficient,4,0.15,z4,0 0 0 1,-0.05372599101770839
+N2,lnK_minus_lnK0,coefficient,4,0.15,z1^2,2 0 0 0,-0.0033931843017466767
+N2,lnK_minus_lnK0,coefficient,4,0.15,z1 z2,1 1 0 0,-0.018960671124942097
+N2,lnK_minus_lnK0,coefficient,4,0.15,z1 z3,1 0 1 0,-0.13276289764608434
+N2,lnK_minus_lnK0,coefficient,4,0.15,z1 z4,1 0 0 1,0.10990174727734114
+N2,lnK_minus_lnK0,coefficient,4,0.15,z2^2,0 2 0 0,0.02311503167333763
+N2,lnK_minus_lnK0,coefficient,4,0.15,z2 z3,0 1 1 0,0.08974483626292853
+N2,lnK_minus_lnK0,coefficient,4,0.15,z2 z4,0 1 0 1,-0.07105236961380246
+N2,lnK_minus_lnK0,coefficient,4,0.15,z3^2,0 0 2 0,-0.16787965374720698
+N2,lnK_minus_lnK0,coefficient,4,0.15,z3 z4,0 0 1 1,0.2777385605054249
+N2,lnK_minus_lnK0,coefficient,4,0.15,z4^2,0 0 0 2,-0.11187084034270038
+N2,lnK_minus_lnK0,alpha,5,0.2,,,0.31622776601683794
+N2,lnK_minus_lnK0,intercept,5,0.2,,,-0.2953780002289155
+N2,lnK_minus_lnK0,coefficient,5,0.2,1,0 0 0 0,0.0
+N2,lnK_minus_lnK0,coefficient,5,0.2,z1,1 0 0 0,-0.13431281595349204
+N2,lnK_minus_lnK0,coefficient,5,0.2,z2,0 1 0 0,0.052549921748286876
+N2,lnK_minus_lnK0,coefficient,5,0.2,z3,0 0 1 0,0.04203975545362494
+N2,lnK_minus_lnK0,coefficient,5,0.2,z4,0 0 0 1,-0.06591943622641497
+N2,lnK_minus_lnK0,coefficient,5,0.2,z1^2,2 0 0 0,-0.006752420124187475
+N2,lnK_minus_lnK0,coefficient,5,0.2,z1 z2,1 1 0 0,-0.019564253528419617
+N2,lnK_minus_lnK0,coefficient,5,0.2,z1 z3,1 0 1 0,-0.1761276395969519
+N2,lnK_minus_lnK0,coefficient,5,0.2,z1 z4,1 0 0 1,0.14849794841317554
+N2,lnK_minus_lnK0,coefficient,5,0.2,z2^2,0 2 0 0,0.02575141765265805
+N2,lnK_minus_lnK0,coefficient,5,0.2,z2 z3,0 1 1 0,0.1183616722906858
+N2,lnK_minus_lnK0,coefficient,5,0.2,z2 z4,0 1 0 1,-0.09621082215372284
+N2,lnK_minus_lnK0,coefficient,5,0.2,z3^2,0 0 2 0,-0.22503932002431315
+N2,lnK_minus_lnK0,coefficient,5,0.2,z3 z4,0 0 1 1,0.36188287006673403
+N2,lnK_minus_lnK0,coefficient,5,0.2,z4^2,0 0 0 2,-0.1399499555684615
+N2,lnK_minus_lnK0,alpha,6,0.3,,,0.31622776601683794
+N2,lnK_minus_lnK0,intercept,6,0.3,,,-0.46903452151392105
+N2,lnK_minus_lnK0,coefficient,6,0.3,1,0 0 0 0,0.0
+N2,lnK_minus_lnK0,coefficient,6,0.3,z1,1 0 0 0,-0.22577698218623188
+N2,lnK_minus_lnK0,coefficient,6,0.3,z2,0 1 0 0,0.08456259603081595
+N2,lnK_minus_lnK0,coefficient,6,0.3,z3,0 0 1 0,0.05709905469253559
+N2,lnK_minus_lnK0,coefficient,6,0.3,z4,0 0 0 1,-0.092322256050303
+N2,lnK_minus_lnK0,coefficient,6,0.3,z1^2,2 0 0 0,-0.02171670292446526
+N2,lnK_minus_lnK0,coefficient,6,0.3,z1 z2,1 1 0 0,-0.009832664939596558
+N2,lnK_minus_lnK0,coefficient,6,0.3,z1 z3,1 0 1 0,-0.28709499497972557
+N2,lnK_minus_lnK0,coefficient,6,0.3,z1 z4,1 0 0 1,0.23816573142106245
+N2,lnK_minus_lnK0,coefficient,6,0.3,z2^2,0 2 0 0,0.027369597434149323
+N2,lnK_minus_lnK0,coefficient,6,0.3,z2 z3,0 1 1 0,0.19947864503757995
+N2,lnK_minus_lnK0,coefficient,6,0.3,z2 z4,0 1 0 1,-0.1578376908953283
+N2,lnK_minus_lnK0,coefficient,6,0.3,z3^2,0 0 2 0,-0.334382723949773
+N2,lnK_minus_lnK0,coefficient,6,0.3,z3 z4,0 0 1 1,0.5054274216999411
+N2,lnK_minus_lnK0,coefficient,6,0.3,z4^2,0 0 0 2,-0.17785590825934677
+N2,lnK_minus_lnK0,alpha,7,0.4,,,0.1
+N2,lnK_minus_lnK0,intercept,7,0.4,,,-0.6758276588742501
+N2,lnK_minus_lnK0,coefficient,7,0.4,1,0 0 0 0,0.0
+N2,lnK_minus_lnK0,coefficient,7,0.4,z1,1 0 0 0,-0.34279413727811836
+N2,lnK_minus_lnK0,coefficient,7,0.4,z2,0 1 0 0,0.12392996235889825
+N2,lnK_minus_lnK0,coefficient,7,0.4,z3,0 0 1 0,0.08768393489147829
+N2,lnK_minus_lnK0,coefficient,7,0.4,z4,0 0 0 1,-0.1379430026336032
+N2,lnK_minus_lnK0,coefficient,7,0.4,z1^2,2 0 0 0,-0.041922340998880925
+N2,lnK_minus_lnK0,coefficient,7,0.4,z1 z2,1 1 0 0,0.0019157737154533727
+N2,lnK_minus_lnK0,coefficient,7,0.4,z1 z3,1 0 1 0,-0.4469553500678116
+N2,lnK_minus_lnK0,coefficient,7,0.4,z1 z4,1 0 0 1,0.36447875443395694
+N2,lnK_minus_lnK0,coefficient,7,0.4,z2^2,0 2 0 0,0.031459442962480516
+N2,lnK_minus_lnK0,coefficient,7,0.4,z2 z3,0 1 1 0,0.30004029628946927
+N2,lnK_minus_lnK0,coefficient,7,0.4,z2 z4,0 1 0 1,-0.22847027861202207
+N2,lnK_minus_lnK0,coefficient,7,0.4,z3^2,0 0 2 0,-0.43775325408048027
+N2,lnK_minus_lnK0,coefficient,7,0.4,z3 z4,0 0 1 1,0.6072288778292219
+N2,lnK_minus_lnK0,coefficient,7,0.4,z4^2,0 0 0 2,-0.1834053815447792
+N2,lnK_minus_lnK0,alpha,8,0.5,,,0.1
+N2,lnK_minus_lnK0,intercept,8,0.5,,,-0.9214324950343766
+N2,lnK_minus_lnK0,coefficient,8,0.5,1,0 0 0 0,0.0
+N2,lnK_minus_lnK0,coefficient,8,0.5,z1,1 0 0 0,-0.49157854564393055
+N2,lnK_minus_lnK0,coefficient,8,0.5,z2,0 1 0 0,0.17249393184812722
+N2,lnK_minus_lnK0,coefficient,8,0.5,z3,0 0 1 0,0.1412802270655012
+N2,lnK_minus_lnK0,coefficient,8,0.5,z4,0 0 0 1,-0.20736946597727524
+N2,lnK_minus_lnK0,coefficient,8,0.5,z1^2,2 0 0 0,-0.06443667946876708
+N2,lnK_minus_lnK0,coefficient,8,0.5,z1 z2,1 1 0 0,0.0051727328392771055
+N2,lnK_minus_lnK0,coefficient,8,0.5,z1 z3,1 0 1 0,-0.5476103773799514
+N2,lnK_minus_lnK0,coefficient,8,0.5,z1 z4,1 0 0 1,0.43065237190177896
+N2,lnK_minus_lnK0,coefficient,8,0.5,z2^2,0 2 0 0,0.04328260877520673
+N2,lnK_minus_lnK0,coefficient,8,0.5,z2 z3,0 1 1 0,0.3418228331422265
+N2,lnK_minus_lnK0,coefficient,8,0.5,z2 z4,0 1 0 1,-0.24197261932697
+N2,lnK_minus_lnK0,coefficient,8,0.5,z3^2,0 0 2 0,-0.46168386919394333
+N2,lnK_minus_lnK0,coefficient,8,0.5,z3 z4,0 0 1 1,0.579004566045499
+N2,lnK_minus_lnK0,coefficient,8,0.5,z4^2,0 0 0 2,-0.13888974162552106
+N2,lnK_minus_lnK0,alpha,9,0.6,,,0.1
+N2,lnK_minus_lnK0,intercept,9,0.6,,,-1.2131463963106264
+N2,lnK_minus_lnK0,coefficient,9,0.6,1,0 0 0 0,0.0
+N2,lnK_minus_lnK0,coefficient,9,0.6,z1,1 0 0 0,-0.6837540472671046
+N2,lnK_minus_lnK0,coefficient,9,0.6,z2,0 1 0 0,0.2376936407436221
+N2,lnK_minus_lnK0,coefficient,9,0.6,z3,0 0 1 0,0.2095144582784342
+N2,lnK_minus_lnK0,coefficient,9,0.6,z4,0 0 0 1,-0.2891999819317662
+N2,lnK_minus_lnK0,coefficient,9,0.6,z1^2,2 0 0 0,-0.09118050758587803
+N2,lnK_minus_lnK0,coefficient,9,0.6,z1 z2,1 1 0 0,0.005517528265247762
+N2,lnK_minus_lnK0,coefficient,9,0.6,z1 z3,1 0 1 0,-0.5746913860772499
+N2,lnK_minus_lnK0,coefficient,9,0.6,z1 z4,1 0 0 1,0.43072117326869597
+N2,lnK_minus_lnK0,coefficient,9,0.6,z2^2,0 2 0 0,0.057743415806895126
+N2,lnK_minus_lnK0,coefficient,9,0.6,z2 z3,0 1 1 0,0.32259097830999806
+N2,lnK_minus_lnK0,coefficient,9,0.6,z2 z4,0 1 0 1,-0.20271161190266884
+N2,lnK_minus_lnK0,coefficient,9,0.6,z3^2,0 0 2 0,-0.41551687353619404
+N2,lnK_minus_lnK0,coefficient,9,0.6,z3 z4,0 0 1 1,0.443540035932144
+N2,lnK_minus_lnK0,coefficient,9,0.6,z4^2,0 0 0 2,-0.054633405212984265
+N2,lnK_minus_lnK0,alpha,10,0.7,,,0.1
+N2,lnK_minus_lnK0,intercept,10,0.7,,,-1.556456770569668
+N2,lnK_minus_lnK0,coefficient,10,0.7,1,0 0 0 0,0.0
+N2,lnK_minus_lnK0,coefficient,10,0.7,z1,1 0 0 0,-0.9264712001745881
+N2,lnK_minus_lnK0,coefficient,10,0.7,z2,0 1 0 0,0.3379072306052411
+N2,lnK_minus_lnK0,coefficient,10,0.7,z3,0 0 1 0,0.2366401565827848
+N2,lnK_minus_lnK0,coefficient,10,0.7,z4,0 0 0 1,-0.3141758633647955
+N2,lnK_minus_lnK0,coefficient,10,0.7,z1^2,2 0 0 0,-0.14110341241586632
+N2,lnK_minus_lnK0,coefficient,10,0.7,z1 z2,1 1 0 0,0.07643669576137957
+N2,lnK_minus_lnK0,coefficient,10,0.7,z1 z3,1 0 1 0,-0.5789285563426942
+N2,lnK_minus_lnK0,coefficient,10,0.7,z1 z4,1 0 0 1,0.43488677477861204
+N2,lnK_minus_lnK0,coefficient,10,0.7,z2^2,0 2 0 0,0.02171915358978105
+N2,lnK_minus_lnK0,coefficient,10,0.7,z2 z3,0 1 1 0,0.3512643875096524
+N2,lnK_minus_lnK0,coefficient,10,0.7,z2 z4,0 1 0 1,-0.22172395597129935
+N2,lnK_minus_lnK0,coefficient,10,0.7,z3^2,0 0 2 0,-0.32863225893522374
+N2,lnK_minus_lnK0,coefficient,10,0.7,z3 z4,0 0 1 1,0.24181074979732475
+N2,lnK_minus_lnK0,coefficient,10,0.7,z4^2,0 0 0 2,0.06691608814093364
+N2,lnK_minus_lnK0,alpha,11,0.8,,,0.31622776601683794
+N2,lnK_minus_lnK0,intercept,11,0.8,,,-1.9726473723497084
+N2,lnK_minus_lnK0,coefficient,11,0.8,1,0 0 0 0,0.0
+N2,lnK_minus_lnK0,coefficient,11,0.8,z1,1 0 0 0,-1.2249801138288177
+N2,lnK_minus_lnK0,coefficient,11,0.8,z2,0 1 0 0,0.4832121932059743
+N2,lnK_minus_lnK0,coefficient,11,0.8,z3,0 0 1 0,0.14894420631545657
+N2,lnK_minus_lnK0,coefficient,11,0.8,z4,0 0 0 1,-0.19204249631778247
+N2,lnK_minus_lnK0,coefficient,11,0.8,z1^2,2 0 0 0,-0.18492476502967037
+N2,lnK_minus_lnK0,coefficient,11,0.8,z1 z2,1 1 0 0,0.167455981935013
+N2,lnK_minus_lnK0,coefficient,11,0.8,z1 z3,1 0 1 0,-0.46485238411519325
+N2,lnK_minus_lnK0,coefficient,11,0.8,z1 z4,1 0 0 1,0.38795944051186115
+N2,lnK_minus_lnK0,coefficient,11,0.8,z2^2,0 2 0 0,-0.040093511433363455
+N2,lnK_minus_lnK0,coefficient,11,0.8,z2 z3,0 1 1 0,0.3681402948265111
+N2,lnK_minus_lnK0,coefficient,11,0.8,z2 z4,0 1 0 1,-0.2720744447109409
+N2,lnK_minus_lnK0,coefficient,11,0.8,z3^2,0 0 2 0,-0.20919382036559497
+N2,lnK_minus_lnK0,coefficient,11,0.8,z3 z4,0 0 1 1,0.0720820234328945
+N2,lnK_minus_lnK0,coefficient,11,0.8,z4^2,0 0 0 2,0.14229666210975123
+N2,lnK_minus_lnK0,alpha,12,0.9,,,1.0
+N2,lnK_minus_lnK0,intercept,12,0.9,,,-2.485779115449379
+N2,lnK_minus_lnK0,coefficient,12,0.9,1,0 0 0 0,0.0
+N2,lnK_minus_lnK0,coefficient,12,0.9,z1,1 0 0 0,-1.5558677972521042
+N2,lnK_minus_lnK0,coefficient,12,0.9,z2,0 1 0 0,0.7255433317166573
+N2,lnK_minus_lnK0,coefficient,12,0.9,z3,0 0 1 0,-0.34557356648391124
+N2,lnK_minus_lnK0,coefficient,12,0.9,z4,0 0 0 1,0.5158816455963633
+N2,lnK_minus_lnK0,coefficient,12,0.9,z1^2,2 0 0 0,-0.04337702492071749
+N2,lnK_minus_lnK0,coefficient,12,0.9,z1 z2,1 1 0 0,-0.07236534083604451
+N2,lnK_minus_lnK0,coefficient,12,0.9,z1 z3,1 0 1 0,-0.16006406875666856
+N2,lnK_minus_lnK0,coefficient,12,0.9,z1 z4,1 0 0 1,0.25642909293482274
+N2,lnK_minus_lnK0,coefficient,12,0.9,z2^2,0 2 0 0,0.049234486291961005
+N2,lnK_minus_lnK0,coefficient,12,0.9,z2 z3,0 1 1 0,0.1842895998173537
+N2,lnK_minus_lnK0,coefficient,12,0.9,z2 z4,0 1 0 1,-0.2785590094006394
+N2,lnK_minus_lnK0,coefficient,12,0.9,z3^2,0 0 2 0,-0.2193340037971785
+N2,lnK_minus_lnK0,coefficient,12,0.9,z3 z4,0 0 1 1,0.5306425093890141
+N2,lnK_minus_lnK0,coefficient,12,0.9,z4^2,0 0 0 2,-0.36285949049807353
+N2,lnK_minus_lnK0,alpha,13,1.0,,,0.31622776601683794
+N2,lnK_minus_lnK0,intercept,13,1.0,,,-2.9414814950170793
+N2,lnK_minus_lnK0,coefficient,13,1.0,1,0 0 0 0,0.0
+N2,lnK_minus_lnK0,coefficient,13,1.0,z1,1 0 0 0,-1.5599269864337573
+N2,lnK_minus_lnK0,coefficient,13,1.0,z2,0 1 0 0,0.6422412612807136
+N2,lnK_minus_lnK0,coefficient,13,1.0,z3,0 0 1 0,-1.1675750927888613
+N2,lnK_minus_lnK0,coefficient,13,1.0,z4,0 0 0 1,1.6950644615388333
+N2,lnK_minus_lnK0,coefficient,13,1.0,z1^2,2 0 0 0,0.10958704749274784
+N2,lnK_minus_lnK0,coefficient,13,1.0,z1 z2,1 1 0 0,-0.3716474603367623
+N2,lnK_minus_lnK0,coefficient,13,1.0,z1 z3,1 0 1 0,1.4892913266346641
+N2,lnK_minus_lnK0,coefficient,13,1.0,z1 z4,1 0 0 1,-1.518288407071291
+N2,lnK_minus_lnK0,coefficient,13,1.0,z2^2,0 2 0 0,0.22387574372159336
+N2,lnK_minus_lnK0,coefficient,13,1.0,z2 z3,0 1 1 0,-1.270372317006419
+N2,lnK_minus_lnK0,coefficient,13,1.0,z2 z4,0 1 0 1,1.2945922549834297
+N2,lnK_minus_lnK0,coefficient,13,1.0,z3^2,0 0 2 0,-0.21076336206679736
+N2,lnK_minus_lnK0,coefficient,13,1.0,z3 z4,0 0 1 1,1.913294957936554
+N2,lnK_minus_lnK0,coefficient,13,1.0,z4^2,0 0 0 2,-1.9845610803000047
+N2,u_minus_UW,alpha,0,0.0,,,1.0
+N2,u_minus_UW,intercept,0,0.0,,,-3.307065361219514
+N2,u_minus_UW,coefficient,0,0.0,1,0 0 0 0,0.0
+N2,u_minus_UW,coefficient,0,0.0,z1,1 0 0 0,-1.917099276588469
+N2,u_minus_UW,coefficient,0,0.0,z2,0 1 0 0,2.6990403463742965
+N2,u_minus_UW,coefficient,0,0.0,z3,0 0 1 0,-19.957814267958682
+N2,u_minus_UW,coefficient,0,0.0,z4,0 0 0 1,17.47777090126366
+N2,u_minus_UW,coefficient,0,0.0,z1^2,2 0 0 0,-1.491219703842121
+N2,u_minus_UW,coefficient,0,0.0,z1 z2,1 1 0 0,2.603600812082101
+N2,u_minus_UW,coefficient,0,0.0,z1 z3,1 0 1 0,0.43079173264928505
+N2,u_minus_UW,coefficient,0,0.0,z1 z4,1 0 0 1,-1.404070191318315
+N2,u_minus_UW,coefficient,0,0.0,z2^2,0 2 0 0,-0.7395309075175371
+N2,u_minus_UW,coefficient,0,0.0,z2 z3,0 1 1 0,1.6871583339824898
+N2,u_minus_UW,coefficient,0,0.0,z2 z4,0 1 0 1,-0.14645833395818464
+N2,u_minus_UW,coefficient,0,0.0,z3^2,0 0 2 0,3.453599116356248
+N2,u_minus_UW,coefficient,0,0.0,z3 z4,0 0 1 1,-12.80709797772041
+N2,u_minus_UW,coefficient,0,0.0,z4^2,0 0 0 2,9.008415619841351
+N2,u_minus_UW,alpha,1,0.02,,,1.0
+N2,u_minus_UW,intercept,1,0.02,,,-3.3079416942336155
+N2,u_minus_UW,coefficient,1,0.02,1,0 0 0 0,0.0
+N2,u_minus_UW,coefficient,1,0.02,z1,1 0 0 0,-1.9114350752310756
+N2,u_minus_UW,coefficient,1,0.02,z2,0 1 0 0,2.6949049736377955
+N2,u_minus_UW,coefficient,1,0.02,z3,0 0 1 0,-19.971437629797943
+N2,u_minus_UW,coefficient,1,0.02,z4,0 0 0 1,17.489748802408325
+N2,u_minus_UW,coefficient,1,0.02,z1^2,2 0 0 0,-1.5032572293245106
+N2,u_minus_UW,coefficient,1,0.02,z1 z2,1 1 0 0,2.6224464632285835
+N2,u_minus_UW,coefficient,1,0.02,z1 z3,1 0 1 0,0.44498002354118493
+N2,u_minus_UW,coefficient,1,0.02,z1 z4,1 0 0 1,-1.413645813636422
+N2,u_minus_UW,coefficient,1,0.02,z2^2,0 2 0 0,-0.7432510569464857
+N2,u_minus_UW,coefficient,1,0.02,z2 z3,0 1 1 0,1.6942493070071407
+N2,u_minus_UW,coefficient,1,0.02,z2 z4,0 1 0 1,-0.15010845234434989
+N2,u_minus_UW,coefficient,1,0.02,z3^2,0 0 2 0,3.4474242556645756
+N2,u_minus_UW,coefficient,1,0.02,z3 z4,0 0 1 1,-12.791875435160847
+N2,u_minus_UW,coefficient,1,0.02,z4^2,0 0 0 2,9.00165779870401
+N2,u_minus_UW,alpha,2,0.05,,,1.0
+N2,u_minus_UW,intercept,2,0.05,,,-3.842291314066382
+N2,u_minus_UW,coefficient,2,0.05,1,0 0 0 0,0.0
+N2,u_minus_UW,coefficient,2,0.05,z1,1 0 0 0,-1.4649932701324513
+N2,u_minus_UW,coefficient,2,0.05,z2,0 1 0 0,1.8202180550434601
+N2,u_minus_UW,coefficient,2,0.05,z3,0 0 1 0,-22.95340051817432
+N2,u_minus_UW,coefficient,2,0.05,z4,0 0 0 1,20.518160901927253
+N2,u_minus_UW,coefficient,2,0.05,z1^2,2 0 0 0,-1.2048508670451668
+N2,u_minus_UW,coefficient,2,0.05,z1 z2,1 1 0 0,2.2347424497456103
+N2,u_minus_UW,coefficient,2,0.05,z1 z3,1 0 1 0,0.4115173629545428
+N2,u_minus_UW,coefficient,2,0.05,z1 z4,1 0 0 1,-0.9846697467230321
+N2,u_minus_UW,coefficient,2,0.05,z2^2,0 2 0 0,-0.644487643169085
+N2,u_minus_UW,coefficient,2,0.05,z2 z3,0 1 1 0,-2.2409851395624294
+N2,u_minus_UW,coefficient,2,0.05,z2 z4,0 1 0 1,3.202578062226456
+N2,u_minus_UW,coefficient,2,0.05,z3^2,0 0 2 0,4.027368823481304
+N2,u_minus_UW,coefficient,2,0.05,z3 z4,0 0 1 1,-13.799398692695824
+N2,u_minus_UW,coefficient,2,0.05,z4^2,0 0 0 2,9.55180254469201
+N2,u_minus_UW,alpha,3,0.1,,,1.0
+N2,u_minus_UW,intercept,3,0.1,,,-6.375911529177633
+N2,u_minus_UW,coefficient,3,0.1,1,0 0 0 0,0.0
+N2,u_minus_UW,coefficient,3,0.1,z1,1 0 0 0,-2.4265190308197937
+N2,u_minus_UW,coefficient,3,0.1,z2,0 1 0 0,2.28694004035785
+N2,u_minus_UW,coefficient,3,0.1,z3,0 0 1 0,-39.864108877196784
+N2,u_minus_UW,coefficient,3,0.1,z4,0 0 0 1,35.80830297017779
+N2,u_minus_UW,coefficient,3,0.1,z1^2,2 0 0 0,-1.154331720226736
+N2,u_minus_UW,coefficient,3,0.1,z1 z2,1 1 0 0,1.9491083575978556
+N2,u_minus_UW,coefficient,3,0.1,z1 z3,1 0 1 0,-0.10872274201951448
+N2,u_minus_UW,coefficient,3,0.1,z1 z4,1 0 0 1,-0.5690324090654286
+N2,u_minus_UW,coefficient,3,0.1,z2^2,0 2 0 0,-0.1641244993994222
+N2,u_minus_UW,coefficient,3,0.1,z2 z3,0 1 1 0,-7.698979217059495
+N2,u_minus_UW,coefficient,3,0.1,z2 z4,0 1 0 1,8.70084038831807
+N2,u_minus_UW,coefficient,3,0.1,z3^2,0 0 2 0,6.88544162472332
+N2,u_minus_UW,coefficient,3,0.1,z3 z4,0 0 1 1,-23.757721990441084
+N2,u_minus_UW,coefficient,3,0.1,z4^2,0 0 0 2,16.347835906898567
+N2,u_minus_UW,alpha,4,0.15,,,1.0
+N2,u_minus_UW,intercept,4,0.15,,,-9.36448336647186
+N2,u_minus_UW,coefficient,4,0.15,1,0 0 0 0,0.0
+N2,u_minus_UW,coefficient,4,0.15,z1,1 0 0 0,-3.7637941543628255
+N2,u_minus_UW,coefficient,4,0.15,z2,0 1 0 0,3.2946150100656357
+N2,u_minus_UW,coefficient,4,0.15,z3,0 0 1 0,-58.13284347961004
+N2,u_minus_UW,coefficient,4,0.15,z4,0 0 0 1,52.085961610673735
+N2,u_minus_UW,coefficient,4,0.15,z1^2,2 0 0 0,-1.545597401204306
+N2,u_minus_UW,coefficient,4,0.15,z1 z2,1 1 0 0,2.5693303259122895
+N2,u_minus_UW,coefficient,4,0.15,z1 z3,1 0 1 0,-0.7094216459549578
+N2,u_minus_UW,coefficient,4,0.15,z1 z4,1 0 0 1,-0.36291851430924993
+N2,u_minus_UW,coefficient,4,0.15,z2^2,0 2 0 0,-0.09233180759902693
+N2,u_minus_UW,coefficient,4,0.15,z2 z3,0 1 1 0,-11.899981690428675
+N2,u_minus_UW,coefficient,4,0.15,z2 z4,0 1 0 1,13.272181134059146
+N2,u_minus_UW,coefficient,4,0.15,z3^2,0 0 2 0,10.863307382544917
+N2,u_minus_UW,coefficient,4,0.15,z3 z4,0 0 1 1,-35.172671694221705
+N2,u_minus_UW,coefficient,4,0.15,z4^2,0 0 0 2,23.479340882604276
+N2,u_minus_UW,alpha,5,0.2,,,1.0
+N2,u_minus_UW,intercept,5,0.2,,,-12.505508888515966
+N2,u_minus_UW,coefficient,5,0.2,1,0 0 0 0,0.0
+N2,u_minus_UW,coefficient,5,0.2,z1,1 0 0 0,-5.096644871501564
+N2,u_minus_UW,coefficient,5,0.2,z2,0 1 0 0,4.2911650995656245
+N2,u_minus_UW,coefficient,5,0.2,z3,0 0 1 0,-76.84189597270093
+N2,u_minus_UW,coefficient,5,0.2,z4,0 0 0 1,68.74359820633057
+N2,u_minus_UW,coefficient,5,0.2,z1^2,2 0 0 0,-1.6723992812243056
+N2,u_minus_UW,coefficient,5,0.2,z1 z2,1 1 0 0,2.6639913550078536
+N2,u_minus_UW,coefficient,5,0.2,z1 z3,1 0 1 0,-1.5270452977645697
+N2,u_minus_UW,coefficient,5,0.2,z1 z4,1 0 0 1,0.19956168855524936
+N2,u_minus_UW,coefficient,5,0.2,z2^2,0 2 0 0,0.22481353706938823
+N2,u_minus_UW,coefficient,5,0.2,z2 z3,0 1 1 0,-16.257402131337702
+N2,u_minus_UW,coefficient,5,0.2,z2 z4,0 1 0 1,17.683665918766856
+N2,u_minus_UW,coefficient,5,0.2,z3^2,0 0 2 0,15.887376386045332
+N2,u_minus_UW,coefficient,5,0.2,z3 z4,0 0 1 1,-46.890126318060254
+N2,u_minus_UW,coefficient,5,0.2,z4^2,0 0 0 2,29.945550151581216
+N2,u_minus_UW,alpha,6,0.3,,,1.0
+N2,u_minus_UW,intercept,6,0.3,,,-18.931689318877538
+N2,u_minus_UW,coefficient,6,0.3,1,0 0 0 0,0.0
+N2,u_minus_UW,coefficient,6,0.3,z1,1 0 0 0,-8.768850401422853
+N2,u_minus_UW,coefficient,6,0.3,z2,0 1 0 0,6.96204133422248
+N2,u_minus_UW,coefficient,6,0.3,z3,0 0 1 0,-116.03370540696727
+N2,u_minus_UW,coefficient,6,0.3,z4,0 0 0 1,103.00284890005477
+N2,u_minus_UW,coefficient,6,0.3,z1^2,2 0 0 0,-1.904044981684132
+N2,u_minus_UW,coefficient,6,0.3,z1 z2,1 1 0 0,2.4301101697028553
+N2,u_minus_UW,coefficient,6,0.3,z1 z3,1 0 1 0,-3.089582474433757
+N2,u_minus_UW,coefficient,6,0.3,z1 z4,1 0 0 1,1.3145995454630501
+N2,u_minus_UW,coefficient,6,0.3,z2^2,0 2 0 0,1.107989695344625
+N2,u_minus_UW,coefficient,6,0.3,z2 z3,0 1 1 0,-24.29850783743011
+N2,u_minus_UW,coefficient,6,0.3,z2 z4,0 1 0 1,25.53912050070297
+N2,u_minus_UW,coefficient,6,0.3,z3^2,0 0 2 0,24.887826293500723
+N2,u_minus_UW,coefficient,6,0.3,z3 z4,0 0 1 1,-66.86566665493882
+N2,u_minus_UW,coefficient,6,0.3,z4^2,0 0 0 2,40.64127049664121
+N2,u_minus_UW,alpha,7,0.4,,,0.31622776601683794
+N2,u_minus_UW,intercept,7,0.4,,,-25.744694555047772
+N2,u_minus_UW,coefficient,7,0.4,1,0 0 0 0,0.0
+N2,u_minus_UW,coefficient,7,0.4,z1,1 0 0 0,-13.006447498822926
+N2,u_minus_UW,coefficient,7,0.4,z2,0 1 0 0,10.055551153320213
+N2,u_minus_UW,coefficient,7,0.4,z3,0 0 1 0,-159.55290576514977
+N2,u_minus_UW,coefficient,7,0.4,z4,0 0 0 1,140.88370405584942
+N2,u_minus_UW,coefficient,7,0.4,z1^2,2 0 0 0,-1.8839657538745271
+N2,u_minus_UW,coefficient,7,0.4,z1 z2,1 1 0 0,1.4590491568396615
+N2,u_minus_UW,coefficient,7,0.4,z1 z3,1 0 1 0,5.087154389033763
+N2,u_minus_UW,coefficient,7,0.4,z1 z4,1 0 0 1,-6.271719283754665
+N2,u_minus_UW,coefficient,7,0.4,z2^2,0 2 0 0,2.3038297753113026
+N2,u_minus_UW,coefficient,7,0.4,z2 z3,0 1 1 0,-36.012730900645835
+N2,u_minus_UW,coefficient,7,0.4,z2 z4,0 1 0 1,36.31999891354324
+N2,u_minus_UW,coefficient,7,0.4,z3^2,0 0 2 0,38.394170933394605
+N2,u_minus_UW,coefficient,7,0.4,z3 z4,0 0 1 1,-89.10479828671464
+N2,u_minus_UW,coefficient,7,0.4,z4^2,0 0 0 2,49.60602413255387
+N2,u_minus_UW,alpha,8,0.5,,,0.31622776601683794
+N2,u_minus_UW,intercept,8,0.5,,,-32.22472350140804
+N2,u_minus_UW,coefficient,8,0.5,1,0 0 0 0,0.0
+N2,u_minus_UW,coefficient,8,0.5,z1,1 0 0 0,-17.338398783034165
+N2,u_minus_UW,coefficient,8,0.5,z2,0 1 0 0,13.29251252812675
+N2,u_minus_UW,coefficient,8,0.5,z3,0 0 1 0,-202.92714514434795
+N2,u_minus_UW,coefficient,8,0.5,z4,0 0 0 1,178.19922719574225
+N2,u_minus_UW,coefficient,8,0.5,z1^2,2 0 0 0,-1.8620088051481858
+N2,u_minus_UW,coefficient,8,0.5,z1 z2,1 1 0 0,0.5666759391422893
+N2,u_minus_UW,coefficient,8,0.5,z1 z3,1 0 1 0,5.278546336421627
+N2,u_minus_UW,coefficient,8,0.5,z1 z4,1 0 0 1,-6.380841473061297
+N2,u_minus_UW,coefficient,8,0.5,z2^2,0 2 0 0,3.3461549742876877
+N2,u_minus_UW,coefficient,8,0.5,z2 z3,0 1 1 0,-41.017285720452236
+N2,u_minus_UW,coefficient,8,0.5,z2 z4,0 1 0 1,40.551969565068966
+N2,u_minus_UW,coefficient,8,0.5,z3^2,0 0 2 0,41.91614659327067
+N2,u_minus_UW,coefficient,8,0.5,z3 z4,0 0 1 1,-93.85393567140267
+N2,u_minus_UW,coefficient,8,0.5,z4^2,0 0 0 2,51.043458262805615
+N2,u_minus_UW,alpha,9,0.6,,,0.31622776601683794
+N2,u_minus_UW,intercept,9,0.6,,,-37.122937018999195
+N2,u_minus_UW,coefficient,9,0.6,1,0 0 0 0,0.0
+N2,u_minus_UW,coefficient,9,0.6,z1,1 0 0 0,-22.83959447299214
+N2,u_minus_UW,coefficient,9,0.6,z2,0 1 0 0,16.091201650403313
+N2,u_minus_UW,coefficient,9,0.6,z3,0 0 1 0,-248.94163269700107
+N2,u_minus_UW,coefficient,9,0.6,z4,0 0 0 1,217.25757454006657
+N2,u_minus_UW,coefficient,9,0.6,z1^2,2 0 0 0,-4.441201472859934
+N2,u_minus_UW,coefficient,9,0.6,z1 z2,1 1 0 0,5.026240793464332
+N2,u_minus_UW,coefficient,9,0.6,z1 z3,1 0 1 0,1.7019475793484986
+N2,u_minus_UW,coefficient,9,0.6,z1 z4,1 0 0 1,-5.997969946526723
+N2,u_minus_UW,coefficient,9,0.6,z2^2,0 2 0 0,2.0028612715088006
+N2,u_minus_UW,coefficient,9,0.6,z2 z3,0 1 1 0,-37.19313748076928
+N2,u_minus_UW,coefficient,9,0.6,z2 z4,0 1 0 1,39.99485513793104
+N2,u_minus_UW,coefficient,9,0.6,z3^2,0 0 2 0,39.963156762292954
+N2,u_minus_UW,coefficient,9,0.6,z3 z4,0 0 1 1,-90.54795137338903
+N2,u_minus_UW,coefficient,9,0.6,z4^2,0 0 0 2,48.357591803294724
+N2,u_minus_UW,alpha,10,0.7,,,0.1
+N2,u_minus_UW,intercept,10,0.7,,,-40.94563908131781
+N2,u_minus_UW,coefficient,10,0.7,1,0 0 0 0,0.0
+N2,u_minus_UW,coefficient,10,0.7,z1,1 0 0 0,-27.364766164499976
+N2,u_minus_UW,coefficient,10,0.7,z2,0 1 0 0,18.111424338367236
+N2,u_minus_UW,coefficient,10,0.7,z3,0 0 1 0,-299.85581469825354
+N2,u_minus_UW,coefficient,10,0.7,z4,0 0 0 1,260.4408197368442
+N2,u_minus_UW,coefficient,10,0.7,z1^2,2 0 0 0,-8.092202315453235
+N2,u_minus_UW,coefficient,10,0.7,z1 z2,1 1 0 0,12.827517424146194
+N2,u_minus_UW,coefficient,10,0.7,z1 z3,1 0 1 0,2.340255571668166
+N2,u_minus_UW,coefficient,10,0.7,z1 z4,1 0 0 1,-10.334534545497164
+N2,u_minus_UW,coefficient,10,0.7,z2^2,0 2 0 0,-1.1639784901818366
+N2,u_minus_UW,coefficient,10,0.7,z2 z3,0 1 1 0,-27.92809126669934
+N2,u_minus_UW,coefficient,10,0.7,z2 z4,0 1 0 1,36.245698615711646
+N2,u_minus_UW,coefficient,10,0.7,z3^2,0 0 2 0,34.3100883260654
+N2,u_minus_UW,coefficient,10,0.7,z3 z4,0 0 1 1,-78.6590604310378
+N2,u_minus_UW,coefficient,10,0.7,z4^2,0 0 0 2,40.56664021046106
+N2,u_minus_UW,alpha,11,0.8,,,0.1
+N2,u_minus_UW,intercept,11,0.8,,,-42.595659378807575
+N2,u_minus_UW,coefficient,11,0.8,1,0 0 0 0,0.0
+N2,u_minus_UW,coefficient,11,0.8,z1,1 0 0 0,-28.841852889646212
+N2,u_minus_UW,coefficient,11,0.8,z2,0 1 0 0,17.465253306058237
+N2,u_minus_UW,coefficient,11,0.8,z3,0 0 1 0,-350.7667029292493
+N2,u_minus_UW,coefficient,11,0.8,z4,0 0 0 1,303.4721708321838
+N2,u_minus_UW,coefficient,11,0.8,z1^2,2 0 0 0,-12.20947073518525
+N2,u_minus_UW,coefficient,11,0.8,z1 z2,1 1 0 0,27.109772549845694
+N2,u_minus_UW,coefficient,11,0.8,z1 z3,1 0 1 0,-11.749403237578093
+N2,u_minus_UW,coefficient,11,0.8,z1 z4,1 0 0 1,-0.7183048458042549
+N2,u_minus_UW,coefficient,11,0.8,z2^2,0 2 0 0,-8.44550927195623
+N2,u_minus_UW,coefficient,11,0.8,z2 z3,0 1 1 0,-2.5736346396205505
+N2,u_minus_UW,coefficient,11,0.8,z2 z4,0 1 0 1,21.026424051558763
+N2,u_minus_UW,coefficient,11,0.8,z3^2,0 0 2 0,17.818940830538907
+N2,u_minus_UW,coefficient,11,0.8,z3 z4,0 0 1 1,-52.16850613206361
+N2,u_minus_UW,coefficient,11,0.8,z4^2,0 0 0 2,28.379627327595472
+N2,u_minus_UW,alpha,12,0.9,,,0.1
+N2,u_minus_UW,intercept,12,0.9,,,-39.77662240034323
+N2,u_minus_UW,coefficient,12,0.9,1,0 0 0 0,0.0
+N2,u_minus_UW,coefficient,12,0.9,z1,1 0 0 0,-26.637253203333287
+N2,u_minus_UW,coefficient,12,0.9,z2,0 1 0 0,11.045308357198202
+N2,u_minus_UW,coefficient,12,0.9,z3,0 0 1 0,-400.47891298125126
+N2,u_minus_UW,coefficient,12,0.9,z4,0 0 0 1,345.1315996884597
+N2,u_minus_UW,coefficient,12,0.9,z1^2,2 0 0 0,-11.944126253547466
+N2,u_minus_UW,coefficient,12,0.9,z1 z2,1 1 0 0,32.96981607409761
+N2,u_minus_UW,coefficient,12,0.9,z1 z3,1 0 1 0,-27.080854182029896
+N2,u_minus_UW,coefficient,12,0.9,z1 z4,1 0 0 1,11.979635853530027
+N2,u_minus_UW,coefficient,12,0.9,z2^2,0 2 0 0,-11.750031246229916
+N2,u_minus_UW,coefficient,12,0.9,z2 z3,0 1 1 0,26.648599824039366
+N2,u_minus_UW,coefficient,12,0.9,z2 z4,0 1 0 1,1.1996546775129673
+N2,u_minus_UW,coefficient,12,0.9,z3^2,0 0 2 0,-5.959945718124004
+N2,u_minus_UW,coefficient,12,0.9,z3 z4,0 0 1 1,-13.826620374649792
+N2,u_minus_UW,coefficient,12,0.9,z4^2,0 0 0 2,11.266023622626506
+N2,u_minus_UW,alpha,13,1.0,,,0.31622776601683794
+N2,u_minus_UW,intercept,13,1.0,,,17.595962833382988
+N2,u_minus_UW,coefficient,13,1.0,1,0 0 0 0,0.0
+N2,u_minus_UW,coefficient,13,1.0,z1,1 0 0 0,-17.96579736763331
+N2,u_minus_UW,coefficient,13,1.0,z2,0 1 0 0,-14.487725859626892
+N2,u_minus_UW,coefficient,13,1.0,z3,0 0 1 0,-437.29248030391966
+N2,u_minus_UW,coefficient,13,1.0,z4,0 0 0 1,362.66805519741797
+N2,u_minus_UW,coefficient,13,1.0,z1^2,2 0 0 0,-0.7323458562280756
+N2,u_minus_UW,coefficient,13,1.0,z1 z2,1 1 0 0,12.259656206119672
+N2,u_minus_UW,coefficient,13,1.0,z1 z3,1 0 1 0,9.474768653651495
+N2,u_minus_UW,coefficient,13,1.0,z1 z4,1 0 0 1,-22.235963827428776
+N2,u_minus_UW,coefficient,13,1.0,z2^2,0 2 0 0,-4.628797093109281
+N2,u_minus_UW,coefficient,13,1.0,z2 z3,0 1 1 0,10.97107544296341
+N2,u_minus_UW,coefficient,13,1.0,z2 z4,0 1 0 1,22.815716716210204
+N2,u_minus_UW,coefficient,13,1.0,z3^2,0 0 2 0,-27.771437786131685
+N2,u_minus_UW,coefficient,13,1.0,z3 z4,0 0 1 1,39.52139149880554
+N2,u_minus_UW,coefficient,13,1.0,z4^2,0 0 0 2,-20.160941133789976

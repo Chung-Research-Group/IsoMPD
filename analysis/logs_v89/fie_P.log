@@ -1,0 +1,16 @@
+reference CO2 fit vs ref fit: - | fit vs ref MPD: 2.1 (p90 7.8)
+reference N2 fit vs ref fit: - | fit vs ref MPD: 10.5 (p90 26.2)
+reference CH4 fit vs ref fit: - | fit vs ref MPD: 8.2 (p90 23.6)
+kn3 CO2 fit vs ref fit: 8.6 (p90 20.6) | fit vs ref MPD: 9.0 (p90 21.4)
+kn3 N2 fit vs ref fit: 8.2 (p90 23.0) | fit vs ref MPD: 10.7 (p90 27.8)
+kn3 CH4 fit vs ref fit: 9.5 (p90 30.3) | fit vs ref MPD: 12.4 (p90 36.0)
+kn3_geow CO2 fit vs ref fit: 10.9 (p90 30.0) | fit vs ref MPD: 12.1 (p90 29.4)
+kn3_geow N2 fit vs ref fit: 9.9 (p90 25.0) | fit vs ref MPD: 14.9 (p90 27.3)
+kn3_geow CH4 fit vs ref fit: 13.8 (p90 35.2) | fit vs ref MPD: 15.2 (p90 32.5)
+langmuir CO2 fit vs ref fit: 18.3 (p90 42.9) | fit vs ref MPD: 17.2 (p90 43.4)
+langmuir N2 fit vs ref fit: 19.9 (p90 40.1) | fit vs ref MPD: 30.7 (p90 44.1)
+langmuir CH4 fit vs ref fit: 21.1 (p90 48.3) | fit vs ref MPD: 25.2 (p90 51.5)
+three temperatures (median over T of the medians):
+kn3 {'CO2': [7.6, 8.6, 9.6], 'N2': [7.9, 8.2, 7.8], 'CH4': [9.2, 9.5, 10.7]}
+kn3_geow {'CO2': [11.6, 10.9, 11.0], 'N2': [10.3, 9.9, 9.7], 'CH4': [14.3, 13.8, 14.0]}
+langmuir {'CO2': [17.4, 18.3, 19.4], 'N2': [24.0, 19.9, 17.3], 'CH4': [20.8, 21.1, 21.4]}

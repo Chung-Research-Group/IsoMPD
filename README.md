@@ -147,11 +147,13 @@ examples/            quickstart.py, example_inputs.csv, raspa/ (input templates)
 training/            train.py, make_benchmark.py
 tests/               pytest
 docs/                inputs.md, process_simulators.md, model_card.md, logo/
+analysis/            scripts and CSV tables behind the numbers, tables, and figures of the article (see analysis/README.md)
+manuscript/          LaTeX sources and PDFs of the article and its Supporting Information (see manuscript/README.md)
 ```
 
 ## Citation
 
-Thong Siah, Muhammad Hassan, and Yongchul G. Chung, "IsoMPD: Predicting Macrostate Probability Distributions of CO2, CH4, and N2 Adsorption in Metal-Organic Frameworks", manuscript in preparation (2026). See `CITATION.cff`.
+Thong Siah, Muhammad Hassan, and Yongchul G. Chung, "IsoMPD: Predicting Macrostate Probability Distributions of Gas Adsorption in Metal-Organic Frameworks", manuscript in preparation (2026). See `CITATION.cff`.
 
 ## License
 

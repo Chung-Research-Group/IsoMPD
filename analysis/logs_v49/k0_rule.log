@@ -1,0 +1,17 @@
+MFU-5 CO2: ln K0 Widom 5.335 (K0 207.4, rel err 0.170); TMMC first-node estimate held 4.360, g extrapolated 4.338
+   fully sampled benchmark run: ln K(1..4) = [4.267 4.761 4.043 3.377]
+   Widom K(0)                   RMSRE vs GCMC at 278/298/318 K: 7.2 / 8.6 / 16.3
+   TMMC K(0), held              RMSRE vs GCMC at 278/298/318 K: 7.2 / 8.6 / 16.3
+   TMMC K(0), g extrapolated    RMSRE vs GCMC at 278/298/318 K: 7.2 / 8.6 / 16.3
+CO2 Widom rel. error 0.00-0.02: n 1686; ln K0_W - ln K0_TMMC median -0.030, robust sd 0.048, p5-p95 [-0.09, +0.10]
+CO2 Widom rel. error 0.02-0.05: n  224; ln K0_W - ln K0_TMMC median +0.017, robust sd 0.072, p5-p95 [-0.09, +0.19]
+CO2 Widom rel. error 0.05-0.10: n   85; ln K0_W - ln K0_TMMC median -0.020, robust sd 0.089, p5-p95 [-0.25, +0.30]
+CO2 Widom rel. error 0.10-0.30: n   52; ln K0_W - ln K0_TMMC median -0.038, robust sd 0.077, p5-p95 [-0.27, +0.21]
+CO2 Widom rel. error 0.30-9.00: n   15; ln K0_W - ln K0_TMMC median +0.115, robust sd 0.275, p5-p95 [-0.71, +0.36]
+CH4 Widom rel. error 0.00-0.02: n 1915; ln K0_W - ln K0_TMMC median -0.008, robust sd 0.038, p5-p95 [-0.06, +0.10]
+CH4 Widom rel. error 0.02-0.05: n  116; ln K0_W - ln K0_TMMC median +0.007, robust sd 0.063, p5-p95 [-0.08, +0.15]
+CH4 Widom rel. error 0.05-0.10: n   19; ln K0_W - ln K0_TMMC median +0.038, robust sd 0.070, p5-p95 [-0.08, +0.14]
+CH4 Widom rel. error 0.10-0.30: n    1; ln K0_W - ln K0_TMMC median -0.100, robust sd 0.000, p5-p95 [-0.10, -0.10]
+N2 Widom rel. error 0.00-0.02: n 2007; ln K0_W - ln K0_TMMC median +0.042, robust sd 0.037, p5-p95 [-0.01, +0.15]
+N2 Widom rel. error 0.02-0.05: n   39; ln K0_W - ln K0_TMMC median +0.041, robust sd 0.065, p5-p95 [-0.07, +0.13]
+N2 Widom rel. error 0.05-0.10: n    2; ln K0_W - ln K0_TMMC median -0.044, robust sd 0.074, p5-p95 [-0.09, +0.00]

@@ -1,0 +1,107 @@
+% ----------------------------------------------------------------------------
+\section{Temperature Extrapolation}
+\label{sec:temp}
+
+The MPD at the reference state ($T_0 = 298$~K, $P_0 = 0.1$~bar) gives the MPD at a temperature $T$ and a pressure $P$ by eq~\Mref{eq:reweight} of the main text with its second-order term,
+\begin{equation}
+\lnPi_N(T, P) = \lnPi_N(T_0, P_0) + N\ln\frac{P}{P_0} + N\ln\frac{T_0}{T} - \left(\varepsilon_N - \varepsilon_0\right)\left(\frac{1}{T} - \frac{1}{T_0}\right) + \frac{1}{2}\,\sigma_N^2\left(\frac{1}{T} - \frac{1}{T_0}\right)^2 + C ,
+\label{eq:temp}
+\end{equation}
+where $\varepsilon_N$ and $\sigma_N^2$ are the mean and the variance of the potential energy in the simulation of macrostate $N$ at $T_0$, in K and K$^2$, and $C$ normalizes the distribution; the constant $\varepsilon_0$ changes $C$ only. All pressures are fugacities, because the fugacity coefficient was set to one. The two terms with $1/T - 1/T_0$ are the first two terms of the cumulant expansion of the canonical partition function. The first-order extrapolation (the first-order form of the main text) omits the term with $\sigma^2$; it is used in all results unless the second-order term is named, and with this term eq~\ref{eq:temp} is the second-order form.
+
+For the test set, the reference isotherms at 278 and 318~K are those of the reference MPDs with the reference energies and the first-order extrapolation. The models of Section~\ref{sec:models} use their predicted MPDs and their predicted energies. Table~\ref{tab:temp} gives the median RMSRE at the three temperatures. Two further rows separate the two sources of error for the $K(x)$ model: the reference MPD with the predicted energies, and the predicted MPD with the reference energies. The rows without $\Usat$ are the models of Section~\ref{sec:usat}.
+
+\begin{table}[H]
+\caption{Median RMSRE (\%) of the Isotherms on the Test Set at 278, 298, and 318 K\tn{a}}
+\label{tab:temp}
+\tablestyle\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l S[table-format=2.1] S[table-format=2.1] S[table-format=2.1] S[table-format=2.1] S[table-format=2.1] S[table-format=2.1] S[table-format=2.1] S[table-format=2.1] S[table-format=2.1]}
+\toprule
+ & \multicolumn{3}{c}{\ce{CO2}} & \multicolumn{3}{c}{\ce{CH4}} & \multicolumn{3}{c}{\ce{N2}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+MPD and energies & {278 K} & {298 K} & {318 K} & {278 K} & {298 K} & {318 K} & {278 K} & {298 K} & {318 K} \\
+\midrule
+\tabinput{si_tables_v14/temp}
+\bottomrule
+\end{tabular}
+\tablenotes{\tn{a}Medians over the \V{sp.gtestused} cluster means; evaluation window from 0.05 to 100~bar; first-order extrapolation. The last row gives the change of the isotherm of the reference MPD when the second-order term is added.}
+\end{table}
+
+Table~\ref{tab:second} gives the change of the isotherms of the reference MPDs of the test set when the second-order term of eq~\ref{eq:temp} is added, as the root-mean-square relative difference over the evaluation window. No GCMC isotherms above 318~K were computed, so the extrapolation was not validated there.
+
+\begin{table}[H]
+\caption{Change of the Isotherms of the Reference MPDs of the Test Set by the Second-Order Term (\%)\tn{a}}
+\label{tab:second}
+\tablestyle
+\begin{tabular}{c S[table-format=1.1] S[table-format=2.1] S[table-format=2.1] S[table-format=1.1] S[table-format=2.1] S[table-format=2.1] S[table-format=1.1] S[table-format=2.1] S[table-format=2.1]}
+\toprule
+ & \multicolumn{3}{c}{\ce{CO2}} & \multicolumn{3}{c}{\ce{CH4}} & \multicolumn{3}{c}{\ce{N2}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+$T$ (K) & {Median} & {90th} & {Max.} & {Median} & {90th} & {Max.} & {Median} & {90th} & {Max.} \\
+\midrule
+\tabinput{si_tables_v14/second}
+\bottomrule
+\end{tabular}
+\tablenotes{\tn{a}Root-mean-square relative difference between the second-order and the first-order isotherm over the evaluation window; statistics over the \V{sp.gtestused} cluster means. 90th, 90th percentile; Max., maximum.}
+\end{table}
+
+Table~\ref{tab:temprange} gives, between 200 and 400~K, the change by the second-order term and the errors of the Langmuir model, the Widom-only model, the $K(x)$ model, and the extended $K(x)$ model against the isotherms of the reference MPDs with the first-order extrapolation. Figure~\Mref{fig:temperature} of the main text shows the range from 250 to 350~K. Between 250 and 350~K, the median change by the second-order term is at most \V{so350.CO2}\% (\ce{CO2} at 350~K), and its 90th percentile over the clusters is \V{so250.CO2.p90}\%, \V{so250.CH4.p90}\%, and \V{so250.N2.p90}\% at 250~K and \V{so350.CO2.p90}\%, \V{so350.CH4.p90}\%, and \V{so350.N2.p90}\% at 350~K (\ce{CO2}, \ce{CH4}, and \ce{N2}). No GCMC isotherms below 278~K were computed either. At 250~K and 100~bar, the largest macrostate holds more than 1\% of the probability for \V{tr250.CO2.100}\% (\ce{CO2}), \V{tr250.CH4.100}\% (\ce{CH4}), and \V{tr250.N2.100}\% (\ce{N2}) of the reference MPDs of the data set. At 30~bar the values are \V{tr250.CO2.30}\%, \V{tr250.CH4.30}\%, and \V{tr250.N2.30}\%, and at 10~bar \V{tr250.CO2.10}\%, \V{tr250.CH4.10}\%, and \V{tr250.N2.10}\%. At 200~K and 10~bar the values are \V{tr200.CO2.10}\%, \V{tr200.CH4.10}\%, and \V{tr200.N2.10}\%, so that the errors below 250~K in the table are measured against isotherms that are limited by $\Nmax$.
+
+\begin{table}[H]
+\caption{Second-Order Term and Errors of the Predicted Isotherms of the Test Set between 200 and 400 K (\%)\tn{a}}
+\label{tab:temprange}
+\tablestyle\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{c S[table-format=1.1] S[table-format=2.1] S[table-format=2.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=2.1] S[table-format=2.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1]}
+\toprule
+ & \multicolumn{5}{c}{\ce{CO2}} & \multicolumn{5}{c}{\ce{CH4}} & \multicolumn{5}{c}{\ce{N2}} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}\cmidrule(lr){12-16}
+$T$ (K) & {Second} & {Lang.} & {Widom} & {$K(x)$} & {Ext.} & {Second} & {Lang.} & {Widom} & {$K(x)$} & {Ext.} & {Second} & {Lang.} & {Widom} & {$K(x)$} & {Ext.} \\
+\midrule
+\tabinput{si_tables_v14/temprange}
+\bottomrule
+\end{tabular}
+\tablenotes{\tn{a}Medians over the \V{sp.gtestused} cluster means in the evaluation window. Second: root-mean-square relative difference between the second-order and the first-order isotherm of the reference MPD. Lang., Widom, $K(x)$, and Ext.: RMSRE of the isotherms of the Langmuir model, the Widom-only model, the $K(x)$ model, and the extended $K(x)$ model against those of the reference MPD, with the first-order extrapolation on both sides.}
+\end{table}
+
+The second-order form needs the variances $\sigma^2(N)$ of the predicted MPDs. They were predicted with the regressors and the inputs of the model of the mean energies: the target is $\ln[\sigma^2(N)/N]$ at the 14 fractional loadings between $N = 1$ and $\Nmax$, and $\sigma^2(0) = 0$. For the test MOFs, the median relative error of the predicted variance per molecule at the nodes is \V{vm.CO2.node}\% (\ce{CO2}), \V{vm.CH4.node}\% (\ce{CH4}), and \V{vm.N2.node}\% (\ce{N2}) with the inputs of the $K(x)$ model and \V{vm.CO2.nodex}\%, \V{vm.CH4.nodex}\%, and \V{vm.N2.nodex}\% with those of the extended $K(x)$ model. Table~\ref{tab:varmodel} and Figure~\ref{fig:tempsi} give the errors of the isotherms against those of the reference MPDs with the second-order form. With the reference variances in place of the predicted ones, the errors of the $K(x)$ model at 400~K are 6.3\%, 4.7\%, and 2.0\%, so that the variance model costs at most 0.5 percentage points. The size of the third-order term and a comparison with GCMC at these temperatures remain open. Where the second-order form fails, reference MPDs at a second temperature or the energy histograms of the macrostates are needed. Temperatures below 273~K at high pressure need macrostates beyond $\Nmax$, from a saturation simulation at the lowest temperature of interest.
+
+\begin{table}[H]
+\caption{Median RMSRE (\%) of the Predicted Isotherms of the Test Set against the Reference MPDs with the Second-Order Form\tn{a}}
+\label{tab:varmodel}
+\tablestyle
+\begin{tabular}{c S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1]}
+\toprule
+ & \multicolumn{3}{c}{\ce{CO2}} & \multicolumn{3}{c}{\ce{CH4}} & \multicolumn{3}{c}{\ce{N2}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+$T$ (K) & {First} & {Second} & {Ext.} & {First} & {Second} & {Ext.} & {First} & {Second} & {Ext.} \\
+\midrule
+\tabinput{si_tables_v14/varmodel}
+\bottomrule
+\end{tabular}
+\tablenotes{\tn{a}Medians over the \V{sp.gtestused} cluster means in the evaluation window. First: $K(x)$ model with the first-order form (mean energies only). Second: $K(x)$ model with the predicted variances. Ext.: extended $K(x)$ model with the predicted variances.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics{figS_temperature.pdf}
+\caption{Temperature dependence for the \V{sp.testused} test MOFs between 200 and 400~K. (a--c) Median RMSRE of the predicted isotherms against those of the reference MPDs with the second-order term. First order, mean macrostate energies only; second order, with the predicted energy variances. (d) Change of the loading of the reference MPDs by the second-order term for each gas (median and 90th percentile over the test MOFs). Light shading, range of the first-order form (250 to 350~K); dark shading, range tested against GCMC.}
+\label{fig:tempsi}
+\end{figure}
+
+Table~\ref{tab:trunc} repeats the errors below 298~K over those pressures alone at which the largest macrostate of the reweighted reference MPD holds less than 1\% of the probability. At 250~K, \V{tw.CO2.excl}\% (\ce{CO2}), \V{tw.CH4.excl}\% (\ce{CH4}), and \V{tw.N2.excl}\% (\ce{N2}) of the pressures of the \V{sp.testused} test MOFs are excluded, and \V{tw.CO2.nall}, \V{tw.CH4.nall}, and \V{tw.N2.nall} of the MOFs lose at least one pressure. The errors of the $K(x)$ model at 250~K are then \V{tw.CO2.b}\%, \V{tw.CH4.b}\%, and \V{tw.N2.b}\%, against \V{tw.CO2.a}\%, \V{tw.CH4.a}\%, and \V{tw.N2.a}\% over all pressures. At the other temperatures between 260 and 350~K, the two values of the $K(x)$ model differ by at most \V{tw.dmax} percentage points, and over the four models and the nine temperatures by at most \V{tw.dall}. The truncation at $\Nmax$ therefore does not lower the errors at low temperature.
+
+\begin{table}[H]
+\caption{Median RMSRE of the Isotherms of the Test Set below 298 K over All Pressures and without the Pressures at Which the Largest Macrostate Is Reached (\%)\tn{a}}
+\label{tab:trunc}
+\tablestyle
+\begin{tabular}{l cc cc cc}
+\toprule
+ & \multicolumn{2}{c}{\ce{CO2}} & \multicolumn{2}{c}{\ce{CH4}} & \multicolumn{2}{c}{\ce{N2}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Model & All & Without & All & Without & All & Without \\
+\midrule
+\tabinput{si_tables_v14/trunc}
+\bottomrule
+\end{tabular}
+\tablenotes{\tn{a}Evaluation window from 0.05 to 100~bar, first-order extrapolation, medians over the cluster means. Without: only the pressures at which the largest macrostate of the reweighted reference MPD holds less than 1\% of the probability; a MOF with fewer than 10 such pressures is left out (two MOFs for \ce{CH4}). Pressures excluded: share of the pressures of the \V{sp.testused} test MOFs, for \ce{CO2}, \ce{CH4}, and \ce{N2}.}
+\end{table}

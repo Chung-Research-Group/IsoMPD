@@ -1,0 +1,455 @@
+% ============================================================================
+% Manuscript for J. Chem. Theory Comput. (ACS-style LaTeX; article class, achemso bibliography; Times, double spacing)
+% Compile from this directory:
+%   pdflatex -output-directory build14 main && bibtex build14/main && pdflatex -output-directory build14 main (twice)
+% Figures: figures_v14/ (scripts in the analysis package, figs/). Table body: tables_v14/tab_models.tex (written by make_tables.py from the result files).
+% Red notes mark items the authors must supply or confirm; each note keeps its identifier when text is moved.
+% ============================================================================
+\documentclass[letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{authblk}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage[version=4]{mhchem}
+\usepackage{xcolor}
+\usepackage[labelfont=bf,labelsep=period]{caption}
+\usepackage[super=true,articletitle=true,biblabel=brackets]{achemso}
+\usepackage[hidelinks]{hyperref}
+\definecolor{floatlink}{RGB}{0,0,255}
+\DeclareRobustCommand{\floatref}[3]{\hyperref[#2]{\textcolor{floatlink}{#1\ref*{#2}#3}}}   % blue link to a figure or table: word, number, panel letter
+\newif\ifcombinedpdf \ifdefined\combinedbuild \combinedpdftrue \fi   % combined PDF of the main text and the SI
+\DeclareRobustCommand{\xref}[1]{\ifcombinedpdf\href{xref:#1}{\xnum{#1}}\else\xnum{#1}\fi}   % number of an item of the other document
+\DeclareRobustCommand{\xfloatref}[3]{\ifcombinedpdf\href{xref:#2}{\textcolor{floatlink}{#1\xnum{#2}#3}}\else\textcolor{floatlink}{#1\xnum{#2}#3}\fi}   % figure or table of the other document, blue
+\DeclareRobustCommand{\SIref}[1]{\xref{#1}}
+
+\setcounter{secnumdepth}{-1}
+\doublespacing
+\graphicspath{{figures_v14/}}
+\sisetup{group-digits=integer, group-separator={,}, group-minimum-digits=4, retain-explicit-plus=true, table-number-alignment=center, table-text-alignment=center}
+
+% Uniform table style: booktabs rules, notes below the table
+\newcommand{\tablestyle}{\centering\setstretch{1.0}\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.25}}
+\newcommand{\tablenotes}[1]{\par\vspace{0.9ex}{\raggedright\setstretch{1.1}\footnotesize #1\par}}
+\newcommand{\tn}[1]{\textsuperscript{\emph{#1}}}
+% Input matrix of the predictors: input, not an input, predicted from the marked inputs
+\newcommand{\fy}{\rule{1.3ex}{1.3ex}}
+\newcommand{\fn}{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.35pt}\fbox{\rule{0pt}{1.23ex}\hspace{1.23ex}}}}
+\newcommand{\fp}{{\setlength{\fboxsep}{0.34ex}\setlength{\fboxrule}{0.35pt}\fbox{\rule{0.55ex}{0.55ex}}}}
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother  % table bodies generated from the result files
+% Numbers of the figures, tables, and sections of the Supporting Information (si_refs.tex is written from si.aux by mk_si_refs.py)
+\makeatletter\newcommand{\xnum}[1]{\@ifundefined{siref@#1}{\textbf{S??}}{\csname siref@#1\endcsname}}\makeatother
+\InputIfFileExists{si_refs.tex}{}{}
+
+% Items the authors must fill in or confirm before submission
+\newcounter{req}
+\DeclareRobustCommand{\fillin}[2][?]{\refstepcounter{req}\label{req:#1}\textcolor{red}{\textsf{[#1: #2]}}}
+\hyphenation{MOF-Checker MOF-Classifier Deep-ONet iso-therm iso-therms macro-state macro-states}
+\newcommand{\lnPi}{\ln\Pi}
+\newcommand{\Nmax}{N_{\mathrm{max}}}
+\newcommand{\Nsat}{N_{\mathrm{sat}}}
+\newcommand{\KH}{K_{\mathrm{H}}}
+\newcommand{\UW}{U_{\mathrm{W}}}
+\newcommand{\Usat}{U_{\mathrm{sat}}}
+
+\title{IsoMPD: Predicting Macrostate Probability Distributions of Gas Adsorption in Metal--Organic Frameworks}
+
+\author[1,$\ddagger$]{Thong Siah}
+\author[1,$\ddagger$]{Muhammad Hassan}
+\author[1,2,*]{Yongchul G. Chung}
+\affil[1]{School of Chemical Engineering, Pusan National University, Busan 46241, Republic of Korea}
+\affil[2]{Graduate School of Data Science, Pusan National University, Busan 46241, Republic of Korea}
+\affil[$\ddagger$]{These authors contributed equally to this work.}
+\date{*Email: drygchung@gmail.com}
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+Transition-matrix Monte Carlo (TMMC) gives the macrostate probability distribution (MPD) of an adsorbed gas, the probability of each number of adsorbed molecules at one reference state. One MPD, with its macrostate energies, gives the isotherms over a range of pressures and temperatures that process models need, but TMMC needed on average 262 core-hours per metal--organic framework (MOF) for \ce{CO2}, \ce{CH4}, and \ce{N2}. We present IsoMPD, a model that predicts the MPD in place of TMMC from two short simulations per gas and five geometric descriptors. A Widom insertion and one grand canonical Monte Carlo (GCMC) simulation give the Henry coefficient and the saturation loading, the two limits of the isotherm, and gradient-boosted trees trained on TMMC results for 2,064 MOFs without open metal sites supply the shape between them. In a cross-validation that keeps related structures out of the training set, the predicted isotherms at 298~K reproduce the TMMC isotherms with median root-mean-square relative errors of 6.4\% (\ce{CO2}), 4.8\% (\ce{CH4}), and 2.3\% (\ce{N2}). Against GCMC simulations of 20 MOFs outside the training set at 250, 298, and 350~K, the errors for the three gases are 6.2\%, 5.7\%, and 3.1\%. The input simulations need 3.8 core-hours per MOF, which is 1.5\% of the computational cost of TMMC, so that the temperature-dependent isotherms that a non-isothermal process model needs can be computed for one million structures with approximately 4 million core-hours.
+\end{abstract}
+
+% the Introduction starts on a new page; the title and the abstract have the first page
+\clearpage
+
+\section{Introduction}
+
+Adsorption-based separations such as postcombustion \ce{CO2} capture\cite{Lin2021,Chen2024} and biogas upgrading\cite{ChenYF2021,Shin2026} are run as cyclic processes in which the pressure, the temperature, and the gas composition change between adsorption and regeneration.\cite{Yu2022,Ward2022} To predict purity, recovery, productivity, and energy use, a process model therefore needs the adsorption isotherm of each gas over the whole operating range of pressure and temperature, and not the uptake at a single state point.\cite{Wang2021,Ward2023,Takakura2024,Henrotin2024,Charalambous2024,Cleeton2022} For metal--organic frameworks (MOFs), whose pore geometry and chemistry can be varied widely,\cite{Jia2022,Majumdar2021,Liu2024} these isotherms are needed for thousands of structures, so that the computational cost of one isotherm decides how many structures a screening can carry to the level of the process.
+
+In computational screening of MOFs, the isotherms are usually obtained from grand canonical Monte Carlo (GCMC) simulations.\cite{Ercakir2023,Sung2023} A GCMC simulation fixes the volume, the temperature, and the chemical potential, which is set by the pressure of a gas reservoir, and lets the number of adsorbed molecules, $N$, fluctuate. Because the average of $N$ is only one point of the isotherm, every pressure and every temperature requires a simulation of its own, although isotherms at other temperatures have also been derived from a reference isotherm with the Clausius--Clapeyron relation.\cite{Moubarak2023} Transition-matrix Monte Carlo (TMMC),\cite{Errington2003} a flat-histogram method, avoids this restriction because it yields the whole distribution of $N$ instead of its average.\cite{Siderius2013,Witman2018} This macrostate probability distribution (MPD), $\Pi(N)$, is the probability of finding $N$ adsorbed molecules in the simulation cell (macrostate $N$) at one reference pressure and temperature. Its pressure dependence is known exactly: raising the pressure from $P_0$ to $P$ multiplies $\Pi(N)$ by $(P/P_0)^N$, apart from the normalization. One MPD therefore gives the uptake at any pressure without further simulation, and with the mean energies of the macrostates it can be extrapolated to other temperatures.\cite{Witman2018,Siderius2013,ChenLin2023,Mahynski2021}
+
+Isotherms from MPDs have been validated for pure components and mixtures\cite{ChenLin2023} and for water, where GCMC converges slowly.\cite{Mazur2024,Siderius2024} An MPD-based adsorption database for approximately 2,900 MOFs can now be queried online,\cite{Tu2025} and MPDs have been coupled to swing-adsorption process models.\cite{Yoon2025} What keeps the MPD from replacing GCMC in screening is its computational cost, because TMMC needs a simulation at many macrostates of each gas and structure. The TMMC simulations of this work, which had 200,000 cycles per sampled macrostate, needed on average 262 core-hours per MOF for three gases.
+
+Machine learning is widely used to reduce the number of molecular simulations in MOF screening,\cite{Sung2025,Orhan2022,WangY2024} and the models differ in how much of the isotherm they predict. Most of them predict a scalar, such as the uptake or the selectivity at one state point, and models that take the pressure as an input trace an isotherm point by point.\cite{Anderson2020,GercinadeVilas2026} Models trained on GCMC isotherms have gone further and predicted the single-component isotherms of many molecules in libraries of MOFs\cite{Yu2023} and the \ce{CO2} uptake of MOFs at 19 pressures together with the heat of adsorption.\cite{Lin2025} Energy histograms and related energy-based descriptors have improved such predictions.\cite{Bucior2019energy,Li2021,Deng2024,Shi2023} A few models cover the temperature as well as the pressure. For hydrogen, a meta-learning model predicted the loading of many materials jointly over wide ranges of temperature and pressure, more accurately than models fitted to each material separately.\cite{Sun2021} Also for hydrogen, a semi-analytical model gives the uptake at any temperature and pressure from the energy distribution of the adsorption sites, with a Langmuir isotherm at each site.\cite{Gopalan2019}
+
+Other models predict a distribution instead of an average, but it is a distribution over the positions of the molecules. One model predicts where the molecules adsorb in a zeolite from grids of the interaction energy, given the loading of the whole cell,\cite{Sun2024} and a graph neural network predicts the spatial probability distribution of an adsorbate site in a MOF at a fixed state point.\cite{Burner2026} These distributions are not the MPD, which is a distribution over the number of adsorbed molecules. Models have also been trained on partition functions from flat-histogram simulations, for bulk fluids\cite{Desgranges2018} and for adsorption in MOFs and covalent organic frameworks.\cite{Desgranges2020} To our knowledge, however, no model trained on a set of MOFs has predicted the MPD of a MOF outside its training set.
+
+A model that predicts the MPD needs inputs whose computational cost is far below that of the MPD itself. Two simulations of an adsorbate in a framework meet this requirement, and they also fix the two limits of the isotherm. A Widom insertion\cite{Widom1963} in the empty framework gives the Henry coefficient, $\KH$, which is the low-pressure limit of the isotherm, and the adsorption energy at infinite dilution, at a computational cost that does not depend on the state point. One GCMC simulation at high pressure gives the saturation loading, which is the high-pressure limit, and the energy per molecule at saturation. The Langmuir model joins the two limits with one functional form, and isotherms have been predicted from these two limits alone, with the Langmuir model for MOFs\cite{Tang2018} and with the statistical model of Ruthven for zeolites.\cite{Ruthven1971,Garcia2013} Real isotherms deviate from such closed forms because adsorption sites differ in strength and because the adsorbed molecules interact with each other. What the two limits leave open is the shape of the isotherm between them.
+
+In this work, we predict the MPD of a MOF from these two simulations by learning this shape from reference MPDs (\floatref{Figure~}{fig:route}{}). The MPD is written through the function $K(N)$, which is the ratio of successive macrostate probabilities multiplied by $N + 1$ and is proportional to the Widom insertion factor at loading $N$. The Henry coefficient gives $K(0)$ exactly, and $K$ falls toward zero as the loading approaches saturation. A linear decrease of $K$ to zero gives the Langmuir isotherm, so that the Langmuir model is one fixed shape between the two limits. In place of a fixed shape, we keep the exact relations between the MPD, the Widom insertion factor, and the isotherm and fit only the shape of $K$ between the two limits.
+
+\begin{figure}[H]
+\centering
+\includegraphics{fig_workflow.pdf}
+\caption{Simulation route and prediction route to the MPD, and the $K(x)$ model. (a) The two routes, the isotherms, and the isotherm model fitted for process simulators. (b) $K(x)$ model. (c) $\ln K$, the MPD, and the isotherms at 278, 298, and 318~K (Langmuir model at 298~K) of one test MOF for \ce{CO2}. The small plots in panels a and b show data of the same MOF. In panel b, the open circle is $K(0)$ from the Widom insertion and the triangles are the predicted nodes; a hat marks a predicted quantity. In panel c, the axis of $x$ runs from 0 to 1, and the isotherms are drawn on logarithmic axes from 0.003 to 100~bar. Dashed outlines mark the further inputs of the extended $K(x)$ model, and the computational costs are for the three gases. The MPDs are shown at a pressure at which the maximum of the reference MPD lies at an intermediate loading.}
+\label{fig:route}
+\end{figure}
+
+The fit uses reference MPDs of \ce{CO2}, \ce{CH4}, and \ce{N2}, which we computed by TMMC for 2,064 MOFs of the Computation-Ready, Experimental (CoRE) MOF 2024 database\cite{Zhao2025core} and of which 1,470 form the training set. The mean energies of the macrostates, which set the temperature dependence, are fitted in the same way between the adsorption energy at infinite dilution and the energy per molecule at saturation, so that one predicted MPD also gives the isotherms at other temperatures.
+
+The accuracy of the predicted isotherms is measured by a cross-validation over clusters of related structures and for 201 test MOFs, at 298~K and from 250 to 350~K, and for 20 of the test MOFs against GCMC. We then examine the contributions of the inputs, fit the isotherm models that process simulators use to the predicted isotherms, and compare the computational cost with that of TMMC and of GCMC. The MPDs are for single components: mixture adsorption enters only through the extended Langmuir model that is fitted to their isotherms, and multicomponent MPDs\cite{ChenLin2023} are outside the scope of this work. The trained models are provided as the package IsoMPD.
+
+In the cross-validation, the four quantities from the two short simulations of each of the three gases, together with five geometric descriptors, predict the isotherms with median errors of 6.4\% (\ce{CO2}), 4.8\% (\ce{CH4}), and 2.3\% (\ce{N2}) at 298~K relative to the reference MPDs. One prediction covers the temperatures from 250 to 350~K. With the four quantities of one gas alone, which describe the two limits of its isotherm, the errors are 8.1\%, 5.7\%, and 2.6\%.
+\section{Theory and Methods}
+
+\subsection{MPD, Insertion Factor, and Isotherm}
+
+This subsection shows how one MPD gives the isotherms and what a model of the MPD has to supply. It has four steps: the definition of the MPD, the function $K(N)$ that links the MPD to the Widom insertion and to the isotherm, the reweighting of the MPD to other pressures and temperatures, and the part that these relations leave open. The relations between the MPD, the insertion factor, and the isotherm (eqs~\ref{eq:mpd} to \ref{eq:pn}) are exact for a rigid framework in contact with an ideal-gas reservoir. The temperature dependence is a first-order expansion (last term of eq~\ref{eq:reweight}). Assumptions about the adsorbed phase enter only through the closure at the end of this subsection.
+
+\paragraph{MPD.} Consider a rigid framework in a simulation cell of volume $V$ in contact with a gas reservoir at temperature $T$ and pressure $P$. In this grand canonical ensemble, which a GCMC simulation samples, the number of adsorbed molecules in the cell, $N$, fluctuates. A macrostate is the set of all configurations with the same $N$, and the MPD, $\Pi_N(T,P)$, is the probability of macrostate $N$. It is the histogram of $N$ that a long GCMC simulation at $(T,P)$ would record, and the loading that GCMC reports is the mean of this histogram. For rigid adsorbate molecules,\cite{Frenkel2002}
+\begin{equation}
+\Pi_N(T,P) = \frac{1}{\Xi}\,\frac{(\beta P)^N}{N!}\,Z_N , \qquad Z_N = \int \mathrm{e}^{-\beta\,\mathcal{U}(\mathbf{s}^N)}\,\mathrm{d}\mathbf{s}^N ,
+\label{eq:mpd}
+\end{equation}
+where $\beta = 1/k_{\mathrm{B}}T$, $\Xi$ normalizes the distribution, and $Z_N$ is the configuration integral over the positions and orientations $\mathbf{s}^N$ of the $N$ molecules in the cell. The integral over the orientations of a molecule is normalized to one, and $Z_0 = 1$. The potential energy $\mathcal{U}$ contains the interactions of the molecules with the framework and with each other. The two factors of eq~\ref{eq:mpd} have different roles. The factor $(\beta P)^N/N!$ is the weight of $N$ molecules of an ideal gas at the pressure of the reservoir, and the pressure enters nowhere else. The factor $Z_N$ contains the framework and the interactions, and it does not depend on the pressure.
+
+The MPD was computed once for each gas and framework, at the reference state $T_0 = 298$~K and $P_0 = 0.1$~bar, for $N = 0$ to a largest macrostate $\Nmax$. Unless another state is given, $\Pi(N)$ and the function $K(N)$ defined below are those of the reference state.
+
+\paragraph{The function $K(N)$.} The MPD is described most directly by the ratio of the probabilities of neighboring macrostates. At a state $(T,P)$, this ratio defines
+\begin{equation}
+K(N) \equiv (N+1)\,\frac{\Pi(N+1)}{\Pi(N)} = \beta P\,\frac{Z_{N+1}}{Z_N} = \beta P V\left\langle \mathrm{e}^{-\beta\,\Delta\mathcal{U}} \right\rangle_N .
+\label{eq:K}
+\end{equation}
+$K(N)$ measures how favorable it is to add one more molecule to a cell that holds $N$ molecules. The last equality is the test-particle relation of Widom.\cite{Widom1963,Frenkel2002} Here $\Delta\mathcal{U}$ is the interaction energy of one additional molecule with the framework and with the $N$ adsorbed molecules when this molecule is placed at a random position and with a random orientation in the cell. The average runs over these insertions and over the canonical ensemble of the $N$ molecules. $K(N)$ is therefore the Widom insertion factor at loading $N$, multiplied by the number of ideal-gas molecules that the volume $V$ holds at the reservoir pressure, $\beta P V$. An insertion at a favorable site has a large Boltzmann factor, and an insertion that overlaps with the framework or with an adsorbed molecule contributes almost nothing, so that $K(N)$ falls toward zero as the pores fill. In terms of the excess chemical potential of the adsorbed phase at loading $N$, $\mu^{\mathrm{ex}}(N) = -k_{\mathrm{B}}T\ln\langle \mathrm{e}^{-\beta\,\Delta\mathcal{U}}\rangle_N$, eq~\ref{eq:K} reads $\ln K(N) = \ln(\beta P V) - \beta\mu^{\mathrm{ex}}(N)$.
+
+Four results follow from eq~\ref{eq:K}. First, $K$ determines the MPD,
+\begin{equation}
+\lnPi(N) = \lnPi(0) + \sum_{n=0}^{N-1}\left[\ln K(n) - \ln(n+1)\right] ,
+\label{eq:fromK}
+\end{equation}
+with $\lnPi(0)$ set by normalization: the MPD is built up from the empty cell by adding one molecule at a time. Second, the Henry coefficient fixes $K(0)$. At $N = 0$, the average in eq~\ref{eq:K} is that of a Widom insertion in the empty framework, which defines the Henry coefficient, so that
+\begin{equation}
+K(0) = \KH\,P_0\,M ,
+\label{eq:K0}
+\end{equation}
+where $\KH$ is the Henry coefficient in mol/(kg\,Pa), $P_0$ is in Pa, and $M$ is the mass of the framework atoms in one mole of simulation cells in kg/mol (the cell mass). $K(0)$ is the loading, in molecules per simulation cell, that Henry's law gives at the reference state. Third, $K(N)$ is proportional to $P$ and depends on the pressure in no other way, so that the MPD at one pressure gives the MPD at every pressure. Fourth, macrostates $N$ and $N+1$ are equally probable at the pressure
+\begin{equation}
+P^{\ast}_N = P_0\,\frac{N+1}{K(N)} .
+\label{eq:pn}
+\end{equation}
+Where $P^{\ast}_N$ increases with $N$, eq~\ref{eq:pn} is the isotherm of the most probable loading at $T_0$, written as the pressure at a given loading. Canonical simulations with Widom insertions give this form directly.\cite{Li2023} $P^{\ast}_N$ increases with $N$ over the whole range for all but 59 (\ce{CO2}), 11 (\ce{CH4}), and 1 (\ce{N2}) of the reference MPDs of the 2,064 MOFs (Section~\SIref{sec:mpderr}).
+
+The isotherms of this work are instead the mean loadings of the MPD (eq~\ref{eq:loading}). Because $K$ determines the MPD at every pressure, a model of $K(N)$ is a model of the isotherm. The Henry coefficient fixes the first value, $K(0)$, and $K$ falls steeply as the loading approaches saturation.
+
+\paragraph{Reweighting to other states.} Reweighting gives the MPD at another state $(T,P)$ from that at the reference state without a new simulation, by changing the weight of each macrostate,\cite{Witman2018,Mahynski2017}
+\begin{equation}
+\ln\widetilde{\Pi}_N(T,P) = \lnPi_N(T_0,P_0) + N\ln\frac{P}{P_0} + N\ln\frac{T_0}{T} - \varepsilon_N\left(\frac{1}{T} - \frac{1}{T_0}\right) ,
+\label{eq:reweight}
+\end{equation}
+where $\varepsilon_N = \langle\mathcal{U}\rangle_N/k_{\mathrm{B}}$ is the mean potential energy of the configurations in macrostate $N$, in kelvin, and the tilde marks a distribution that is not yet normalized. The second and third terms on the right follow from the factor $(\beta P)^N$ in eq~\ref{eq:mpd} and are exact. Each of the $N$ adsorbed molecules contributes a factor $P/P_0$ and a factor $T_0/T$. A higher pressure thus raises the weight of the macrostates with many molecules, and the distribution moves to higher loading. A change of pressure at $T_0$ therefore needs the MPD only.
+
+The last term describes how the Boltzmann factors of the configurations change with the temperature. It is the first-order term of the expansion of $\ln Z_N$ in $1/T - 1/T_0$, which follows from $\partial\ln Z_N/\partial\beta = -\langle\mathcal{U}\rangle_N$, and only this term needs the macrostate energies. A macrostate with a more negative mean energy gains weight when the temperature falls. Equation~\ref{eq:reweight} as written is the first-order form. The second-order term is $\tfrac{1}{2}\sigma_N^2\,(1/T - 1/T_0)^2$, where $\sigma_N^2$ is the variance of the potential energy in macrostate $N$ in K$^2$. This term sets the temperature range over which the first-order form suffices, and eq~\ref{eq:reweight} with this term added is the second-order form.
+
+The loading at $(T,P)$ is the mean of the reweighted distribution,
+\begin{equation}
+\langle N \rangle_{T,P} = \frac{\sum_{N=0}^{\Nmax} N\,\widetilde{\Pi}_N(T,P)}{\sum_{N=0}^{\Nmax} \widetilde{\Pi}_N(T,P)} ,
+\label{eq:loading}
+\end{equation}
+which was converted to the uptake $q$ in mol/kg with the cell mass. An isotherm is thus computed by two operations at each pressure, reweighting and averaging (\xfloatref{Figure~}{fig:concept}{}). Increasing the pressure tilts $\lnPi(N)$ and moves the peak of $\Pi(N)$ to higher $N$, and the mean of each distribution is one point of the isotherm. The isotherm is valid only at pressures at which the reweighted distribution has no appreciable weight at $\Nmax$, because macrostates above $\Nmax$ were not sampled.
+
+\paragraph{Closed forms and the empirical closure.} The relations above do not give $K(N)$ for $N > 0$, which depends on the interactions between the adsorbed molecules and on the heterogeneity of the sites. It must be simulated, as described below, or modeled. Classical isotherm models correspond to closed forms of $K(N)$, and two of them show how the shape of $K(N)$ sets the shape of the isotherm. If the adsorbed molecules did not interact with each other, $K(N)$ would equal $K(0)$ for all $N$, $\Pi(N)$ would be a Poisson distribution, and Henry's law would hold at all pressures. For a lattice of $N_{\mathrm{s}}$ equal and independent sites, $K(N) = K(0)\,(1 - N/N_{\mathrm{s}})$ (the Langmuir form), in which the factor in parentheses is the fraction of the sites that are free. $\Pi(N)$ is then a binomial distribution, and its mean is the Langmuir isotherm.\cite{Hill1960} The statistical model of Ruthven for zeolite cages\cite{Ruthven1971} adds a free-volume factor for the volume of the adsorbed molecules.
+
+The quantity that is modeled in this work is the function
+\begin{equation}
+g(N) = \ln K(N) - \ln K(0) = -\beta\left[\mu^{\mathrm{ex}}(N) - \mu^{\mathrm{ex}}(0)\right] ,
+\label{eq:g}
+\end{equation}
+the negative of the change of the excess chemical potential with loading, in units of the thermal energy. It is the logarithm of $K$ relative to its value in the empty framework: $g$ is zero at zero loading and becomes more negative as the insertion of a further molecule becomes less favorable. The Langmuir form gives $g = \ln(1 - N/N_{\mathrm{s}})$ for every framework, which is one fixed function of $N/N_{\mathrm{s}}$. The free-volume form gives another fixed function. Deviations of $g$ from the Langmuir form reflect the heterogeneity of the sites and the interactions between the adsorbed molecules.
+
+The $K(x)$ model of this work keeps eqs~\ref{eq:mpd} to \ref{eq:loading} and the two ends, $K(0)$ and the largest macrostate, and replaces the fixed function by a regression (\floatref{Figure~}{fig:route}{}). It has four input quantities from two simulations. The Widom insertion gives $K(0)$ and the adsorption energy at infinite dilution, $\UW$. One GCMC simulation at 273~K and 100~bar (the saturation simulation; saturation GCMC in the figures) gives the saturation loading, $\Nsat$, and the energy per molecule at saturation, $\Usat$. $K(0)$ and $\Nsat$ fix where the curve of $K$ starts and where it ends, and $\UW$ and $\Usat$ are the energies per molecule at these two ends.
+
+The regression uses gradient-boosted regression trees (GBT),\cite{Friedman2001} which are ensembles of small decision trees fitted one after another, each to the residual of those before it. It predicts $g$ at fixed values of the fractional loading $x = N/(\Nmax - 1)$, which puts frameworks with different capacities on one axis from 0 to 1. Here $\Nmax = \lfloor 1.1\,\Nsat \rfloor$ is the largest macrostate of the MPD, and $K(\Nmax - 1)$ is the last value of $K$, at $x = 1$. The two excess chemical potentials of eq~\ref{eq:g} are intensive. In the limit of a large cell, $g$ at a given $x$ therefore does not depend on the size of the simulation cell. The two quantities $K(0)$ and $\Nmax$ are proportional to this size and enter the regression per mass. The energy per molecule, from which $\varepsilon_N$ follows, is predicted in the same way between its two ends, $\UW$ and $\Usat$.
+
+This regression is an empirical closure. Nothing in eqs~\ref{eq:mpd} to \ref{eq:loading} implies that the four quantities determine $g$; the errors for the test set measure to what extent they do. The model is physics-informed in the sense of an inductive bias.\cite{Karniadakis2021} The Henry limit and the range of loadings are imposed through $K(0)$ and $\Nmax$, and only the shape of $K$ between them is fitted. No physical law enters the loss function. The extended $K(x)$ model and the Widom-only model, which differ from the $K(x)$ model in their inputs, are defined under Models.
+
+A prediction for a new MOF thus has four steps. The regression gives $g$ at fixed fractional loadings from the four input quantities. Equation~\ref{eq:g} with $K(0)$ from the Widom insertion gives $K(N)$, and eq~\ref{eq:fromK} gives the MPD at the reference state. Equation~\ref{eq:reweight}, with the predicted energies, moves the MPD to the pressure and the temperature of interest. Equation~\ref{eq:loading} gives the loading.
+
+\subsection{Structures and Data Split}
+
+Structures were taken from the 8,856 all-solvent-removed entries of the CoRE MOF 2024 database.\cite{Zhao2025core} Structures that failed one of four published validity checks\cite{Zhao2025clf,Jin2025,Gibaldi2025,ChenManz2020} or that have open metal sites, which generic force fields describe poorly,\cite{LiuS2024,Leem2023} were removed, which left 2,910. Structures were then removed when $\Nsat \geq 200$ molecules per simulation cell for any gas, to limit the number of macrostates. Structures in which $\Nmax$ of \ce{CO2} is below 4, that is, whose simulation cell takes up fewer than four \ce{CO2} molecules at saturation, were removed as well. These two criteria left 2,095 structures. Of these, 31 contain bromine, for which the parameter set of this work has no Lennard-Jones (LJ) parameters, and were removed. The data set has 2,064 structures.
+
+A database of experimental structures contains repeated and closely related entries of one framework, and an error measured for a near copy of a training structure understates the error for a new framework. Closely related structures were therefore joined into clusters, so that no structure is predicted by a model that was trained on a related structure. Two structures were linked when they belong to the same parent group, which is defined by the metal composition, the linker composition, and the topology of their MOFid\cite{Bucior2019mofid} entries. Two structures were also linked when their pore-limiting diameters and their largest-cavity diameters agree within 0.1~\AA{} and their void fractions and their densities agree within 2\%. The clusters are the sets of structures connected by these links. The 2,064 structures form 1,315 clusters, of which 1,072 hold one structure (Section~\SIref{sec:twins}).
+
+The accuracy was measured in two ways. In the five-fold cross-validation, the clusters were divided at random into five folds, and every structure was predicted by models that were trained on the four folds that do not contain its cluster. For the second measure, the structures were divided into a training set, a validation set, and a test set of 206 structures. The 183 training and 23 validation structures that share a cluster with a test structure were removed from their sets, so that no cluster has structures in both the training set and the test set. This left 1,470 training and 182 validation structures. The models of this work were trained without tuning of their settings and without early stopping, and the validation set was therefore not needed. The 388 structures that are not used are the 206 structures that share a cluster with a test structure and the remaining 182 validation structures (\floatref{Figure~}{fig:dataset}{b}). Five test structures were excluded because a structure outside the test set has the same density, unit-cell mass, and empty-framework energy. The remaining 201 test structures, in 165 clusters, are the test MOFs of this work (Section~\SIref{sec:data}).
+
+\begin{figure}[H]
+\centering
+\includegraphics{fig_dataset.pdf}
+\caption{Data set and split. (a) Selection of the structures. Structures were removed when a validity check failed or when they have open metal sites (5,946), and when $\Nsat$ of a gas is 200 or more, $\Nmax$ of \ce{CO2} is below 4, or an element has no force-field parameters (846); the width of each band is proportional to the number of structures. (b) Sets and clusters of related structures. The structures are ordered by set and by the number of structures that their cluster has in the set; dark blocks are clusters with two or more structures in the set, and pale areas are clusters with one. No cluster has structures in both the training set and the test set. The 388 structures that are not used comprise the 206 structures that share a cluster with a test structure and the 182 structures that were reserved for validation, which the models of this work do not need. Five test structures were excluded afterward, which left 201 structures in 165 clusters.}
+\label{fig:dataset}
+\end{figure}
+
+\subsection{Force Field and Simulations}
+
+Interactions were modeled with LJ and Coulomb potentials. Framework LJ parameters were taken from DREIDING\cite{Mayo1990} and from the universal force field,\cite{Rappe1992} and framework charges were the PACMAN charges supplied with the database.\cite{Zhao2024pacman} \ce{CO2} was described by the TraPPE model.\cite{Potoff2001} \ce{CH4} was a single LJ site.\cite{Dubbeldam2004} \ce{N2} was a rigid three-site model with the LJ parameters and the bond length of TraPPE\cite{Potoff2001} and point charges of $-0.4048\,e$ on the atoms and $+0.8096\,e$ at the center of mass. These are the charges that Makrodimitris et al.\cite{Makrodimitris2001} used with the nitrogen model of Murthy et al.,\cite{Murthy1980} and they are 16\% smaller in magnitude than the charges of TraPPE ($-0.482\,e$ and $+0.964\,e$). \xfloatref{Tables~}{tab:ff}{} and \xfloatref{}{tab:ffframework}{} list the parameters.
+
+LJ interactions were truncated at 10~\AA{} with tail corrections, Coulomb interactions were computed by Ewald summation, and the frameworks were rigid. The simulation cell was a supercell that spans at least twice the LJ cutoff in each direction. All simulations used RASPA~2;\cite{Dubbeldam2016} the TMMC simulations used the modified version of Mazur et al.\cite{Mazur2024} The fugacity coefficient was set to one, so that all pressures are fugacities, and all loadings are absolute. A Monte Carlo cycle is $\max(20, N)$ moves, where $N$ is the number of adsorbed molecules. The GCMC simulations used translation, rotation, reinsertion, and insertion or deletion moves with equal probability (Section~\SIref{sec:sim}).
+
+For each gas and structure, the saturation simulation (GCMC at 273~K and 100~bar; 10,000 initialization and 20,000 production cycles) gave the saturation loading $\Nsat$ in molecules per simulation cell, which is defined here as the loading at this state. The same simulation gave the energy per molecule at saturation, $\Usat$, in kelvin. $\Usat$ is not defined when the cell holds fewer than one molecule on average (56 structures for \ce{CH4} and 32 for \ce{N2}).
+
+Widom insertions at 298~K gave $\KH$ and the adsorption energy at infinite dilution, $\UW$, in kelvin. Two sets of insertions were run. The long insertions had 100,000 cycles and gave $K(0)$ of the reference MPDs. The short insertions had 10,000 cycles, with the three gases in one simulation, and gave $K(0)$ and $\UW$ of the inputs of all models; their computational cost is one tenth of that of the long insertions. The statistical uncertainty of $\KH$ has a median of 0.3\% to 0.8\% for the long insertions and of 1.1\% to 2.5\% for the short insertions, and it is above 10\% for 67 and for 225 of the 2,064 structures for \ce{CO2} (\xfloatref{Table~}{tab:widom}{}).
+
+\subsection{Reference MPDs}
+
+The MPD of each gas and structure was computed at the reference state for $N = 0$ to $\Nmax = \lfloor 1.1\,\Nsat \rfloor$, with $\Nmax$ set to 4 where this value is smaller. The method was TMMC with a window of one macrostate, which is also called the NVT+W method\cite{Witman2018} or single-macrostate TMMC.\cite{Hatch2023} Each simulation is a canonical simulation at one $N$ (100,000 initialization and 100,000 production cycles) in which insertions and deletions of one molecule are attempted but never carried out. The simulation thus stays at $N$ molecules and records only how often such a move would be accepted. Translation, rotation, reinsertion, and these trial moves were selected with equal probability. The production of each simulation thus has $2.5 \times 10^{4}\max(20, N)$ trial insertions and deletions, which is close to the number in the NVT+W simulations of Witman et al.\cite{Witman2018} (at least $3.2 \times 10^{4}N$). With the mean acceptance probabilities of these trials, $a_{\mathrm{ins}}(N)$ and $a_{\mathrm{del}}(N)$, detailed balance gives
+\begin{equation}
+K(N) = (N+1)\,\frac{a_{\mathrm{ins}}(N)}{a_{\mathrm{del}}(N+1)} .
+\label{eq:db}
+\end{equation}
+
+Simulations were run at every fourth macrostate, approximately 119,000 in all. Equation~\ref{eq:db} needs the insertion probability at $N$ and the deletion probability at $N + 1$, and the two are not both available when only every fourth macrostate is simulated. The product $(N+1)\,a_{\mathrm{ins}}(N)$ was therefore interpolated log-linearly between the sampled macrostates, and $K(0)$ was taken from the Widom insertion with 100,000 cycles (eq~\ref{eq:K0}). Between the resulting values, $\ln K$ was interpolated linearly in $N$ (Section~\SIref{sec:assembly}). The macrostate energy $\varepsilon_N$ and its variance are the mean and the variance of the potential energy over the production cycles, interpolated linearly in $N$.
+
+The reference MPDs were compared with GCMC for two sets of MOFs. Isotherms of the three gases in four benchmark MOFs of the training set, UiO-66, ZIF-9, ZIF-20, and MFU-5, were computed at 278, 298, and 318~K at 22 pressures from $10^{-5}$ to 100~bar (Section~\SIref{sec:gcmc}). Isotherms of 20 test MOFs were computed at 250, 298, and 350~K at eight pressures from 0.05 to 100~bar (Section~\SIref{sec:gcmc20}). The GCMC simulations of both sets had 10,000 initialization and 20,000 production cycles.
+
+\subsection{Models}
+
+The number of macrostates differs from framework to framework, whereas a regression needs targets of a fixed length. Each reference MPD is therefore represented by $\ln K$ at 14 fractional loadings (nodes), $x = 0$, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, \ldots, 0.9, and 1, between which $\ln K$ is interpolated linearly in $N$. MPDs rebuilt from the nodes reproduce the reference isotherms with a median root-mean-square relative error (RMSRE; eq~\ref{eq:rmsre}) of at most 0.5\%.
+
+In the $K(x)$ model, one GBT ensemble per node predicts $g$ of eq~\ref{eq:g} at that node, $\ln K(x) - \ln K(0)$, from $\ln[K(0)/M]$, $\ln(\Nmax/M)$, their difference, $\UW$, and $\Usat$. $K(0)$ and $\Nmax$ thus enter per mass of the simulation cell, as the Henry coefficient and the largest loading per mass, so that the inputs of a MOF do not depend on its supercell. Reference MPDs in larger cells were not computed. A $\Usat$ that is not defined is passed as a missing value. Each ensemble is a histogram-based gradient-boosting regressor of scikit-learn\cite{Pedregosa2011} with 300 iterations, a learning rate of 0.05, and the other settings at their defaults; the settings were not tuned. The energy per molecule, $u(N) = (\varepsilon_N - \varepsilon_0)/N$, is predicted at the same nodes in the form $u - \UW$, and the variance of the energy is predicted as the logarithm of the variance per molecule. The predicted $K$ and the predicted energies are not constrained to be consistent with each other.
+
+$K(0)$ and $\UW$ of the inputs come from the short Widom insertions, for the training MOFs and for the predicted MOFs alike, so that the first node of a predicted MPD is the Henry coefficient of the short insertion. The models were first trained with the inputs from the long insertions. In the cross-validation, the median errors of those models are within approximately 0.2 percentage points of the errors reported here, and the median paired differences are at most 0.07 percentage points (Section~\SIref{sec:shortwidom}).
+
+The extended $K(x)$ model adds the same four quantities of the other two gases and five geometric descriptors of the database (pore-limiting diameter, largest-cavity diameter, accessible surface area, void fraction, and density). In the Widom-only model, GBT ensembles with the same settings first predict $\Nmax$ per pore volume and $\Usat$ of each gas from 11 quantities, namely the Henry coefficients and $\UW$ of the three gases and the geometric descriptors. The $K(x)$ regressors then take these 11 quantities and the predicted values as their inputs. The regressors are trained on out-of-fold predictions for the training MOFs, so that the predicted inputs have the same errors in training as for a new MOF (Section~\SIref{sec:widomonly}).
+
+The other models are baselines and controls. The Langmuir model uses the Langmuir form with $N_{\mathrm{s}} = \Nmax/1.1$, which is within one molecule of $\Nsat$ except where $\Nmax$ was set to 4, and an energy of $\UW$ per molecule. The models with structure descriptors predict the nodes from the geometric descriptors, $\Nmax$ per mass, and energy histograms,\cite{Bucior2019energy,Li2021,Deng2024,Shi2023,Zheng2026} with and without $\ln K(0)$ (Section~\SIref{sec:models}).
+
+\subsection{Evaluation}
+
+The error of an isotherm is the RMSRE of the uptake from the predicted MPD, $\widehat{q}_i(P_j)$, relative to that from the reference MPD, $q_i(P_j)$, at $N_P = 47$ logarithmically spaced pressures between 0.05 and 100~bar,
+\begin{equation}
+\mathrm{RMSRE}_i = \left\{ \frac{1}{N_P}\sum_{j=1}^{N_P}\left[\frac{\widehat{q}_i(P_j) - q_i(P_j)}{\max\left(q_i(P_j),\, q_{i,\mathrm{floor}}\right)}\right]^2 \right\}^{1/2} ,
+\label{eq:rmsre}
+\end{equation}
+with the floor $q_{i,\mathrm{floor}} = \max[10^{-8},\, 10^{-6}\max_j q_i(P_j)]$. An RMSRE of 5\% thus means that the predicted uptake deviates from the reference uptake by 5\% in the root-mean-square sense over this pressure range. Because the deviation is relative and the pressures are spaced logarithmically, each decade of pressure has the same weight. The lower limit of 0.05~bar lies within the evacuation pressures that process simulations of vacuum swing adsorption have used (0.01 to 0.1~bar) and below those of practical vacuum pumps (0.13 to 0.3~bar);\cite{Farmahini2021} below it the uptake approaches the Henry regime.
+
+Isotherms at other temperatures were obtained from the predicted MPD and the predicted energies with eq~\ref{eq:reweight} and compared with those from the reference MPD and the simulated energies. Below 298~K, the errors were also computed over those pressures alone at which the largest macrostate of the reweighted reference MPD holds less than 1\% of the probability (Section~\SIref{sec:temp}). For the 20 test MOFs with GCMC isotherms, the RMSRE was also computed relative to the GCMC loadings at their eight pressures.
+
+Errors were averaged over the structures of each cluster, and the median over the clusters is reported. The test set has 165 clusters, and the five-fold cross-validation covers the 1,315 clusters of the 2,064 MOFs. Confidence intervals (CIs) are 95\% intervals from 10,000 bootstrap resamples of the clusters. Two models are compared through the difference of their errors for the same cluster (paired difference), whose median over the clusters is reported with a CI from the same resamples.
+
+The process-relevant quantities at 298~K are the \ce{CO2} working capacities between 1 and 0.1~bar and between 5 and 1~bar and the ideal \ce{CO2}/\ce{N2} and \ce{CO2}/\ce{CH4} selectivities at 1 and 0.1~bar. Each selectivity is the ratio of the single-component uptakes at the same pressure.
+
+Computational costs are central processing unit (CPU) times in core-hours per MOF for the three gases; those of GCMC isotherms were estimated from the four benchmark MOFs (Section~\SIref{sec:cost}).
+
+\subsection{Isotherm-Model Fits and Software}
+
+A process simulator takes the parameters of an isotherm model instead of isotherm points. Isotherms at 278, 298, and 318~K at 50 pressures spaced logarithmically from $10^{-5}$ to 100~bar were therefore fitted with a single-site or dual-site Langmuir isotherm model,
+\begin{equation}
+q(P,T) = \sum_{k=1}^{n} \frac{q_{\mathrm{s},k}\,b_k(T)\,P}{1 + b_k(T)\,P} , \qquad b_k(T) = b_k(T_{\mathrm{f}})\exp\left[-\frac{\Delta H}{R}\left(\frac{1}{T} - \frac{1}{T_{\mathrm{f}}}\right)\right] ,
+\label{eq:dsl}
+\end{equation}
+with $n = 1$ or 2, $T_{\mathrm{f}} = 278$~K, the gas constant $R$, and one heat of adsorption $\Delta H$ per gas. The fit follows the isotherm-fitting procedure of the process simulations of this group (Section~\SIref{sec:extfit}). The residuals have uniform weighting or relative weighting, in which each residual is multiplied by the mean loading divided by the loading. \ce{CO2} is fitted first, which selects the number of sites, and \ce{CH4} and \ce{N2} are then fitted with the saturation capacities $q_{\mathrm{s},k}$ of \ce{CO2}.
+
+The fits of the three gases thus form an extended Langmuir model, in which the loading of component $i$ in a mixture with partial pressures $p_j$ is $q_i = \sum_k q_{\mathrm{s},k}\,b_{k,i}\,p_i/(1 + \sum_j b_{k,j}\,p_j)$. The result is called the fitted isotherm model of a MOF. For each MOF, the fit to the predicted MPD was compared with the fit to the reference MPD through the \ce{CO2} working capacities and the competitive selectivities at total pressures of 1 and 0.1~bar (15\% \ce{CO2} in \ce{N2}; equimolar \ce{CO2}/\ce{CH4}) at 298~K.
+
+The package IsoMPD contains the three models, the reweighting, the fit, and the export of the parameters. Predictions need NumPy only, and a script reproduces the errors of the test set. From the input quantities of a MOF, the package returns the MPD and the isotherms at requested temperatures and pressures. It fits the isotherm model, with relative weighting by default, and writes the parameters in the formats of Aspen Adsorption, gPROMS, and MATLAB. The exported files were not tested inside Aspen Adsorption or gPROMS; each file states the equation to which its parameters belong (Section~\SIref{sec:package}). For each prediction, the package reports the distance of the MOF to the training MOFs in the space of the input quantities and the probability of the largest macrostate at each state point. The model code and the package IsoMPD were developed with the assistance of an AI tool (see Acknowledgments).
+\section{Results and Discussion}
+
+\subsection{Accuracy at 298 K}
+
+Results are given first for the extended $K(x)$ model, which takes the inputs of the three gases and five geometric descriptors (17 input quantities), and then for the $K(x)$ model, which takes the four inputs of one gas alone. The errors reported below are RMSREs of the uptake between 0.05 and 100~bar relative to the reference MPDs, which are also the training data. A reference MPD takes $K(0)$ from the Widom insertion with 100,000 cycles, and its prediction takes $K(0)$ from the insertion with 10,000 cycles. The statistical error of the short insertion is therefore part of the errors reported below; $\ln K(0)$ of the two insertions differs by a median of 0.003 to 0.007. An error of the force field in the Henry coefficient is common to both MPDs and does not appear in the errors relative to the reference MPDs. Where three values are given without the names of the gases, they refer to \ce{CO2}, \ce{CH4}, and \ce{N2}, in this order.
+
+The reference MPDs themselves were tested against independent GCMC simulations. For four benchmark MOFs of the training set, their isotherms agree with GCMC at 278, 298, and 318~K with a median RMSRE of 1.5\% for each of the three gases. This is the level of the statistical uncertainty of the GCMC loadings (median, 1.4\%). For one of the twelve systems, \ce{CO2} in MFU-5, the RMSRE is 7\% to 16\% (Section~\SIref{sec:gcmc}). For 20 test MOFs at 250, 298, and 350~K, the medians for the three gases are 2.2\%, 2.7\%, and 2.1\%. Against the same GCMC data, the extended $K(x)$ model has errors of 6.2\%, 5.7\%, and 3.1\%, and the $K(x)$ model of 7.4\%, 6.6\%, and 4.1\% (\xfloatref{Table~}{tab:gcmc20}{}).
+
+\floatref{Figure~}{fig:route}{c} shows what the model has to learn, for a test MOF whose RMSRE for \ce{CO2} with the $K(x)$ model (7.4\%; Langmuir model, 17.6\%) is close to the median of the test set. The reference $K$ starts at the Widom value and stays within 20\% of the Langmuir line up to a fractional loading of 0.4. It then falls below the line, by a factor of 1.6 in $K$ at $x = 0.5$ and of 9.0 at $x = 0.8$. The Langmuir model, which has the same two limits, therefore overestimates the uptake at intermediate and high pressure. This deviation is typical in direction and in size. For 71\% to 75\% of the test MOFs, the reference $K$ at $x = 0.5$ lies below the Langmuir line, by a median factor of 1.5 for \ce{CO2}, 1.4 for \ce{CH4}, and 1.2 for \ce{N2}.
+
+The cross-validation over the clusters measures how well the models account for this deviation. Each of the 2,064 structures is predicted by models that were not trained on its cluster, and these results are the primary measure of the accuracy in this work. The extended $K(x)$ model reproduces the reference isotherms with median RMSREs of 6.4\% for \ce{CO2}, 4.8\% for \ce{CH4}, and 2.3\% for \ce{N2} (\floatref{Table~}{tab:models}{}). The $K(x)$ model gives 8.1\% (95\% CI, 7.9 to 8.5), 5.7\% (5.4 to 6.0), and 2.6\% (2.4 to 2.8). The median paired differences between the two models are $-1.6$, $-0.9$, and $-0.3$ percentage points, and their CIs exclude zero (\xfloatref{Table~}{tab:ext}{}). The Langmuir model with the same Henry coefficient and saturation loading, which has no fitted parameter, gives 20.0\%, 12.0\%, and 6.6\% for the same structures. The $K(x)$ model is more accurate than the Langmuir model for 84\% to 88\% of the 1,315 clusters. The median paired differences are $-12.0$ percentage points for \ce{CO2} (95\% CI, $-12.9$ to $-11.2$), $-6.7$ for \ce{CH4} ($-7.2$ to $-6.1$), and $-3.9$ for \ce{N2} ($-4.2$ to $-3.5$).
+
+\begin{table}[H]
+\caption{Simulations, Computational Cost per MOF for the Three Gases, and Median RMSRE (\%) of the Isotherms by Route\tn{a}}
+\label{tab:models}
+\tablestyle\footnotesize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{l l c S[table-format=3.1] ccc ccc ccc}
+\toprule
+ & & & {Computational} & \multicolumn{3}{c}{Cross-validation} & \multicolumn{6}{c}{Test set} \\
+\cmidrule(lr){5-7}\cmidrule(lr){8-13}
+ & & & {cost} & \multicolumn{3}{c}{298 K} & \multicolumn{3}{c}{298 K} & \multicolumn{3}{c}{250 to 350 K} \\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+Route & Simulations\tn{b} & Inputs & {(core-h)} & \ce{CO2} & \ce{CH4} & \ce{N2} & \ce{CO2} & \ce{CH4} & \ce{N2} & \ce{CO2} & \ce{CH4} & \ce{N2} \\
+\midrule
+\tabinput{tables_v14/tab_models.tex}
+\bottomrule
+\end{tabular}
+\tablenotes{\tn{a}Errors relative to the reference MPDs between 0.05 and 100~bar; cross-validation over the clusters of the 2,064 MOFs (nested for the Widom-only model) and 201 test MOFs. Computational costs are means over the 2,064 MOFs without the TMMC simulations of the training MOFs. Last three columns: range of the medians at nine temperatures. Inputs, number of input quantities. \tn{b}Widom, Widom insertion; GCMC, saturation simulation. \tn{c}And $\UW$ at temperatures other than 298~K. \tn{d}Needs the simulations of the three gases. \tn{e}TMMC simulations alone.}
+\end{table}
+
+Unless the cross-validation is named, the remaining analyses use the test set, for which the models were trained on the 1,470 training MOFs. For the 201 test MOFs, the extended $K(x)$ model gives median RMSREs of 5.7\%, 4.9\%, and 2.2\% (\floatref{Figure~}{fig:accuracy}{}) and mean absolute errors of 0.16, 0.09, and 0.03~mol/kg. The $K(x)$ model gives 6.9\%, 5.6\%, and 2.6\% and 0.22, 0.12, and 0.04~mol/kg. The Langmuir model gives 17.3\%, 12.5\%, and 6.8\% and overestimates the uptake by a median of 14\%, 9\%, and 4\%. As in the cross-validation, the $K(x)$ model is more accurate than the Langmuir model for most clusters, here 81\% to 84\% of the 165 test clusters. The median paired differences are $-11.2$, $-7.2$, and $-4.2$ percentage points, and their CIs exclude zero (\xfloatref{Table~}{tab:paired}{}). The distribution of the errors has an upper tail: for one test cluster in ten, the RMSRE exceeds 13.1\% (\ce{CO2}), 10.5\% (\ce{CH4}), and 6.1\% (\ce{N2}) with the extended $K(x)$ model and 17.3\%, 14.4\%, and 7.7\% with the $K(x)$ model.
+
+\begin{figure}[H]
+\centering
+\includegraphics{fig_accuracy.pdf}
+\caption{Inputs of the models and median RMSRE of the isotherms at 298~K for the 201 test MOFs: (a) \ce{CO2}, (b) \ce{CH4}, and (c) \ce{N2}. The shaded rows are the three models of the package IsoMPD. Inputs, number of input quantities. $K(x)$ without energies, the $K(x)$ model without $\UW$ and $\Usat$ among its inputs; $K(x)$ without $\Usat$, the $K(x)$ model without $\Usat$. Structure descriptors, GBT model of the same nodes of $\ln K$ from the geometric descriptors, $\Nmax$ per mass, and energy histograms. Bars, 95\% CIs, which are smaller than the symbols for some rows; dashed line, $K(x)$ model; dotted line, median RMSRE of the reference MPDs against GCMC for the benchmark MOFs.}
+\label{fig:accuracy}
+\end{figure}
+
+The test set is a single draw of 165 clusters. For random sets of clusters of this size drawn from the cross-validation, the central 95\% of the medians of the extended $K(x)$ model span 5.8\% to 7.3\% for \ce{CO2}, 4.2\% to 5.6\% for \ce{CH4}, and 2.0\% to 2.7\% for \ce{N2}. Those of the $K(x)$ model span 7.1\% to 9.2\%, 4.9\% to 6.7\%, and 2.2\% to 3.2\%. For \ce{CH4} and \ce{N2}, the medians of the test set lie within these ranges. For \ce{CO2}, the medians of the test set (5.7\% and 6.9\%) lie just below the ranges, at the second and the first percentile of the random sets, so that the test set is a favorable draw for this gas (Section~\SIref{sec:twins}). The errors of the test set are therefore not a substitute for those of the cross-validation, and differences of several tenths of a percentage point between two test sets are within the variation between draws.
+
+Related structures in the training set, which the split by clusters excludes, lower the errors of the MOFs that they resemble. When the 183 structures that share a cluster with a test MOF are added to the training set, the errors of the 53 test MOFs that have such a structure in their cluster fall from 5.1\%, 4.7\%, and 1.5\% to 2.9\%, 2.5\%, and 0.9\% with the extended $K(x)$ model. With the $K(x)$ model, they fall from 8.0\%, 5.2\%, and 2.6\% to 5.5\%, 3.6\%, and 1.5\%. For the other 148 test MOFs, the errors of the extended $K(x)$ model are 6.1\%, 5.0\%, and 2.3\% without these structures in the training set and 6.0\%, 4.9\%, and 2.3\% with them. Those of the $K(x)$ model are 6.7\%, 5.8\%, and 2.7\% and 7.3\%, 5.5\%, and 2.5\%. For all 201 test MOFs, the two models then give 5.4\%, 4.3\%, and 2.0\% and 7.0\%, 5.1\%, and 2.4\% (\xfloatref{Table~}{tab:clsets}{}).
+
+The MPDs themselves are predicted less accurately than the isotherms that follow from them. For the $K(x)$ model, the median root-mean-square difference between the predicted and the reference $\ln K$ is 0.66, 0.43, and 0.09, compared with 1.31, 0.81, and 0.46 for the Langmuir model. The errors of $\ln K$ are largest near saturation, where the loading depends weakly on the pressure (\xfloatref{Figure~}{fig:mpd}{} and \xfloatref{Table~}{tab:mpderr}{}). In addition, $P^{\ast}_N$ of eq~\ref{eq:pn} does not increase over the whole range for 10, 21, and 6 of the 201 predicted MPDs, compared with 8, 1, and 0 of the reference MPDs of the same MOFs. Four of the 201 predicted MPDs for \ce{CO2}, four for \ce{CH4}, and one for \ce{N2} give an isotherm with a spurious step. The nodes are predicted by separate regressors, without a constraint on the shape of $K$.
+
+\subsection{Temperature Range}
+
+Process models need isotherms at more than one temperature. With GCMC, these isotherms come from simulations at each temperature or from one temperature and the heat of adsorption. With eq~\ref{eq:reweight}, they follow from the predicted MPD at 298~K and the predicted macrostate energies without a further simulation (\floatref{Figure~}{fig:temperature}{}). At 278 and 318~K, the temperatures of the comparison with GCMC for the benchmark MOFs, the errors of the two models are within 0.5 percentage points of those at 298~K. Over the wider range from 250 to 350~K, the errors of the extended $K(x)$ model are 5.3\% to 6.1\% for \ce{CO2}, 4.5\% to 5.1\% for \ce{CH4}, and 2.0\% to 2.5\% for \ce{N2}. Those of the $K(x)$ model are 6.3\% to 7.1\%, 5.1\% to 6.0\%, and 2.3\% to 2.9\% (\floatref{Table~}{tab:models}{}). The Langmuir model with a constant energy $\UW$ per molecule gives 14.7\% to 20.0\%, 12.3\% to 13.1\%, and 6.3\% to 7.1\%.
+
+\begin{figure}[H]
+\centering
+\includegraphics{fig_temperature.pdf}
+\caption{Median RMSRE of the isotherms of the 201 test MOFs between 250 and 350~K: (a) \ce{CO2}, (b) \ce{CH4}, and (c) \ce{N2}. Predicted MPDs and the reference MPDs are reweighted with the first-order form. Open symbols, $K(x)$ model and reference MPDs against GCMC for 20 test MOFs (\xfloatref{Table~}{tab:gcmc20}{}). At 250~K, the largest macrostate limits the reference isotherms at 4\% to 9\% of the pressures (\xfloatref{Table~}{tab:trunc}{}).}
+\label{fig:temperature}
+\end{figure}
+
+In the cross-validation, the errors of the extended $K(x)$ model are 5.2\%, 5.1\%, and 2.6\% at 250~K and 6.2\%, 4.3\%, and 2.0\% at 350~K, and those of the $K(x)$ model are 6.6\%, 5.9\%, and 3.0\% and 7.7\%, 5.1\%, and 2.3\%. The predicted energies contribute little to these errors. At 278 and 318~K, the reference MPDs reweighted with the energies predicted by the $K(x)$ model give isotherms with median RMSREs of 0.1\% to 0.5\% (\xfloatref{Table~}{tab:temp}{}).
+
+The low end of the temperature range was checked for an effect of the largest macrostate. At low temperature and high pressure, the reweighted MPD reaches its largest macrostate, and the reference isotherm and the predicted isotherm are then truncated alike. At 250~K, this truncation affects 4\% (\ce{CO2}), 5\% (\ce{CH4}), and 9\% (\ce{N2}) of the pressures of the test MOFs and at least one pressure of 74, 96, and 183 of the 201 MOFs. To test whether this truncation lowers the errors, the errors were computed a second time without these pressures. At 250~K, the errors of the extended $K(x)$ model are then 5.1\%, 5.0\%, and 2.5\%, compared with 5.3\%, 5.1\%, and 2.5\% with these pressures, and those of the $K(x)$ model are 6.2\%, 5.9\%, and 3.0\%, compared with 6.3\%, 5.9\%, and 2.9\%. At the other temperatures, the two values differ by at most 0.2 percentage points (\xfloatref{Table~}{tab:trunc}{}). The truncation therefore does not lower the errors at low temperature. At the excluded pressures, where the reference isotherm is truncated, the predictions are not tested.
+
+How far the MPD at 298~K can be extrapolated depends on the terms beyond first order. For the reference MPDs, the second-order term was computed from the energy variances of the TMMC simulations. Between 250 and 350~K, this term changes the loading by a median of at most 1.4\% and a 90th percentile of at most 2.7\% (Section~\SIref{sec:temp}), which is comparable to the agreement of the reference MPDs with GCMC. The range of the first-order form is therefore taken as 250 to 350~K; the size of the third-order term was not estimated. GCMC simulations of 20 test MOFs cover this range. At 250 and 350~K, the reference MPDs agree with GCMC with median RMSREs of 1.5\% to 3.1\%, the extended $K(x)$ model with 3.1\% to 6.9\%, and the $K(x)$ model with 3.9\% to 7.6\% (\floatref{Figure~}{fig:temperature}{} and \xfloatref{Table~}{tab:gcmc20}{}).
+
+Above 350~K the second-order term grows, to a median of 2.3\% to 5.6\% at 400~K. With energy variances predicted by the same regression, the second-order form gives 5.2\%, 4.1\%, and 2.0\% at 400~K with the extended $K(x)$ model and 6.8\%, 4.7\%, and 2.3\% with the $K(x)$ model. The $K(x)$ model with the first-order form gives 9.7\%, 5.7\%, and 4.0\% (\xfloatref{Figure~}{fig:tempsi}{}). The regeneration temperatures of a temperature swing process therefore need the second-order form, which was not tested against GCMC.
+\subsection{Contributions of the Inputs}
+
+For the test MOFs at 298~K, the median errors fall from 17.3\%, 12.5\%, and 6.8\% with the Langmuir model to 6.9\%, 5.6\%, and 2.6\% with the $K(x)$ model and to 5.7\%, 4.9\%, and 2.2\% with the extended $K(x)$ model. The steps between these values show what each input contributes. Part of the gain requires no property of the MOF beyond the two limits. A Langmuir model whose capacity is scaled by one constant per gas, fitted on the training set, gives 12.6\%, 8.3\%, and 4.9\%. The mean curve of $\ln K(x) - \ln K(0)$ over the training MOFs of each gas, applied to every test MOF, gives 12.9\%, 7.3\%, and 5.3\% (Section~\SIref{sec:models}).
+
+The four inputs of the $K(x)$ model comprise the two limits of the isotherm and two energies, and the errors are lowest with all four. The regression on the two limits alone ($K(x)$ without energies in \floatref{Figure~}{fig:accuracy}{}) gives 10.1\%, 7.2\%, and 2.8\%. With $\UW$ as a third input ($K(x)$ without $\Usat$), the errors are 8.8\%, 6.4\%, and 3.0\%; the CIs of the paired differences to the regression on the two limits include zero for \ce{CO2} and \ce{N2} (\xfloatref{Table~}{tab:paired}{}). With $\Usat$ as a fourth input, the errors are those of the $K(x)$ model. $\Usat$ adds no computational cost, because the saturation simulation reports it.
+
+The structure descriptors tested here do not replace the Widom insertion. A GBT model that predicts the same nodes of $\ln K$ from five geometric descriptors, $\Nmax$ per mass, and energy histograms (20 to 34 input quantities) gives 16.2\%, 14.9\%, and 13.7\% without the Henry coefficient and 8.2\%, 5.3\%, and 2.6\% with it (\floatref{Figure~}{fig:accuracy}{}). The energy histograms approximate the Henry coefficient, but they are binned, use a single-site probe, and omit the electrostatic interactions. For \ce{N2}, whose loading is closest to the Henry regime, the simulated $\KH$ lowers the error the most.
+
+Even with the Henry coefficient, the model with structure descriptors is not measurably more accurate than the $K(x)$ model, although it has five to nine times as many input quantities. The median paired differences ($K(x)$ model minus the model with structure descriptors) are $-1.0$, 0.0, and $+0.2$ percentage points. The CI excludes zero for \ce{CO2} ($-2.0$ to $-0.2$) and includes zero for \ce{CH4} and \ce{N2}. As a further baseline, the curve of the nearest training MOF in the space of the descriptors, shifted to the $K(0)$ of the test MOF, gives 9.9\%, 6.7\%, and 2.5\%. The CIs of the paired differences between the $K(x)$ model and this curve include zero for \ce{CH4} and \ce{N2} (\xfloatref{Table~}{tab:paired}{}). Other descriptors were not tested.
+
+The extended $K(x)$ model owes its lower errors to further inputs. It takes, in addition, the same four quantities of the other two gases and five geometric descriptors (17 input quantities). These inputs need no further simulation when the three gases are computed for each MOF. On the test set, the median paired differences relative to the $K(x)$ model are $-1.6$, $-1.1$, and $-0.4$ percentage points; the CIs exclude zero, with an upper limit of $-0.09$ points for \ce{N2} (\xfloatref{Table~}{tab:paired}{}). The gain over the $K(x)$ model has two conditions. The extended $K(x)$ model is tied to this set of gases, and it needs more training data than the $K(x)$ model. For \ce{CO2}, its advantage appears only from 400 training MOFs upward (\xfloatref{Table~}{tab:learning}{}).
+
+Conversely, the saturation simulation can be replaced by a prediction, at a loss of accuracy. In the Widom-only model, GBT ensembles that were trained on the saturation simulations of the training MOFs predict $\Nmax$ and $\Usat$ of the three gases from 11 input quantities. These are the Henry coefficients and the adsorption energies at infinite dilution of the three gases and the geometric descriptors. The $K(x)$ regressors are trained on these predicted values, so that the Widom insertions are the only simulations for a new MOF. The median RMSREs at 298~K are 10.1\%, 9.3\%, and 5.1\% for the test MOFs (CIs, 9.1 to 11.9, 7.8 to 11.2, and 4.1 to 5.9) and 11.2\%, 8.9\%, and 4.8\% in a nested cross-validation. On the test set, the median paired differences of the Widom-only model are $+2.8$, $+3.1$, and $+2.1$ percentage points relative to the $K(x)$ model and $-7.7$, $-3.6$, and $-1.2$ relative to the Langmuir model with the simulated $\Nsat$. For \ce{N2}, the CI of the difference relative to the Langmuir model includes zero.
+
+The loss of accuracy of the Widom-only model grows with the pressure. The comparison uses the median absolute error of the uptake of a MOF within a pressure range and the paired differences of this error between the Widom-only model and the $K(x)$ model. Below 1~bar, the differences are at most $+0.5$ percentage points on the test set and $+0.8$ in the nested cross-validation. Between 1 and 10~bar, they are $+0.7$ to $+1.9$ on the test set and $+0.4$ to $+2.6$ in the nested cross-validation. At and above 10~bar, they are $+4.1$ to $+6.5$ and $+3.2$ to $+5.1$ (Section~\SIref{sec:widomonly}). In this highest range, the errors of the uptake of the Widom-only model over all MOFs and pressures (medians of 9.4\%, 9.8\%, and 6.6\%) are close to those of the Langmuir model with the simulated saturation loading (9.9\%, 9.0\%, and 6.9\%).
+
+The three models thus differ in the simulations that they need (\floatref{Table~}{tab:models}{}). The extended $K(x)$ model is the most accurate and needs the two simulations of each of the three gases. The $K(x)$ model needs the two simulations of one gas alone. The Widom-only model needs the Widom insertions of the three gases and no saturation simulation.
+
+\subsection{Process-Relevant Quantities and Fitted Isotherm Models}
+
+The first stage of a screening ranks the MOFs. At 298~K, the \ce{CO2} working capacities of the 201 test MOFs between 1 and 0.1~bar and between 5 and 1~bar from the extended $K(x)$ model have Spearman coefficients of 0.97 and 0.96 with those from the reference MPDs. The coefficients of the $K(x)$ model are 0.94 and 0.95. For the ideal \ce{CO2}/\ce{N2} and \ce{CO2}/\ce{CH4} selectivities at 1 and 0.1~bar, the coefficients of the two models are 0.96 to 0.98 and 0.91 to 0.97 (\xfloatref{Figure~}{fig:processsi}{} and \xfloatref{Table~}{tab:process}{}). For each of the six quantities and both models, the 20\% of the MOFs with the highest predicted values contain all of the 10\% with the highest reference values. A shortlist of this size, however, does not distinguish the two models from the Langmuir model. The Langmuir model retains 17 of the 20 MOFs with the highest working capacity between 1 and 0.1~bar and 19 or 20 for the other five quantities. The models differ in the predicted values. The median errors of the two working capacities are 9\% and 13\% with the extended $K(x)$ model, 12\% and 14\% with the $K(x)$ model, and 30\% and 33\% with the Langmuir model.
+
+A process simulator takes a fitted isotherm model with a description of competitive adsorption instead of the isotherms point by point. The isotherm model of eq~\ref{eq:dsl} was therefore fitted to the isotherms at 278, 298, and 318~K from each predicted MPD and from the reference MPD of the same MOF, and the two fitted models were compared (\floatref{Figure~}{fig:fits}{}). With the extended $K(x)$ model, the \ce{CO2} working capacities of the two fitted models agree with median errors of 8\% and 12\%. The competitive selectivities for 15\% \ce{CO2} in \ce{N2} and for an equimolar \ce{CO2}/\ce{CH4} mixture at 1 and 0.1~bar agree with median errors of 3\% to 6\% (Spearman coefficients of 0.98 to 1.00). With the $K(x)$ model, the errors are 10\% and 13\% for the working capacities and 4\% to 10\% for the selectivities (0.95 to 0.99).
+
+\begin{figure}[H]
+\centering
+\includegraphics{fig_fits.pdf}
+\caption{Isotherm models fitted to the isotherms of predicted MPDs against those fitted to the isotherms of the reference MPDs (201 test MOFs, 298~K, relative weighting). (a) \ce{CO2} working capacity between 1 and 0.1~bar. (b, c) Competitive selectivities at a total pressure of 1~bar for 15\% \ce{CO2} in \ce{N2} (b) and for an equimolar \ce{CO2}/\ce{CH4} mixture (c). In panels a to c, circles are the $K(x)$ model and open squares the Langmuir model, the numbers are their median errors, and values outside the plotted ranges are drawn at the frame. (d) Median errors of the six quantities for the four models. The colors of the models are the same in all panels.}
+\label{fig:fits}
+\end{figure}
+
+With the Langmuir model, the errors of the working capacities are 23\% and 22\%, and those of the selectivities are 9\% to 12\%. The gain of the $K(x)$ model thus lies in the working capacities; the selectivities at low pressure are set by the Henry coefficient of the Widom insertion, which the two models share. With the Widom-only model, the median error of the working capacity is 12\% between 1 and 0.1~bar and 22\% between 5 and 1~bar, and the errors of the selectivities are 4\% to 8\% (\floatref{Figure~}{fig:fits}{d}).
+
+These results hold for a fit with relative weighting, in which each residual is divided by the loading, so that the low-pressure region contributes to the fit. With uniform weighting, the fit is determined by the large loadings at intermediate and high pressure. The Henry coefficients of the two fitted models then differ by a median of 9\% to 14\%, compared with 2\% to 3\% with relative weighting, and the competitive selectivities agree with median errors of 16\% to 21\% (Section~\SIref{sec:extfit}). The working capacities agree equally well with both weightings. Relative weighting, in turn, describes the isotherm at high pressure less closely. The working capacity between 5 and 1~bar of the model fitted to the reference isotherms deviates from that of the isotherms themselves by a median of 12\% with relative weighting and 7\% with uniform weighting. The heats of adsorption of the two fitted models differ by medians of 0.9 to 2.9~kJ/mol with relative weighting and 0.3~kJ/mol with uniform weighting.
+
+This comparison is one of fitted models with fitted models. The fitted isotherm model was not compared with a mixture simulation, and no cyclic process simulation was run.
+
+\subsection{Computational Cost}
+
+The TMMC simulations that give the reference MPDs need on average 262 core-hours per MOF for the three gases (\floatref{Figure~}{fig:cost}{a}). This computational cost grows with the number of macrostates and varies widely between the structures. The median is 177 core-hours, and the interquartile range is 77 to 375 core-hours. The inputs of the extended $K(x)$ model and of the $K(x)$ model need on average 3.8 core-hours, which is 1.5\% of the mean computational cost of the TMMC simulations. Of the 3.8 core-hours, 3.3 are for the saturation simulations and 0.5 for the Widom insertions; the median of the sum is 3.3 core-hours. The Widom-only model needs the 0.5 core-hours of the insertions alone.
+
+\begin{figure}[H]
+\centering
+\includegraphics{fig_cost.pdf}
+\caption{Computational cost of the routes. (a) Computational cost of the simulations per MOF for the three gases, with Widom insertions of 10,000 cycles for the inputs of the models. Values with an asterisk are estimates, the bar for TMMC is truncated, and the dashed outline and the value in parentheses give the computational cost of GCMC at eight pressures and three temperatures. (b) Computational cost of TMMC for all MOFs divided by that of the prediction with the $K(x)$ model when the TMMC simulations of its training MOFs are included. The symbols give the ratio at the sizes of this data set, of the ToBaCCo database, of the hMOF database, and of the ARC-MOF database, which the vertical lines mark (circles, 1,470 training MOFs; squares, 200). The horizontal line marks equal computational cost, and the dotted horizontal line the limit of the ratio.}
+\label{fig:cost}
+\end{figure}
+
+The ratio of 1.5\% is specific to the protocol used here. The TMMC simulations had 200,000 cycles per sampled macrostate, and the saturation simulations had 30,000 cycles. With 30,000 cycles, TMMC would need approximately 39 core-hours per MOF, which is close to the estimated computational cost of GCMC at eight pressures and three temperatures (32 core-hours). Shorter TMMC simulations were not tested.
+
+The length of the Widom insertions is also part of the protocol: the insertions of the inputs have 10,000 cycles, with the three gases in one simulation, and need 0.5 core-hours per MOF. The insertions with 100,000 cycles, which give $K(0)$ of the reference MPDs, need 5.1 core-hours per MOF; inputs with these insertions would need 8.4 core-hours. The extended $K(x)$ model and the $K(x)$ model were first trained with the inputs from the long insertions. In the cross-validation, the errors of the extended $K(x)$ model were then 6.4\%, 4.7\%, and 2.2\%, against 6.4\%, 4.8\%, and 2.3\% with the short insertions, and the median paired differences are at most 0.07 percentage points for both models (\xfloatref{Table~}{tab:shortwidomall}{}).
+
+The computational costs are CPU times that were not normalized for the processor. Part of the simulations ran on faster nodes: 62\% of the CPU time of the saturation simulations, 25\% of that of TMMC, and none of that of the Widom insertions. Simulations of the same kind for the four benchmark MOFs took 1.2 to 1.3 times longer on the slower nodes. A normalization to the slower nodes raises the computational cost of the inputs to 4.2 to 4.5 core-hours and that of TMMC by 6\% to 8\%, so that the ratio is 1.5\% to 1.6\% (Section~\SIref{sec:cost}).
+
+In practice, the alternative to the model is GCMC at a few pressures followed by an isotherm fit. Because a non-isothermal process model needs the temperature dependence of the isotherms, this route needs GCMC at more than one temperature. From the computational cost of the benchmark simulations, GCMC for the three gases at eight pressures would need an estimated 10.6 core-hours per MOF and temperature, and 32 core-hours for the three temperatures to which the isotherm model of eq~\ref{eq:dsl} would be fitted. This is 8.4 times the computational cost of the inputs of the extended $K(x)$ model and the $K(x)$ model, which thus need 12\% of the core-hours of this GCMC route. The two routes also differ in the state points that they cover. A GCMC simulation gives one state point. One predicted MPD gives the isotherms from 250 to 350~K and from 0.05 to 100~bar, within the limit of the largest macrostate at low temperature (Scope and Limitations), and the fitted isotherm model follows from these isotherms without a grid of pressures and temperatures chosen in advance.
+
+A comparison of the computational costs also needs the accuracy of the GCMC route. For the 20 test MOFs with GCMC isotherms, a single-site or dual-site Langmuir isotherm was fitted to the GCMC loadings with each pressure left out in turn, and the loading at that pressure was predicted (Section~\SIref{sec:gcmc20}). At 298~K, the median RMSREs of this route against GCMC are 4.8\%, 3.1\%, and 2.6\%, compared with 6.2\%, 5.8\%, and 2.4\% for the extended $K(x)$ model at the same pressures (7.7\%, 6.6\%, and 3.3\% for the $K(x)$ model). A fit to the three temperatures with one heat of adsorption per gas gives 4.4\%, 3.6\%, and 1.9\%, compared with 7.2\%, 5.4\%, and 3.0\% (7.2\%, 6.4\%, and 4.3\%) when the errors of each MOF are pooled over the three temperatures. For these MOFs, GCMC at eight pressures and three temperatures followed by a fit is therefore more accurate than the extended $K(x)$ model and the $K(x)$ model, at 8.4 times the computational cost of their inputs.
+
+GCMC at one temperature with the heat of adsorption from a Widom insertion needs approximately 11 core-hours per MOF, which is 2.9 times the computational cost of the inputs of the two models. The fit at 298~K, moved to other temperatures with this heat of adsorption, gives 6.9\%, 4.7\%, and 2.8\% at 250~K and 4.5\%, 3.4\%, and 2.2\% at 350~K. At these two temperatures, the extended $K(x)$ model gives 6.9\%, 5.4\%, and 3.3\% and 5.5\%, 5.4\%, and 3.1\%. A GCMC simulation that needs only the accuracy of the $K(x)$ model could be shorter, so that these factors are upper estimates. For the isotherm of a selected MOF, GCMC remains the reference. The prediction has the lower computational cost and gives the MPD. A model that takes the loadings at a few state points as its inputs\cite{Sun2021} could combine the two routes; it was not tested here.
+
+The computational costs above exclude the TMMC simulations of the 1,470 training MOFs, which needed 396,000 core-hours. The computational cost of the regression is negligible (30 core-seconds for the fit and 0.004 core-seconds per MOF for the prediction). Whether the computational cost of the training set is recovered depends on the number of MOFs to which the model is applied. For $n$ MOFs, the computational cost of TMMC for all of them is $n(c_{\mathrm{TMMC}} + c_{\mathrm{in}})$, and that of the $K(x)$ route is $C_{\mathrm{train}} + n c_{\mathrm{in}}$. Here $c_{\mathrm{TMMC}}$, $c_{\mathrm{in}}$, and $C_{\mathrm{train}}$ are the computational costs of TMMC per MOF, of the inputs per MOF, and of TMMC for the training MOFs.
+
+With the training set of this work, the ratio of the computational cost of TMMC for all MOFs to that of the $K(x)$ route is 1.4 for the 2,064 MOFs of this data set. The ratio reaches 5, 10, and 20 at approximately 8,000, 17,000, and 42,000 MOFs and approaches 70 for large $n$ (\floatref{Figure~}{fig:cost}{b}). For databases of the size of ToBaCCo (13,512 structures)\cite{Colon2017} and hMOF (137,953),\cite{Wilmer2012} the ratio would be 8.0 and 40. For ARC-MOF (approximately 280,000 structures)\cite{Burner2023} or the library of more than 300,000 hypothetical MOFs of Boyd et al.,\cite{Boyd2019} it would be approximately 51. These ratios hold only if the model transfers to these structures, which was not tested (\xfloatref{Figure~}{fig:scaling}{}).
+
+A smaller training set raises the errors and lowers the number of MOFs at which the ratio reaches a given value. With 200 training MOFs, which need 54,000 core-hours, the errors are 8.4\%, 6.6\%, and 2.9\% for the extended $K(x)$ model and 8.8\%, 7.1\%, and 3.2\% for the $K(x)$ model. The extended model is the more accurate of the two from 400 training MOFs upward, with 7.2\%, 5.4\%, and 2.5\% against 8.1\%, 6.1\%, and 3.0\% (\xfloatref{Table~}{tab:learning}{}). With 200 training MOFs, the ratio reaches 5, 10, and 20 at 1,100, 2,400, and 5,700 MOFs (Section~\SIref{sec:learning}).
+
+Relative to GCMC at eight pressures and three temperatures, the computational cost of the training set is recovered after approximately 14,000 MOFs, or 1,900 MOFs with 200 training MOFs. For larger numbers of structures, the difference in computational cost is decisive. For one million structures and a non-isothermal process model, such as that of a vacuum pressure swing adsorption cycle, GCMC at eight pressures and three temperatures would need 32 million core-hours, and TMMC more than 260 million. The prediction with the extended $K(x)$ model or the $K(x)$ model would need 3.8 million core-hours for the inputs and 0.4 million for the TMMC simulations of the training MOFs. Its total of 4.2 million core-hours is 13\% of the computational cost of GCMC at three temperatures. This example assumes the mean computational costs of this data set and a model that transfers to the structures, which was not tested. Because the GCMC route is the more accurate of the two, the predicted MPDs fit the first stage of such a screening, and GCMC the structures that remain after it.
+
+\subsection{Scope and Limitations}
+
+The predictions inherit the limits of the reference MPDs. These were computed with a generic force field and rigid frameworks, for structures without open metal sites and with fewer than 200 molecules per simulation cell at saturation. The isotherms of the reference MPDs agree with GCMC with median errors of 1.5\% for four training MOFs and of 2.1\% to 2.7\% for 20 test MOFs, but three features limit them. First, the reference MPDs were assembled from every fourth macrostate, which fails for frameworks with a few strong sites per simulation cell, such as MFU-5 for \ce{CO2} (\xfloatref{Table~}{tab:gcmc}{} and Section~\SIref{sec:interval}). Second, they end at $\Nmax = \lfloor 1.1\,\Nsat \rfloor$, so that an isotherm at 250~K needs a check of the largest macrostate above approximately 10~bar (Sections~\SIref{sec:trunc} and \SIref{sec:temp}). Third, the TMMC code does not count the insertion trials in which every trial position overlaps. An estimate for the macrostates at which this effect can be detected changes the isotherms at 298~K by at most 1.7\% (Section~\SIref{sec:norm}). In addition, all pressures are fugacities of an ideal-gas reservoir, and for \ce{CO2} below 304~K the upper end of the pressure range lies above the saturation pressure of the bulk fluid.
+
+The models themselves were tested on one database. TMMC simulations for a random sample of the structures therefore need to be run as a check before the models are applied to another database. The data set was not filtered by pore access. Each model is trained on the reference MPDs of one adsorbate, so that a new adsorbate needs reference MPDs of its own. For \ce{CO2} and \ce{CH4}, the errors of the predictions against GCMC (6.2\% and 5.7\% with the extended $K(x)$ model) are approximately two to three times those of the reference MPDs (2.2\% and 2.7\%). A prediction therefore does not replace the simulation of a selected MOF.
+
+Mixtures are outside this work. The MPDs are for single components, so that mixture adsorption needs a mixing rule, such as the extended Langmuir model used here, or multicomponent MPDs.\cite{ChenLin2023} Inputs from machine-learned interatomic potentials\cite{Yang2022,Goeminne2023,Sriram2026,Li2024graspa} were not tested either. With such a potential, the computational cost of a Widom insertion may be acceptable where that of an isotherm is not.
+
+\section{Conclusions}
+
+IsoMPD predicts the macrostate probability distribution (MPD) of \ce{CO2}, \ce{CH4}, or \ce{N2} in a metal--organic framework (MOF) from two short simulations, a Widom insertion and one grand canonical Monte Carlo (GCMC) simulation at saturation. One predicted MPD gives the isotherms over a range of pressures and temperatures. In a cross-validation over clusters of related structures, the median errors of the isotherms of the 2,064 MOFs at 298~K, between 0.05 and 100~bar, are 6.4\% for \ce{CO2}, 4.8\% for \ce{CH4}, and 2.3\% for \ce{N2}. These are the errors of the extended $K(x)$ model, which takes the inputs of the three gases and five geometric descriptors. With the inputs of one gas alone, the errors are 8.1\%, 5.7\%, and 2.6\%. A Langmuir model built from the same two simulations has more than twice these errors. For 201 test MOFs without related structures in the training set, the errors of the extended model at 250, 298, and 350~K are at most 5.7\%, 5.1\%, and 2.5\% for the three gases. The errors of the cross-validation and of the test MOFs are relative to the reference MPDs. Against GCMC simulations of 20 test MOFs at the same temperatures, the errors are 6.2\%, 5.7\%, and 3.1\%. Isotherm models fitted to the isotherms predicted by the extended model reproduce the \ce{CO2} working capacities of the fits to the reference MPDs with median errors of 8\% and 12\%. The accuracy comes from the simulated inputs.
+
+The inputs of the model need on average 3.8 core-hours per MOF for the three gases. This is 1.5\% of the computational cost of the transition-matrix Monte Carlo (TMMC) simulations that give the reference MPDs and one eighth of that estimated for GCMC at eight pressures and three temperatures. GCMC followed by a fit is the more accurate route for a single MOF, and the predicted MPD is the route with the lower computational cost. For one million structures and a non-isothermal process model, GCMC at three temperatures would need 32 million core-hours and the prediction with the extended $K(x)$ model 4.2 million, including the 396,000 core-hours of the TMMC simulations of the 1,470 training MOFs. The trained models and the fit of the isotherm models are provided in the package IsoMPD.
+
+Multicomponent MPDs may extend the approach to mixtures. Machine-learned interatomic potentials may describe the interactions between the adsorbed molecules and the interactions of these molecules with the framework, including those at open metal sites, more accurately than the force field used here. Because two short simulations per gas give the isotherms over the operating range of pressure and temperature, the isotherm models that non-isothermal process simulators need become available for databases of up to one million structures, and the process-level evaluation of porous materials can begin earlier in a screening.
+\section{Associated Content}
+
+\subsection{Data and Software Availability}
+
+The MPDs, macrostate energies and their variances, Widom results, saturation loadings and energies, transition probabilities of the sampled macrostates, descriptors, data split, trained models, predictions, timings, and GCMC benchmark data will be deposited on Zenodo upon publication. The package IsoMPD (\url{https://github.com/mtap-research/IsoMPD}; version 0.5.0, with the models of this article, which were trained on the 1,470 training MOFs) will be made public at the same time. The same repository holds, in its directory analysis, the scripts that train and evaluate the models and produce the tables and figures of this article and of the Supporting Information. Until then, the data and the code are available from the corresponding author on request.
+
+\subsection{Supporting Information}
+
+Simulation details and force field; assembly of the MPDs, test of the sampling interval, and truncation at the largest macrostate; comparison with GCMC; data set, clusters of related structures, sets, and the test set as one draw; errors of the models and of the predicted MPDs, Widom-only model, extended model and its cross-validation, and length of the Widom insertions; temperature extrapolation; process-relevant quantities, isotherm-model fits, and the package IsoMPD; computational cost (PDF)
+
+\section{Author Information}
+
+\subsection{Corresponding Author}
+
+Yongchul G. Chung, School of Chemical Engineering and Graduate School of Data Science, Pusan National University, Busan 46241, Republic of Korea; Email: drygchung@gmail.com
+
+\subsection{Authors}
+
+Thong Siah, School of Chemical Engineering, Pusan National University, Busan 46241, Republic of Korea
+
+Muhammad Hassan, School of Chemical Engineering, Pusan National University, Busan 46241, Republic of Korea
+
+\subsection{Author Contributions}
+
+$^{\ddagger}$T.S. and M.H. contributed equally to this work. T.S.: formal analysis, investigation, data curation, writing (original draft), writing (review and editing). M.H.: methodology, investigation, formal analysis. Y.G.C.: conceptualization, methodology, formal analysis, investigation, resources, writing (original draft), writing (review and editing), supervision, project administration, funding acquisition.
+
+\subsection{Notes}
+
+The authors declare no competing financial interest.
+
+\section{Acknowledgments}
+
+This work was supported by the National Research Foundation of Korea (NRF) grant funded by the Korea government (Ministry of Science and ICT, MSIT) (RS-2024-00449431). Computational resources were provided by the Korea Institute of Science and Technology Information (KISTI) (KSC-2025-CRE-0496). The authors used an AI tool (Claude, Anthropic) to revise the manuscript and to develop the model code and the code repository. The authors reviewed all content and take full responsibility for it.
+
+\clearpage
+\bibliography{refs}
+
+\clearpage
+\singlespacing
+\section{TOC Graphic}
+\begin{center}
+\includegraphics[width=3.25in]{fig_toc.pdf}\\[1ex]{\sffamily\small For Table of Contents Only}
+\end{center}
+
+\end{document}

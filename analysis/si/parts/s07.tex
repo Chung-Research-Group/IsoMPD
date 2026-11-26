@@ -1,0 +1,46 @@
+% ----------------------------------------------------------------------------
+\section{GCMC at a Few Pressures with a Langmuir Fit and Isosteric Heats}
+\label{sec:sparse}
+
+A common low-cost way to an isotherm is GCMC at a few pressures with a fit of a Langmuir model. This was emulated with the reference MPDs of the test set. The loading at 298~K was taken from the reference MPD at $k$ logarithmically spaced pressures from 0.05 to 100~bar, a model was fitted to these points, and the fitted isotherm was compared with the isotherm from the reference MPD over the evaluation window, as for the predicted MPDs. The model was the single-site Langmuir model, $q = q_{\mathrm{s}}\,bP/(1 + bP)$, for $k = 3$ to 5 and the dual-site Langmuir model, the sum of two such terms, for $k = 5$ to 22. The fit minimized the sum of the squared relative residuals from four starting values of the affinity $b$, and the fit with the smallest sum was kept. To emulate the statistical error of GCMC, each point was multiplied by $\exp(s\,\xi)$ with a standard normal $\xi$ and $s = 0.02$ or 0.03 (two samples each). The benchmark GCMC simulations of Section~\ref{sec:gcmc} report a relative statistical error with a mean of \V{gn.mean}\% and a median of \V{gn.median}\% for their \V{gn.n} points in the evaluation window, so that $s = 0.02$ is the case closest to these simulations.
+
+Table~\ref{tab:sparse} gives the errors and the estimated costs (Section~\ref{sec:cost}). The single-site model has a median RMSRE of \V{sc.sslmin}\% to \V{sc.sslmax}\% at three to five pressures. With the dual-site model and loadings without noise, the error is \V{sc.8.0} (\ce{CO2}, \ce{CH4}, and \ce{N2}) at eight pressures, and eight is the smallest number of pressures for which it lies within 0.1 percentage points of the error at 22 pressures (\V{sc.22.0}). With a noise of 2\%, eight pressures give \V{sc.8.2}, which is close to the agreement of the reference MPDs with GCMC (Section~\ref{sec:gcmc}), and seven pressures give \V{sc.7.2}. The main text therefore uses eight pressures with the dual-site model and a noise of 2\% as the GCMC route and gives the errors at three and five pressures for comparison. The emulation is favorable to GCMC: the points lie in the window in which the error is evaluated, and they come from the reference MPD itself.
+
+\begin{table}[H]
+\caption{Emulated GCMC at $k$ Pressures with a Langmuir Fit: Median RMSRE (\%) at 298 K on the Test Set\tn{a}}
+\label{tab:sparse}
+\tablestyle\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c l S[table-format=2.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1]}
+\toprule
+ & & & \multicolumn{3}{c}{No noise} & \multicolumn{3}{c}{Noise of 2\%} & \multicolumn{3}{c}{Noise of 3\%} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}
+$k$ & Langmuir model & {Cost (core-h)\tn{b}} & {\ce{CO2}} & {\ce{CH4}} & {\ce{N2}} & {\ce{CO2}} & {\ce{CH4}} & {\ce{N2}} & {\ce{CO2}} & {\ce{CH4}} & {\ce{N2}} \\
+\midrule
+\tabinput{si_tables_v14/sparse}
+\bottomrule
+\end{tabular}
+\tablenotes{\tn{a}Medians over the \V{sp.gtestused} cluster means; evaluation window from 0.05 to 100~bar. \tn{b}Estimated mean cost per MOF for the three gases at one temperature (Section~\ref{sec:cost}).}
+\end{table}
+
+\subsection{Other Temperatures from GCMC at One Temperature}
+\label{sec:heats}
+
+A GCMC simulation gives the isosteric heat at its state point from the fluctuations of the energy and of the number of molecules, so that an isotherm at one temperature can be shifted to other temperatures without further simulation. This route was emulated for the eight pressures at 298~K. The loading and the isosteric heat at each pressure were taken from the reference MPD, the heat as $q_{\mathrm{st}}/k_{\mathrm{B}} = T - [\langle \varepsilon_N N \rangle - \langle \varepsilon_N \rangle\langle N \rangle]/[\langle N^2 \rangle - \langle N \rangle^2]$ with averages over the MPD at that pressure. For another temperature $T'$, each pressure was shifted at constant loading, $\ln P' = \ln P - (q_{\mathrm{st}}/k_{\mathrm{B}})(1/T' - 1/T)$, the dual-site Langmuir model was fitted to the shifted points, and the fitted isotherm was compared over the evaluation window with that of the reference MPD at $T'$ with the first-order form. With noise, the loadings were multiplied by log-normal noise of 2\% and the heats received Gaussian noise of 1~kJ/mol; the size of this noise is an assumption, because the statistical uncertainty of the heats of the benchmark simulations was not recorded.
+
+Table~\ref{tab:heats} gives the errors. With noise, they are \V{gh.CO2.min}\% to \V{gh.CO2.max}\% (\ce{CO2}), \V{gh.CH4.min}\% to \V{gh.CH4.max}\% (\ce{CH4}), and \V{gh.N2.min}\% to \V{gh.N2.max}\% (\ce{N2}) between 250 and 350~K. They are below those of the $K(x)$ model for the three gases at the nine temperatures. Two points limit this comparison. The shifted isotherm and the reference at $T'$ are both first-order extrapolations from 298~K and differ at second order, so that differences of a few percentage points at 250 and 350~K do not show which of the two is closer to a simulation at that temperature. The shifted pressures also no longer cover the evaluation window at $T'$, so that part of the error comes from the extrapolation of the fitted model in pressure. The predicted MPDs, by contrast, are scored against a reference that uses their own reweighting.
+
+\begin{table}[H]
+\caption{Emulated GCMC at Eight Pressures and 298 K with Isosteric Heats: Median RMSRE (\%) on the Test Set between 250 and 350 K\tn{a}}
+\label{tab:heats}
+\tablestyle\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{c S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1] S[table-format=1.1]}
+\toprule
+ & \multicolumn{3}{c}{GCMC, no noise} & \multicolumn{3}{c}{GCMC, with noise} & \multicolumn{3}{c}{$K(x)$ model} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+$T$ (K) & {\ce{CO2}} & {\ce{CH4}} & {\ce{N2}} & {\ce{CO2}} & {\ce{CH4}} & {\ce{N2}} & {\ce{CO2}} & {\ce{CH4}} & {\ce{N2}} \\
+\midrule
+\tabinput{si_tables_v14/heats}
+\bottomrule
+\end{tabular}
+\tablenotes{\tn{a}Medians over the \V{sp.gtestused} cluster means; evaluation window from 0.05 to 100~bar; reference: isotherms of the reference MPDs with the first-order form. With noise: 2\% in the loadings and 1~kJ/mol in the isosteric heats.}
+\end{table}

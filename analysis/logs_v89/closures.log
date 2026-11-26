@@ -1,0 +1,18 @@
+CO2 langmuir c = 1 c=1.00 train 20.4 test median 17.3 p90 43.4
+CO2 langmuir c fitted on training set c=0.85 train 13.2 test median 12.6 p90 28.1
+CO2 freevol c = 1 c=1.00 train 16.0 test median 17.2 p90 28.2
+CO2 freevol c fitted on training set c=1.15 train 12.9 test median 12.9 p90 26.0
+CH4 langmuir c = 1 c=1.00 train 12.1 test median 12.5 p90 27.3
+CH4 langmuir c fitted on training set c=0.85 train 9.0 test median 8.3 p90 19.4
+CH4 freevol c = 1 c=1.00 train 18.1 test median 17.1 p90 27.7
+CH4 freevol c fitted on training set c=1.30 train 10.6 test median 9.0 p90 19.7
+N2 langmuir c = 1 c=1.00 train 6.8 test median 6.8 p90 14.6
+N2 langmuir c fitted on training set c=0.90 train 5.5 test median 4.9 p90 11.6
+N2 freevol c = 1 c=1.00 train 17.8 test median 17.3 p90 24.2
+N2 freevol c fitted on training set c=1.50 train 5.7 test median 5.8 p90 12.8
+paired {'gas': 'CO2', 'closure': 'langmuir', 'c': np.float64(0.85), 'diff_median': -6.020228124753222, 'lo': -8.356753289532934, 'hi': -3.702804169424475, 'kx_better_pct': 75.75757575757575, 'n_group': 165}
+paired {'gas': 'CO2', 'closure': 'freevol', 'c': np.float64(1.15), 'diff_median': -5.327468391654721, 'lo': -6.449069036501493, 'hi': -3.978146045621548, 'kx_better_pct': 73.93939393939394, 'n_group': 165}
+paired {'gas': 'CH4', 'closure': 'langmuir', 'c': np.float64(0.85), 'diff_median': -2.8747728623692237, 'lo': -3.4174146110674144, 'hi': -1.6429281459684697, 'kx_better_pct': 75.75757575757575, 'n_group': 165}
+paired {'gas': 'CH4', 'closure': 'freevol', 'c': np.float64(1.3), 'diff_median': -3.1696940959631217, 'lo': -3.8549746431941485, 'hi': -2.1836566025934667, 'kx_better_pct': 72.12121212121212, 'n_group': 165}
+paired {'gas': 'N2', 'closure': 'langmuir', 'c': np.float64(0.9), 'diff_median': -2.3189729471376723, 'lo': -2.823867949273095, 'hi': -1.904736079102777, 'kx_better_pct': 84.84848484848484, 'n_group': 165}
+paired {'gas': 'N2', 'closure': 'freevol', 'c': np.float64(1.5), 'diff_median': -1.964609137517011, 'lo': -2.6165576020284727, 'hi': -1.275070222375646, 'kx_better_pct': 76.36363636363637, 'n_group': 165}

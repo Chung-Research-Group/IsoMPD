@@ -1,0 +1,5 @@
+findfont: Font family ['cursive'] not found. Falling back to DejaVu Sans.
+findfont: Generic family 'cursive' not found because none of the following families were found: Apple Chancery, Textile, Zapf Chancery, Sand, Script MT, Felipa, Comic Neue, Comic Sans MS, cursive
+costs in the figure: {'SIMULATION ROUTE': '262 core-hours per MOF', 'PREDICTION ROUTE': '8.4 core-hours per MOF'}
+fig_workflow: 69 texts raised to 8.0 pt; smallest 6.0 pt; 0 overlap/outside warnings
+example MOF 2011[V][bpq]3[ASR]1 n 104

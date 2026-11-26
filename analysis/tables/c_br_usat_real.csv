@@ -1,0 +1,43 @@
+diff,evaluation,gas,hi,lo,median,median_noBr,median_same_mofs,model,n,n_noBr,p90,part,reference
+,test,CO2,,,8.068,8.046,8.023,kx,204,201,,Br,
+,test,CO2,,,6.321,6.057,6.349,ext,204,201,,Br,
+,test,CH4,,,5.828,5.537,5.815,kx,204,201,,Br,
+,test,CH4,,,4.081,4.17,4.089,ext,204,201,,Br,
+,test,N2,,,2.28,2.243,2.309,kx,204,201,,Br,
+,test,N2,,,1.723,1.87,1.714,ext,204,201,,Br,
+,five-fold cross-validation,CO2,,,9.115,,,kx,,,22.726,usat,
+-1.36,five-fold cross-validation,CO2,-1.133,-1.616,7.463,,,kx_usat,,,17.985,usat,kx
+-1.263,five-fold cross-validation,CO2,-1.088,-1.536,7.782,,,kx_usat_emul,,,18.502,usat,kx
+,five-fold cross-validation,CO2,,,6.448,,,ext,,,17.303,usat,
+-0.56,five-fold cross-validation,CO2,-0.446,-0.696,5.717,,,ext_usat,,,13.959,usat,ext
+-0.582,five-fold cross-validation,CO2,-0.485,-0.708,5.927,,,ext_usat_emul,,,14.223,usat,ext
+,five-fold cross-validation,CH4,,,5.865,,,kx,,,16.428,usat,
+-0.565,five-fold cross-validation,CH4,-0.388,-0.723,5.098,,,kx_usat,,,12.824,usat,kx
+-0.398,five-fold cross-validation,CH4,-0.28,-0.534,5.308,,,kx_usat_emul,,,13.535,usat,kx
+,five-fold cross-validation,CH4,,,4.302,,,ext,,,12.584,usat,
+-0.263,five-fold cross-validation,CH4,-0.184,-0.344,3.882,,,ext_usat,,,10.226,usat,ext
+-0.195,five-fold cross-validation,CH4,-0.135,-0.266,3.943,,,ext_usat_emul,,,10.812,usat,ext
+,five-fold cross-validation,N2,,,2.379,,,kx,,,7.837,usat,
+-0.086,five-fold cross-validation,N2,-0.05,-0.137,2.261,,,kx_usat,,,7.001,usat,kx
+-0.06,five-fold cross-validation,N2,-0.024,-0.102,2.291,,,kx_usat_emul,,,7.154,usat,kx
+,five-fold cross-validation,N2,,,1.835,,,ext,,,6.079,usat,
+-0.018,five-fold cross-validation,N2,-0.002,-0.034,1.789,,,ext_usat,,,5.96,usat,ext
+-0.017,five-fold cross-validation,N2,-0.002,-0.031,1.815,,,ext_usat_emul,,,5.962,usat,ext
+,test set,CO2,,,8.068,,,kx,,,22.719,usat,
+-0.775,test set,CO2,-0.236,-1.758,6.793,,,kx_usat,,,16.035,usat,kx
+-0.872,test set,CO2,-0.249,-1.519,7.274,,,kx_usat_emul,,,17.261,usat,kx
+,test set,CO2,,,6.321,,,ext,,,17.416,usat,
+-0.887,test set,CO2,-0.475,-1.311,4.856,,,ext_usat,,,12.102,usat,ext
+-0.686,test set,CO2,-0.35,-1.364,5.295,,,ext_usat_emul,,,12.367,usat,ext
+,test set,CH4,,,5.828,,,kx,,,17.98,usat,
+-0.545,test set,CH4,-0.047,-1.155,4.737,,,kx_usat,,,12.995,usat,kx
+-0.352,test set,CH4,0.0,-0.781,5.055,,,kx_usat_emul,,,13.63,usat,kx
+,test set,CH4,,,4.081,,,ext,,,13.469,usat,
+-0.28,test set,CH4,-0.016,-0.58,3.99,,,ext_usat,,,9.925,usat,ext
+-0.095,test set,CH4,0.016,-0.303,4.131,,,ext_usat_emul,,,11.403,usat,ext
+,test set,N2,,,2.28,,,kx,,,8.493,usat,
+-0.1,test set,N2,0.048,-0.182,2.108,,,kx_usat,,,7.45,usat,kx
+0.002,test set,N2,0.098,-0.16,2.099,,,kx_usat_emul,,,6.463,usat,kx
+,test set,N2,,,1.723,,,ext,,,6.841,usat,
+-0.009,test set,N2,0.022,-0.045,1.74,,,ext_usat,,,6.327,usat,ext
+-0.008,test set,N2,0.043,-0.045,1.802,,,ext_usat_emul,,,6.051,usat,ext

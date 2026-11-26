@@ -1,0 +1,25 @@
+evaluation,gas,model,n_groups,median,p90,reference,diff,lo,hi
+five-fold cross-validation,CO2,kx,1661,9.115,22.726,,,,
+five-fold cross-validation,CO2,kx_anchor,1661,4.297,11.389,kx,-4.318,-4.685,-3.966
+five-fold cross-validation,CO2,ext_usat,1661,5.927,14.223,,,,
+five-fold cross-validation,CO2,ext_usat_anchor,1661,3.466,8.956,ext_usat,-1.611,-1.824,-1.436
+five-fold cross-validation,CH4,kx,1661,5.865,16.428,,,,
+five-fold cross-validation,CH4,kx_anchor,1661,2.666,6.595,kx,-2.695,-2.89,-2.431
+five-fold cross-validation,CH4,ext_usat,1661,3.943,10.812,,,,
+five-fold cross-validation,CH4,ext_usat_anchor,1661,2.361,5.537,ext_usat,-1.23,-1.417,-1.076
+five-fold cross-validation,N2,kx,1661,2.379,7.837,,,,
+five-fold cross-validation,N2,kx_anchor,1661,1.252,2.699,kx,-1.01,-1.11,-0.908
+five-fold cross-validation,N2,ext_usat,1661,1.815,5.962,,,,
+five-fold cross-validation,N2,ext_usat_anchor,1661,1.175,2.514,ext_usat,-0.594,-0.683,-0.51
+test set,CO2,kx,175,8.068,22.719,,,,
+test set,CO2,kx_anchor,175,4.271,11.274,kx,-3.664,-5.004,-2.651
+test set,CO2,ext_usat,175,5.295,12.367,,,,
+test set,CO2,ext_usat_anchor,175,3.214,8.463,ext_usat,-1.103,-1.929,-0.631
+test set,CH4,kx,175,5.828,17.98,,,,
+test set,CH4,kx_anchor,175,2.644,6.148,kx,-2.632,-3.505,-2.095
+test set,CH4,ext_usat,175,4.131,11.403,,,,
+test set,CH4,ext_usat_anchor,175,2.268,5.405,ext_usat,-1.493,-1.814,-0.933
+test set,N2,kx,175,2.28,8.493,,,,
+test set,N2,kx_anchor,175,1.13,2.727,kx,-1.058,-1.353,-0.693
+test set,N2,ext_usat,175,1.802,6.051,,,,
+test set,N2,ext_usat_anchor,175,1.073,2.676,ext_usat,-0.714,-0.992,-0.518

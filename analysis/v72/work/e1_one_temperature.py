@@ -1,0 +1,16 @@
+"""Version 72: cost comparisons with GCMC at one temperature removed from the main text (a non-isothermal process model needs the temperature dependence). The route of one temperature plus a heat of adsorption stays, with its cost.
+Checks: 10.6 + 5.1 = 15.7 and 10.6 + 0.5 = 11.1 core-hours; 15.7/8.4 = 1.9; 11.1/3.8 = 2.9."""
+assert round(15.7 / 8.4, 1) == 1.9 and round(11.1 / 3.8, 1) == 2.9
+f = "/home/claude/x/v72/tex/b3_results_b.tex"; s = open(f).read()
+a = s.index("In practice, the alternative to the model is GCMC at a few pressures followed by an isotherm fit"); b = s.index("A comparison of the costs also needs the accuracy of the GCMC route."); assert s[a:b].count("\n\n") == 2
+new = r"""In practice, the alternative to the model is GCMC at a few pressures followed by an isotherm fit. Because a non-isothermal process model needs the temperature dependence of the isotherms, this route needs GCMC at more than one temperature. From the cost of the benchmark simulations, GCMC for the three gases at eight pressures would cost an estimated 10.6 core-hours per MOF and temperature, and 32 core-hours for the three temperatures to which the isotherm model of eq~\ref{eq:dsl} would be fitted. This is 3.8 times the cost of the inputs of the $K(x)$ model. The two routes also differ in the state points that they cover. A GCMC simulation gives one state point. One predicted MPD gives the isotherms from 250 to 350~K and from 0.05 to 100~bar, within the limit of the largest macrostate at low temperature (Scope and Limitations), and the fitted isotherm model follows from these isotherms without a grid of pressures and temperatures chosen in advance.
+
+"""
+s = s[:a] + new + s[b:]
+for x, y in (
+ (r"This cost is 1.5\% of the mean cost of the TMMC simulations, 36\% of the estimated cost of GCMC at eight pressures and one temperature, and 12\% of that of GCMC at eight pressures and three temperatures.", r"This cost is 1.5\% of the mean cost of the TMMC simulations and 12\% of the estimated cost of GCMC at eight pressures and three temperatures."),
+ (r"For these MOFs, GCMC at eight pressures followed by a fit is therefore more accurate than the $K(x)$ model, at 1.3 times the cost of its inputs for one temperature and 3.8 times for three temperatures (2.8 and 8.4 times with Widom insertions of 10,000 cycles).", r"For these MOFs, GCMC at eight pressures and three temperatures followed by a fit is therefore more accurate than the $K(x)$ model, at 3.8 times the cost of its inputs (8.4 times with Widom insertions of 10,000 cycles). GCMC at one temperature with the heat of adsorption from a Widom insertion needs 11 to 16 core-hours per MOF, which is 1.9 to 2.9 times the cost of the inputs of the $K(x)$ model."),
+ (r"Its total of 4.2 million core-hours is 13\% of the cost of GCMC at three temperatures and 40\% of that of GCMC at one temperature.", r"Its total of 4.2 million core-hours is 13\% of the cost of GCMC at three temperatures."),
+ (r" Relative to GCMC at eight pressures and one temperature, it is recovered only after approximately 180,000 MOFs, or 25,000 MOFs with 200 training MOFs.", r"")):
+    assert s.count(x) == 1, x[:60]; s = s.replace(x, y)
+open(f, "w").write(s)

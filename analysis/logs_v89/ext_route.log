@@ -1,0 +1,58 @@
+reproduction of the stored K(x) route (max |d ln Pi|): {'CO2': 0.0, 'CH4': 0.0, 'N2': 0.0}
+CO2 median RMSRE 5.75 (CI 5.25 to 6.41), p90 13.1, MAE 0.157, steps 2.5%, bias -1.01
+CH4 median RMSRE 4.91 (CI 4.16 to 5.60), p90 10.5, MAE 0.093, steps 0.5%, bias -0.77
+N2 median RMSRE 2.24 (CI 1.90 to 2.61), p90 6.1, MAE 0.033, steps 0.0%, bias -0.34
+CO2 kn3x - kn3 -1.63 (CI -1.98 to -1.01), better for 68% of groups
+CO2 kn3x - kn3_nousat -3.35 (CI -4.28 to -2.15), better for 79% of groups
+CO2 kn3x - langmuir -12.41 (CI -15.22 to -9.78), better for 87% of groups
+CO2 kn3x - all_kh -2.13 (CI -3.09 to -1.46), better for 69% of groups
+CO2 kn3x - kn3x_nousat -1.09 (CI -2.01 to -0.44), better for 61% of groups
+CH4 kn3x - kn3 -1.12 (CI -1.48 to -0.44), better for 64% of groups
+CH4 kn3x - kn3_nousat -2.04 (CI -2.59 to -0.83), better for 71% of groups
+CH4 kn3x - langmuir -7.16 (CI -9.29 to -5.86), better for 90% of groups
+CH4 kn3x - all_kh -0.38 (CI -1.08 to -0.14), better for 59% of groups
+CH4 kn3x - kn3x_nousat -0.33 (CI -0.68 to -0.16), better for 61% of groups
+N2 kn3x - kn3 -0.37 (CI -0.57 to -0.09), better for 61% of groups
+N2 kn3x - kn3_nousat -0.61 (CI -0.82 to -0.36), better for 67% of groups
+N2 kn3x - langmuir -4.56 (CI -5.23 to -3.34), better for 87% of groups
+N2 kn3x - all_kh -0.06 (CI -0.24 to -0.00), better for 58% of groups
+N2 kn3x - kn3x_nousat -0.10 (CI -0.22 to 0.00), better for 58% of groups
+CO2 278.0 6.06
+CO2 318.0 5.75
+CH4 278.0 5.05
+CH4 318.0 4.78
+N2 278.0 2.27
+N2 318.0 2.22
+wc rho 0.97, error 9%, recall 100%
+s_n2 rho 0.97, error 6%, recall 100%
+s_ch4 rho 0.96, error 6%, recall 100%
+wc_psa rho 0.96, error 13%, recall 100%
+s_n2_01 rho 0.97, error 5%, recall 100%
+s_ch4_01 rho 0.98, error 5%, recall 100%
+CO2 median RMSRE 7.01 (CI 6.16 to 8.44), p90 17.1, MAE 0.200, steps 2.5%, bias -0.76
+CH4 median RMSRE 5.09 (CI 4.55 to 5.80), p90 13.0, MAE 0.104, steps 0.5%, bias -0.83
+N2 median RMSRE 2.40 (CI 2.13 to 2.85), p90 6.6, MAE 0.035, steps 0.0%, bias -0.30
+CO2 kn3x_nousat - kn3 -0.40 (CI -1.01 to 0.25), better for 55% of groups
+CO2 kn3x_nousat - kn3_nousat -2.24 (CI -2.99 to -1.45), better for 72% of groups
+CO2 kn3x_nousat - langmuir -11.88 (CI -15.48 to -9.35), better for 84% of groups
+CO2 kn3x_nousat - all_kh -1.11 (CI -1.82 to -0.32), better for 62% of groups
+CH4 kn3x_nousat - kn3 -0.47 (CI -1.08 to -0.15), better for 59% of groups
+CH4 kn3x_nousat - kn3_nousat -0.81 (CI -1.83 to -0.60), better for 68% of groups
+CH4 kn3x_nousat - langmuir -7.42 (CI -9.04 to -6.01), better for 85% of groups
+CH4 kn3x_nousat - all_kh -0.04 (CI -0.71 to 0.11), better for 52% of groups
+N2 kn3x_nousat - kn3 -0.07 (CI -0.37 to 0.07), better for 53% of groups
+N2 kn3x_nousat - kn3_nousat -0.43 (CI -0.63 to -0.27), better for 65% of groups
+N2 kn3x_nousat - langmuir -4.04 (CI -5.13 to -3.17), better for 87% of groups
+N2 kn3x_nousat - all_kh -0.08 (CI -0.23 to 0.00), better for 57% of groups
+CO2 278.0 7.38
+CO2 318.0 6.74
+CH4 278.0 5.22
+CH4 318.0 4.99
+N2 278.0 2.49
+N2 318.0 2.34
+wc rho 0.96, error 12%, recall 100%
+s_n2 rho 0.96, error 8%, recall 95%
+s_ch4 rho 0.94, error 9%, recall 100%
+wc_psa rho 0.94, error 17%, recall 100%
+s_n2_01 rho 0.97, error 6%, recall 100%
+s_ch4_01 rho 0.98, error 6%, recall 100%

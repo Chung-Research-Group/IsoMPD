@@ -1,0 +1,4 @@
+without noise: {'CO2': 10.100289997578997, 'CH4': 9.315114096775606, 'N2': 5.100913852880605} | stored route: {'CO2': 10.100289997578999, 'CH4': 9.315114096775606, 'N2': 5.100913852880605}
+{'gas': 'CO2', 'route': 'kn3_geow', 'rmsre_median_mean': 11.335162842207518, 'rmsre_median_min': 10.683678055636008, 'rmsre_median_max': 11.813906548017131, 'rmsre_median_no_noise': 10.100289997578997}
+{'gas': 'CH4', 'route': 'kn3_geow', 'rmsre_median_mean': 10.471570538860059, 'rmsre_median_min': 10.31901905783842, 'rmsre_median_max': 10.620425419421046, 'rmsre_median_no_noise': 9.315114096775606}
+{'gas': 'N2', 'route': 'kn3_geow', 'rmsre_median_mean': 6.310931416608703, 'rmsre_median_min': 5.992613125377927, 'rmsre_median_max': 6.528849771818246, 'rmsre_median_no_noise': 5.100913852880605}

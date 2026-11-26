@@ -1,0 +1,23 @@
+findfont: Font family ['cursive'] not found. Falling back to DejaVu Sans.
+findfont: Generic family 'cursive' not found because none of the following families were found: Apple Chancery, Textile, Zapf Chancery, Sand, Script MT, Felipa, Comic Neue, Comic Sans MS, cursive
+figS_k0: 3 texts raised to 8.0 pt; smallest 8.0 pt; 6 overlap/outside warnings
+    ('overlap', '20', '−30')
+    ('overlap', '20', '−30')
+    ('overlap', '−30', '−30')
+    ('outside', '−10', '')
+    ('outside', '5', '')
+    ('outside', '−20', '')
+figS_gcmc: 12 texts raised to 8.0 pt; smallest 8.0 pt; 11 overlap/outside warnings
+    ('overlap', '$\\mathdefault{10^{-5}}$', '$\\mathdefault{10^{1}}$')
+    ('overlap', '$\\mathdefault{10^{-6}}$', '$\\mathdefault{10^{1}}$')
+    ('overlap', '$\\mathdefault{10^{-6}}$', '$\\mathdefault{10^{1}}$')
+    ('overlap', '$\\mathdefault{10^{-4}}$', '$\\mathdefault{10^{1}}$')
+    ('overlap', '$\\mathdefault{10^{-5}}$', '$\\mathdefault{10^{1}}$')
+    ('overlap', '$\\mathdefault{10^{-4}}$', '$\\mathdefault{10^{2}}$')
+    ('overlap', '$\\mathdefault{10^{-6}}$', '$\\mathdefault{10^{1}}$')
+    ('overlap', '$\\mathdefault{10^{-5}}$', '$\\mathdefault{10^{2}}$')
+    ('overlap', '$\\mathdefault{10^{-5}}$', '$\\mathdefault{10^{1}}$')
+    ('overlap', '$\\mathdefault{10^{-5}}$', '$\\mathdefault{10^{1}}$')
+    ('overlap', '$\\mathdefault{10^{-6}}$', '$\\mathdefault{10^{1}}$')
+figS_nsat: 0 texts raised to 8.0 pt; smallest 8.0 pt; 0 overlap/outside warnings
+figures done: ['bench', 'k0', 'nsat']

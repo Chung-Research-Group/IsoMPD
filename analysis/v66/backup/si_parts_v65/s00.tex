@@ -1,0 +1,103 @@
+% ============================================================================
+% Supporting Information. Section numbers S1 to S9; the main text reads them from si_refs.tex.
+% Compile: pdflatex si && bibtex si && pdflatex si && pdflatex si
+% Numbers and table rows come from si_tables_v14/ (written by si_tables.py from the CSV tables).
+% ============================================================================
+\documentclass[letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{authblk}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage[version=4]{mhchem}
+\usepackage{xcolor}
+\usepackage[labelfont=bf,labelsep=period]{caption}
+\usepackage[super=true,articletitle=true,biblabel=brackets]{achemso}
+\usepackage[hidelinks]{hyperref}
+
+\onehalfspacing
+\emergencystretch=3em
+\tolerance=4000
+\graphicspath{{figures_si_v14/}}
+\sisetup{group-digits=integer, group-separator={,}, group-minimum-digits=4, retain-explicit-plus=true, table-number-alignment=center, table-text-alignment=center}
+
+% Uniform table style: booktabs rules, notes below the table
+\newcommand{\tablestyle}{\centering\setstretch{1.0}\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.25}}
+\newcommand{\tablenotes}[1]{\par\vspace{0.9ex}{\raggedright\setstretch{1.1}\footnotesize #1\par}}
+\newcommand{\tn}[1]{\textsuperscript{\emph{#1}}}
+% cells of the form value (lower to upper): the values flush right and the intervals flush left in boxes of one width for each table
+\newlength{\cival}\newlength{\ciint}
+\newcommand{\cisize}[2]{\setbox0\hbox{#1}\global\cival=\wd0 \setbox0\hbox{(#2)}\global\ciint=\wd0 }
+\newcommand{\ci}[3]{\makebox[\cival][r]{#1}~\makebox[\ciint][l]{(#2 to #3)}}
+\newcommand{\cv}[1]{\makebox[\cival][r]{#1}~\makebox[\ciint][l]{}}
+\hyphenation{MOF-Checker MOF-Classifier Deep-ONet iso-therm iso-therms macro-state macro-states}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{S\arabic{section}.\arabic{subsection}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thepage}{S\arabic{page}}
+
+% Items the authors must fill in or confirm before submission
+\newcounter{req}
+\DeclareRobustCommand{\fillin}[2][?]{\refstepcounter{req}\label{req:#1}\textcolor{red}{\textsf{[#1: #2]}}}
+\newcommand{\lnPi}{\ln\Pi}
+\newcommand{\Nmax}{N_{\mathrm{max}}}
+\newcommand{\Nsat}{N_{\mathrm{sat}}}
+\newcommand{\KH}{K_{\mathrm{H}}}
+\newcommand{\UW}{U_{\mathrm{W}}}
+\newcommand{\Usat}{U_{\mathrm{sat}}}
+\newcommand{\ains}{a_{\mathrm{ins}}}
+\newcommand{\adel}{a_{\mathrm{del}}}
+\newcommand{\Pup}{P_{\mathrm{up}}}
+\newcommand{\Pdown}{P_{\mathrm{down}}}
+
+% Numbers computed from the CSV tables (macro V with a key); a missing key prints in red
+\makeatletter
+\newcommand{\V}[1]{\ifcsname siv@#1\endcsname\csname siv@#1\endcsname\else\textcolor{red}{\textbf{??#1??}}\fi}
+\newcommand{\setV}[2]{\expandafter\gdef\csname siv@#1\endcsname{#2}}
+\makeatother
+\input{si_tables_v14/numbers}
+% Rows of the tables: primitive input, so that the rule after the rows is accepted
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1.tex }\makeatother
+
+\title{\normalsize Supporting Information\\[1.5ex]\Large IsoMPD: Predicting Macrostate Probability Distributions of \texorpdfstring{\ce{CO2}}{CO2}, \texorpdfstring{\ce{CH4}}{CH4}, and \texorpdfstring{\ce{N2}}{N2} Adsorption in Metal--Organic Frameworks}
+
+\author[1]{Thong Siah}
+\author[1]{Muhammad Hassan}
+\author[1,2,*]{Yongchul G. Chung}
+\affil[1]{School of Chemical Engineering, Pusan National University, Busan 46241, Republic of Korea}
+\affil[2]{Graduate School of Data Science, Pusan National University, Busan 46241, Republic of Korea}
+\date{*Email: drygchung@gmail.com}
+
+\begin{document}
+\maketitle
+
+\bigskip
+\noindent\textbf{Contents}
+
+\begin{tabular}{@{}ll@{}}
+Section~\ref{sec:sim} & Simulation details \\
+Section~\ref{sec:assembly} & Assembly of the macrostate probability distributions and $K(0)$ \\
+Section~\ref{sec:gcmc} & Comparison with grand canonical Monte Carlo simulations \\
+Section~\ref{sec:data} & Data set and split \\
+Section~\ref{sec:models} & Models from the Widom insertion and the saturation simulation \\
+Section~\ref{sec:temp} & Temperature extrapolation \\
+Section~\ref{sec:process} & Process-relevant quantities, isotherm-model fits, and the package IsoMPD \\
+Section~\ref{sec:cost} & Computational cost \\
+\end{tabular}
+
+\medskip
+\noindent Where three values are given without the names of the gases, they refer to \ce{CO2}, \ce{CH4}, and \ce{N2}, in this order.
+
+\clearpage
