@@ -1,5 +1,0 @@
-findfont: Font family ['cursive'] not found. Falling back to DejaVu Sans.
-findfont: Generic family 'cursive' not found because none of the following families were found: Apple Chancery, Textile, Zapf Chancery, Sand, Script MT, Felipa, Comic Neue, Comic Sans MS, cursive
-costs: {'tmmc': 262.2, 'gcmc22': 29.16, 'gcmc8': 10.6, 'inputs': 8.413, 'short': 3.808, 'widom': 5.117, 'widom_short': 0.512, 'limit': 32.2}
-fig_cost: 0 texts raised to 8.0 pt; smallest 8.0 pt; 1 overlap/outside warnings
-    ('outside', '$\\mathdefault{10^{7}}$', '')

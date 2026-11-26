@@ -1,8 +1,0 @@
-reference CO2 fit vs ref fit: - | fit vs ref MPD: 2.1 (p90 7.8)
-reference N2 fit vs ref fit: - | fit vs ref MPD: 10.5 (p90 26.2)
-reference CH4 fit vs ref fit: - | fit vs ref MPD: 8.2 (p90 23.6)
-kn3x CO2 fit vs ref fit: 7.0 (p90 16.6) | fit vs ref MPD: 7.3 (p90 17.3)
-kn3x N2 fit vs ref fit: 6.2 (p90 18.7) | fit vs ref MPD: 12.2 (p90 27.0)
-kn3x CH4 fit vs ref fit: 7.7 (p90 23.1) | fit vs ref MPD: 10.9 (p90 30.8)
-three temperatures (median over T of the medians):
-kn3x {'CO2': [6.1, 7.0, 7.4], 'N2': [6.3, 6.2, 6.3], 'CH4': [7.2, 7.7, 8.4]}

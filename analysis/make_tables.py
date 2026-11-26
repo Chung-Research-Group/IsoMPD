@@ -33,13 +33,14 @@ CVM = {(r["gas"], r["model"]): float(r["median"]) for r in R("v48/s3_cv_models.c
 CV = {"langmuir": lambda g: CVM[(g, "langmuir")], "kn3": lambda g: CVM[(g, "kx")], "kn3x": lambda g: CVM[(g, "ext")], "kn3_geow": lambda g: WCV[(g, "b1")]}
 assert [[f1(CV[k](g)) for g in G] for k in ("langmuir", "kn3_geow", "kn3", "kn3x")] == [["20.0", "12.0", "6.6"], ["11.2", "8.9", "4.8"], ["8.1", "5.7", "2.6"], ["6.4", "4.8", "2.3"]], "cross-validation medians of Table 1"
 def pred(lab, sim, nin, cost, key, col): return f"{lab} & {sim} & {nin} & {cost:.1f} & " + " & ".join(f1(CV[key](g)) for g in G) + " & " + " & ".join(f1(S[(g, key)]["rmsre_median"]) for g in G) + " & " + " & ".join(rng(g, col) for g in G) + r" \\"
+# version 119: TMMC row names TMMC only, cost with one decimal
 # version 37: only simulated inputs and results (the rows with emulated short insertions and emulated GCMC at a few pressures were removed)
 L = [pred("Langmuir model", "Widom, GCMC", NIN("langmuir") + r"\tn{c}", c_in, "langmuir", "langmuir_median"),
      pred(r"Widom-only model\tn{d}", "Widom", NIN("kn3_geow"), c_w, "kn3_geow", "kn3_geow_median"),
      pred(r"$K(x)$ model", "Widom, GCMC", NIN("kn3"), c_in, "kn3", "kn3_median"),
      pred(r"Extended $K(x)$ model\tn{d}", "Widom, GCMC", NIN("kn3x"), c_in, "kn3x", "kn3x_median"),
      r"\addlinespace",
-     r"TMMC (reference MPD)\tn{e} & Widom, GCMC, TMMC & {--} & " + f"{c_t:.0f}" + r" & \multicolumn{3}{c}{reference} & \multicolumn{3}{c}{reference} & \multicolumn{3}{c}{reference} \\"]
+     r"TMMC (reference MPD)\tn{e} & TMMC & {--} & " + f"{c_t:.1f}" + r" & \multicolumn{3}{c}{reference} & \multicolumn{3}{c}{reference} & \multicolumn{3}{c}{reference} \\"]
 (OUT / "tab_models.tex").write_text("\n".join(L) + "\n")
 for f in ("tab_models.tex", "tab_benchmark.tex"): print("==", f); print((OUT / f).read_text())
 print("costs: inputs %.3f, Widom %.3f, TMMC %.2f, TMMC with inputs %.2f, GCMC at 8 pressures %.2f" % (c_in, c_w, c_t, c_t + c_in, c_g))

@@ -1,8 +1,0 @@
-/home/claude/x/v14/c/mpd_error.py:20: RuntimeWarning: Mean of empty slice
-  G = sorted(grp); gk = np.array([np.nanmean([rk[m] for m in grp[x]]) for x in G]); gw = np.array([np.nanmean([rw[m] for m in grp[x]]) for x in G]); gt = np.array([np.mean([tv[m] for m in grp[x]]) for x in G])
-CO2 kn3 rms_lnK_median=0.661 rms_lnK_p90=2.484 rms_lnK_window_median=0.417 rms_lnK_window_p90=1.246 tv_median=0.127 tv_mean=0.224
-CO2 langmuir rms_lnK_median=1.306 rms_lnK_p90=2.599 rms_lnK_window_median=1.102 rms_lnK_window_p90=2.307 tv_median=0.240 tv_mean=0.375
-CH4 kn3 rms_lnK_median=0.433 rms_lnK_p90=1.878 rms_lnK_window_median=0.282 rms_lnK_window_p90=0.722 tv_median=0.028 tv_mean=0.045
-CH4 langmuir rms_lnK_median=0.806 rms_lnK_p90=1.808 rms_lnK_window_median=0.657 rms_lnK_window_p90=1.365 tv_median=0.045 tv_mean=0.064
-N2 kn3 rms_lnK_median=0.095 rms_lnK_p90=0.474 rms_lnK_window_median=0.084 rms_lnK_window_p90=0.291 tv_median=0.001 tv_mean=0.004
-N2 langmuir rms_lnK_median=0.459 rms_lnK_p90=0.814 rms_lnK_window_median=0.267 rms_lnK_window_p90=0.557 tv_median=0.001 tv_mean=0.005

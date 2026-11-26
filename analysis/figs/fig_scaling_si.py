@@ -25,7 +25,8 @@ ROUTES = [  # label, cost(N), color, line style, fill of the bar, drawn as a lin
     ("$K(x)$, inputs only", lambda N: N * c_in, fs.BLUE, fs.DOT, tint(fs.BLUE, 0.25), False),
 ]
 DB = [("This work", 2064), ("ToBaCCo", 13512), ("hMOF", 137953), ("ARC-MOF", 280000)]; N = np.geomspace(1e3, 1e6, 300)   # ARC-MOF: approximately 280,000 structures
-fig = plt.figure(figsize=(fs.W, 4.95)); YT, HT_ = 0.535, 0.37
+H0, HF = 4.95, 5.45; SC = H0 / HF
+fig = plt.figure(figsize=(fs.W, HF)); YT, HT_ = (0.535 * H0 + 0.5) / HF, 0.37 * SC   # version 108: legend of panel a below panel a, outside the data
 def dbmarks(ax):
     for lab, n in DB: ax.axvline(n, color=fs.MUTED, lw=0.6, ls=fs.DOT, zorder=0)
     top = ax.secondary_xaxis("top"); top.set_xticks([n for _, n in DB]); top.set_xticklabels([lab if lab != "ARC-MOF" else "" for lab, _ in DB]); top.tick_params(axis="x", length=0, pad=2); top.minorticks_off()
@@ -36,8 +37,8 @@ ax = fig.add_axes([0.085, YT, 0.385, HT_])
 for lab, f, col, ls, _, show in ROUTES:
     if show: ax.plot(N, f(N), color=col, ls=ls, lw=1.5 if col == fs.INK else 1.3)
 ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(1e3, 1e6); ax.set_ylim(1e3, 3e8); ax.set_xlabel("Number of MOFs"); ax.set_ylabel("Total computational cost (core-hours)"); dbmarks(ax)
-leg = ax.legend([Line2D([], [], color=col, ls=ls, lw=1.4) for _, _, col, ls, _, show in ROUTES if show], [{"TMMC, all MOFs": "TMMC", "GCMC, 8 pressures, 3 temperatures": "GCMC, 3 temperatures"}.get(lab, lab) for lab, *_, show in ROUTES if show],
-                loc="lower right", fontsize=8, handlelength=2.1, labelspacing=0.25, borderpad=0.45, borderaxespad=0.35); boxed(leg)
+leg = fig.legend([Line2D([], [], color=col, ls=ls, lw=1.4) for _, _, col, ls, _, show in ROUTES if show], [{"TMMC, all MOFs": "TMMC", "GCMC, 8 pressures, 3 temperatures": "GCMC, 3 temperatures"}.get(lab, lab) for lab, *_, show in ROUTES if show],
+                loc="center", bbox_to_anchor=((0.085 + 0.385 / 2), 2.45 / HF), ncol=2, fontsize=8, handlelength=2.1, labelspacing=0.25, columnspacing=1.2, borderpad=0.45); boxed(leg)
 ax.text(-0.215, 1.12, "a", transform=ax.transAxes, fontsize=10, fontweight="bold", va="center")
 # (b) cost of TMMC for all MOFs divided by the cost of the K(x) route with its training set, on a logarithmic axis; the symbols give the ratio at the sizes of the three sets of MOFs
 bx = fig.add_axes([0.585, YT, 0.385, HT_]); lim = (c_tm + c_in) / c_in; gain = lambda Ct, n_=N: n_ * (c_tm + c_in) / (Ct + n_ * c_in)
@@ -52,19 +53,20 @@ for Ct, mk, row in ((T_full, "o", FULL), (T_200, "s", R200)):
         elif j < 2: bx.text(n_ * 0.84, v * 1.08, fmt(v), ha="right", va="bottom", fontsize=8, color=fs.INK)
         elif j == 2: bx.text(n_ * 0.9, lim * 1.1, fmt(v), ha="right", va="bottom", fontsize=8, color=fs.INK)
         else: bx.text(n_ * 1.12, lim * 1.1, fmt(v), ha="left", va="bottom", fontsize=8, color=fs.INK)
-bx.text(2.6e3, lim * 1.1, f"limit, {lim:.0f}", ha="left", va="bottom", fontsize=8, color=fs.INK); bx.text(8.6e5, 1.07, "equal computational cost", ha="right", va="bottom", fontsize=8, color=fs.INK, zorder=6, bbox=dict(fc="white", ec="none", pad=0.8))
+bx.text(2.6e3, lim * 1.1, f"limit, {lim:.0f}", ha="left", va="bottom", fontsize=8, color=fs.INK); bx.text(8.6e5, 1.12, "equal computational cost", ha="right", va="bottom", fontsize=8, color=fs.INK, zorder=6)   # version 108: no white box, so that the dotted lines stay visible
 bx.set_xscale("log"); bx.set_yscale("log"); bx.set_xlim(1e3, 1e6); bx.set_ylim(0.5, 160); bx.set_yticks([1, 2, 5, 10, 20, 50, 100]); bx.set_yticklabels(["1", "2", "5", "10", "20", "50", "100"]); bx.minorticks_off(); bx.set_xscale("log"); dbmarks(bx)
 bx.set_xlabel("Number of MOFs"); bx.set_ylabel("Computational cost of TMMC /\nthat of the $K(x)$ route")
 bx.text(-0.19, 1.12, "b", transform=bx.transAxes, fontsize=10, fontweight="bold", va="center")
-# (c, d, e) bars for the three databases, million core-hours
+# (c, d, e) bars for the three databases, million core-hours, on one logarithmic axis
+XB0, XB1 = 0.02, 1000.0
 for k, (lab, n) in enumerate(DB[1:]):
-    b = fig.add_axes([0.36 + k * 0.215, 0.125, 0.165, 0.265]); v = np.array([f(n) for _, f, *_ in ROUTES]) / 1e6; y = np.arange(len(ROUTES))[::-1]
-    b.barh(y, v, height=0.68, color=[r[4] for r in ROUTES], edgecolor=[r[2] for r in ROUTES], linewidth=0.6)
-    for yy, vv in zip(y, v): b.text(vv + 0.03 * v.max(), yy, f"{vv:.1f}" if vv >= 10 else f"{vv:.2f}", va="center", ha="left", fontsize=8, color=fs.INK)
-    b.set_yticks(y); b.set_yticklabels([r[0] for r in ROUTES] if k == 0 else [], fontsize=8); b.tick_params(axis="y", length=0); b.set_xlim(0, v.max() * 1.45); b.set_ylim(-0.6, len(ROUTES) - 0.4)
+    b = fig.add_axes([0.36 + k * 0.215, 0.125 * SC, 0.165, 0.265 * SC]); v = np.array([f(n) for _, f, *_ in ROUTES]) / 1e6; y = np.arange(len(ROUTES))[::-1]
+    b.barh(y, v - XB0, left=XB0, height=0.68, color=[r[4] for r in ROUTES], edgecolor=[r[2] for r in ROUTES], linewidth=0.6, zorder=3)   # version 106: logarithmic axis, as Figure 6a
+    for yy, vv in zip(y, v): b.text(vv * 1.25, yy, f"{vv:.1f}" if vv >= 10 else f"{vv:.2f}", va="center", ha="left", fontsize=8, color=fs.INK)
+    b.set_yticks(y); b.set_yticklabels([r[0] for r in ROUTES] if k == 0 else [], fontsize=8); b.tick_params(axis="y", length=0); b.set_xscale("log"); b.set_xlim(XB0, XB1); b.set_xticks([0.1, 1, 10, 100]); b.set_xticklabels(["0.1", "1", "10", "100"]); b.minorticks_off(); b.grid(axis="x", visible=True, zorder=0); b.set_ylim(-0.6, len(ROUTES) - 0.4)
     for sp in ("top", "right"): b.spines[sp].set_visible(False)
-    b.set_title(f"{lab}, {n:,}", fontsize=8.5, fontweight="bold", loc="left", pad=4); b.set_xlabel("Total computational cost\n(million core-hours)")
-    if k == 0: fig.text(0.004, 0.125 + 0.265 * 1.11, "c", fontsize=10, fontweight="bold", va="center")
+    b.set_title(f"{lab}, {n:,}", fontsize=8.5, fontweight="bold", loc="left", pad=4); b.set_xlabel("Total computational cost (million core-hours, logarithmic axis)" if k == 1 else "")   # one label for the three panels
+    if k == 0: fig.text(0.004, (0.125 + 0.265 * 1.11) * SC, "c", fontsize=10, fontweight="bold", va="center")
     else: b.text(-0.14, 1.11, "cde"[k], transform=b.transAxes, fontsize=10, fontweight="bold", va="center")
     print(lab, n, " ".join(f"{r[0]}: {vv:.3f}" for r, vv in zip(ROUTES, v)))
 print("ratio at the sizes:", [round(gain(T_full, float(n_)), 2) for _, n_ in DB], f"({NTR:,} training MOFs);", [round(gain(T_200, float(n_)), 2) for _, n_ in DB], "(200)")
