@@ -32,7 +32,7 @@ def main():
     P, TS = ref["pressures_bar"], ref["temperatures_K"]
     groups = [r["group"] for r in rows]
     warnings.simplefilter("ignore", isompd.ApplicabilityWarning)
-    pred = {m: cli.predict_table(rows, m) for m in isompd.MODELS}
+    pred = {m: cli.predict_table(rows, m, model_set="article") for m in isompd.MODELS}   # the models trained on the 1,470 training MOFs
     pred["langmuir"] = {g: [core.langmuir_mpd(g, p.info["lnk0"], p.info["n_max"], p.info["u_widom"], p.cell_mass) for p in pred["kx"][g]] for g in core.GASES}
     table = {}
     for model, res in pred.items():

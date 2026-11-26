@@ -27,7 +27,7 @@ cell_mass = np.array([float(r["cell_mass"]) for r in rows])          # kg per mo
 
 t0 = time.perf_counter()
 warnings.simplefilter("ignore", isompd.ApplicabilityWarning)
-mpds = cli.predict_table(rows, "kx-extended", gases=["CO2"])["CO2"]
+mpds = cli.predict_table(rows, "kx-extended", gases=["CO2"], model_set="article")["CO2"]   # test MOFs: models trained without them
 wc_pred = np.array([m.uptake(*ADS) - m.uptake(*DES) for m in mpds])                        # mol/kg
 seconds = time.perf_counter() - t0
 

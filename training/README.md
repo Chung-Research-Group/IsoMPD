@@ -1,12 +1,14 @@
 # Training
 
-`train.py` trains the three models for CO2, CH4, and N2 from the data record of the article and writes the nine model files of `src/isompd/data/models`.
+`train.py` trains the three models for CO2, CH4, and N2 from the data record of the article and writes nine model files: the set of the article (`src/isompd/data/models/article`, 1,470 training MOFs) or the default set (`src/isompd/data/models/full`, all 2,064 MOFs).
 
 ```bash
 pip install ".[train]"
-python training/train.py --data-root /path/to/data --out src/isompd/data/models
+python training/train.py --data-root /path/to/data --out src/isompd/data/models/article --training-set train
+python training/train.py --data-root /path/to/data --out src/isompd/data/models/full --training-set all
 python training/make_benchmark.py --data-root /path/to/data --out examples/benchmark
-python training/make_expected.py        # values that tests/test_models.py compares with the model files
+python training/make_expected.py --model-set article   # values that tests/test_models.py compares with the model files
+python training/make_expected.py --model-set full
 ```
 
 Training takes approximately 3 minutes on two cores.
@@ -31,7 +33,7 @@ ml_package/data/reweighting_variance_<gas>.npz      variances of the macrostate 
 
 ## Models
 
-- Training set: 1,470 MOFs. The data set has 2,064 MOFs. Related structures are joined into clusters, and the split file marks 1,470 training, 182 validation, and 206 test structures; the 206 training and validation structures that share a cluster with a test structure are marked as unused. The validation set was not used for these models.
+- Training set: 1,470 MOFs for the set of the article (`--training-set train`); all 2,064 MOFs for the default set (`--training-set all`), whose error the cross-validation of the article estimates. The data set has 2,064 MOFs. Related structures are joined into clusters, and the split file marks 1,470 training, 182 validation, and 206 test structures; the 206 training and validation structures that share a cluster with a test structure are marked as unused. The validation set was not used for the models of the article.
 - Regressor: `HistGradientBoostingRegressor` of scikit-learn with `max_iter=300`, `learning_rate=0.05`, `random_state=0`, other settings at their defaults. The settings were fixed in advance and not tuned.
 - Inputs: K(0) and N_max enter per mass of the simulation cell, as ln[K(0)/M] and ln(N_max/M), so that no input depends on the size of the cell (`isompd.models.features_kx`, `features_extended`, `features_widom_only`).
 - One regressor per target: ln K(x) - ln K(0) at 13 fractional loadings, u(x) - U_W at 14 fractional loadings, and, for `kx` and `kx-extended`, ln of the energy variance per molecule at 14 fractional loadings.

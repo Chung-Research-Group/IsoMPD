@@ -39,7 +39,7 @@ Repository = "https://github.com/mtap-research/IsoMPD"
 where = ["src"]
 
 [tool.setuptools.package-data]
-isompd = ["data/models/*.npz"]
+isompd = ["data/models/*/*.npz"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

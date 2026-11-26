@@ -93,7 +93,7 @@ def test_fit_of_predicted_mpds_and_command(tmp_path):
     rows = {r["name"]: r for r in cli.read_inputs(ROOT / "examples" / "benchmark" / "test_set_inputs.csv")}
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", isompd.ApplicabilityWarning)
-        res = cli.predict_table([rows["2019[Nd][nan]3[ASR]2"]], "kx")
+        res = cli.predict_table([rows["2019[Nd][nan]3[ASR]2"]], "kx", model_set="article")   # the fit of the article used this model
     m = fit.fit_extended_langmuir({g: res[g][0] for g in ("CO2", "N2", "CH4")})
     assert m.n_sites == 2
     assert np.allclose(m.qs, [1.3809252, 3.8942170], rtol=1e-2)

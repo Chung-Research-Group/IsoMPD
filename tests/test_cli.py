@@ -10,10 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_predict_command(capsys):
     cli.main(["predict", "--gas", "CO2", "--cell-mass", "16.89791", "--henry", "1.07089e-3", "--u-widom", "-4781.5",
-              "--n-sat", "107.88", "--u-sat", "-4232.8", "-T", "298", "-P", "0.1", "1"])
+              "--n-sat", "107.88", "--u-sat", "-4232.8", "-T", "298", "-P", "0.1", "1", "--model-set", "article"])
     lines = [l for l in capsys.readouterr().out.splitlines() if l and not l.startswith("#")]
     assert lines[0] == "T_K,P_bar,uptake_mol_kg,edge_probability" and len(lines) == 3
-    assert np.isclose(float(lines[2].split(",")[2]), 3.938, atol=2e-3)
+    assert np.isclose(float(lines[2].split(",")[2]), 3.938, atol=2e-3)       # value of the model of the article
+    cli.main(["predict", "--gas", "CO2", "--cell-mass", "16.89791", "--henry", "1.07089e-3", "--u-widom", "-4781.5",
+              "--n-sat", "107.88", "--u-sat", "-4232.8", "-T", "298", "-P", "1"])
+    out = capsys.readouterr().out
+    assert "model kx (full)" in out and np.isclose(float(out.splitlines()[-1].split(",")[2]), 3.938, rtol=0.1)   # default: model trained on all MOFs
 
 
 def test_batch_command(tmp_path):

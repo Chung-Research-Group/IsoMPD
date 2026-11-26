@@ -38,6 +38,8 @@ from .core import GASES, MPD
 from .trees import Ensemble
 
 MODELS = ("kx", "kx-extended", "widom-only")
+MODEL_SETS = ("full", "article")   # full: trained on all 2,064 MOFs of the data set (for use); article: trained on the 1,470 training MOFs (results of the article)
+DEFAULT_MODEL_SET = "full"
 GEOMETRY = ("pld", "lcd", "asa", "void_fraction", "density")
 GAS_INPUTS = ("henry", "u_widom", "n_sat", "u_sat")
 N_SAT_LIMIT = 200.0     # structures with a larger saturation loading were not part of the data set
@@ -143,12 +145,12 @@ def knn_distance(a, b, k=5, skip_self=False):
 
 # ------------------------------------------------------------------ model files
 class _Model:
-    def __init__(self, name, gas):
+    def __init__(self, name, gas, model_set=DEFAULT_MODEL_SET):
         fname = f"{name.replace('-', '_')}_{gas}.npz"
-        with (resources.files("isompd") / "data" / "models" / fname).open("rb") as fh:
+        with (resources.files("isompd") / "data" / "models" / model_set / fname).open("rb") as fh:
             with np.load(fh, allow_pickle=False) as z:
                 arrays = {k: z[k] for k in z.files}
-        self.name, self.gas = name, gas
+        self.name, self.gas, self.model_set = name, gas, model_set
         self.meta = json.loads(str(arrays["meta"]))
         self.K = Ensemble.from_arrays(arrays, "K/")
         self.U = Ensemble.from_arrays(arrays, "U/")
@@ -170,17 +172,19 @@ class _Model:
 
 
 @lru_cache(maxsize=None)
-def load_model(name, gas):
+def load_model(name, gas, model_set=DEFAULT_MODEL_SET):
+    if model_set not in MODEL_SETS:
+        raise ValueError(f"unknown model set {model_set!r}; available: {', '.join(MODEL_SETS)}")
     if name not in MODELS:
         raise ValueError(f"unknown model {name!r}; available: {', '.join(MODELS)}")
     if gas not in GASES:
         raise ValueError(f"no model for {gas!r}; the models were trained for {', '.join(GASES)}")
-    return _Model(name, gas)
+    return _Model(name, gas, model_set)
 
 
-def model_info(name=None, gas=None):
+def model_info(name=None, gas=None, model_set=DEFAULT_MODEL_SET):
     """Metadata of the distributed models (training set, inputs, settings)."""
-    return {(m, g): load_model(m, g).meta for m in ([name] if name else MODELS) for g in ([gas] if gas else GASES)}
+    return {(m, g): load_model(m, g, model_set).meta for m in ([name] if name else MODELS) for g in ([gas] if gas else GASES)}
 
 
 # ------------------------------------------------------------------ prediction
@@ -247,7 +251,7 @@ def _gas_arrays(gas, henry, lnk0, u_widom, n_sat, n_max, u_sat, cell_mass, need_
     return lnk0, u_widom, n_max, us, cell_mass
 
 
-def predict(gas, *, cell_mass, u_widom, henry=None, lnk0=None, n_sat=None, n_max=None, u_sat=None):
+def predict(gas, *, cell_mass, u_widom, henry=None, lnk0=None, n_sat=None, n_max=None, u_sat=None, model_set=DEFAULT_MODEL_SET):
     """MPD of one gas in one MOF from the K(x) model (4 inputs).
 
     Parameters
@@ -266,13 +270,16 @@ def predict(gas, *, cell_mass, u_widom, henry=None, lnk0=None, n_sat=None, n_max
     u_sat : float
         Energy per molecule at saturation in K: (host-adsorbate + adsorbate-adsorbate energy) / <N>
         of the same GCMC simulation. Not needed when the cell holds fewer than one molecule.
+    model_set : "full" (default) or "article"
+        "full": models trained on all 2,064 MOFs of the data set. "article": models trained on the 1,470
+        training MOFs, which give the test-set results of the article.
 
     Returns
     -------
     MPD
     """
     lnk0, u_widom, n_max, us, cell_mass = _gas_arrays(gas, henry, lnk0, u_widom, n_sat, n_max, u_sat, cell_mass)
-    m = load_model("kx", gas)
+    m = load_model("kx", gas, model_set)
     Z = features_kx(lnk0, n_max, u_widom, cell_mass, us)
     info = [dict(lnk0=float(lnk0[i]), u_widom=float(u_widom[i]), n_max=int(n_max[i]), u_sat=float(us[i])) for i in range(len(Z))]
     out = _assemble(m, gas, Z, lnk0, np.maximum(3, n_max + 1), u_widom, cell_mass, info, domain_kx(lnk0, n_max, u_widom, us, cell_mass))
@@ -291,7 +298,7 @@ def _geometry_array(geometry):
     return g
 
 
-def predict_extended(inputs, geometry, cell_mass):
+def predict_extended(inputs, geometry, cell_mass, model_set=DEFAULT_MODEL_SET):
     """MPDs of CO2, CH4, and N2 in one MOF from the extended K(x) model (17 inputs).
 
     Parameters
@@ -304,6 +311,7 @@ def predict_extended(inputs, geometry, cell_mass):
         and ``density`` in g/cm3, as tabulated in the CoRE MOF 2024 database.
     cell_mass : float
         kg per mole of simulation cells. The three gases must use the same simulation cell.
+    model_set : "full" (default) or "article", as for :func:`predict`.
 
     Returns
     -------
@@ -322,7 +330,7 @@ def predict_extended(inputs, geometry, cell_mass):
     cm = A["CO2"][4]
     out = {}
     for g in GASES:
-        m = load_model("kx-extended", g)
+        m = load_model("kx-extended", g, model_set)
         Z = features_extended(g, lnk0, nmax, uw, us, geo, cm)
         info = [dict(lnk0=float(lnk0[g][i]), u_widom=float(uw[g][i]), n_max=int(nmax[g][i]), u_sat=float(us[g][i])) for i in range(len(Z))]
         r = _assemble(m, g, Z, lnk0[g], np.maximum(3, nmax[g] + 1), uw[g], cm, info, domain_extended(g, lnk0, nmax, uw, us, geo, cm))
@@ -330,7 +338,7 @@ def predict_extended(inputs, geometry, cell_mass):
     return out
 
 
-def predict_saturation(lnk0, u_widom, geometry, cell_mass):
+def predict_saturation(lnk0, u_widom, geometry, cell_mass, model_set=DEFAULT_MODEL_SET):
     """First stage of the Widom-only model: predicted ln N_max (per simulation cell) and U_sat of the three gases.
 
     lnk0, u_widom: dicts with one array per gas. Returns two dicts with one array per gas.
@@ -340,13 +348,13 @@ def predict_saturation(lnk0, u_widom, geometry, cell_mass):
     lnvp = ln_pore_volume_cell(geometry, cm)
     ln_n, us = {}, {}
     for g in GASES:
-        m = load_model("widom-only", g)
+        m = load_model("widom-only", g, model_set)
         ln_n[g] = m.Nsat.predict(F)[:, 0] + lnvp                       # the regressor returns ln(N_max / pore volume of the cell)
         us[g] = m.Usat.predict(np.column_stack([F, ln_n[g] - lnvp]))[:, 0] + _a(u_widom[g])
     return ln_n, us
 
 
-def predict_widom_only(inputs, geometry, cell_mass):
+def predict_widom_only(inputs, geometry, cell_mass, model_set=DEFAULT_MODEL_SET):
     """MPDs of CO2, CH4, and N2 in one MOF without a saturation simulation (model ``widom-only``, 11 inputs).
 
     Parameters
@@ -357,6 +365,7 @@ def predict_widom_only(inputs, geometry, cell_mass):
         The five geometric descriptors, as for :func:`predict_extended`.
     cell_mass : float
         kg per mole of simulation cells (the cell of the Widom insertions).
+    model_set : "full" (default) or "article", as for :func:`predict`.
 
     The saturation loading and the saturation energy of each gas are predicted from the Widom results
     of the three gases and the geometric descriptors; ``mpd.info`` reports the predicted values.
@@ -376,10 +385,10 @@ def predict_widom_only(inputs, geometry, cell_mass):
     lnk0 = {g: A[g][0] for g in GASES}
     uw = {g: A[g][1] for g in GASES}
     cm = A["CO2"][4]
-    ln_n, us = predict_saturation(lnk0, uw, geo, cm)
+    ln_n, us = predict_saturation(lnk0, uw, geo, cm, model_set)
     out = {}
     for g in GASES:
-        m = load_model("widom-only", g)
+        m = load_model("widom-only", g, model_set)
         Z = features_widom_only(g, lnk0, ln_n, uw, us, geo, cm)
         n_est = np.exp(ln_n[g])
         n_states = np.maximum(3, np.rint(n_est).astype(int) + 1)

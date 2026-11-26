@@ -9,7 +9,8 @@ import isompd
 from isompd import cli, core, models
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = json.loads((Path(__file__).parent / "data" / "expected.json").read_text())
+EXPECTED = json.loads((Path(__file__).parent / "data" / "expected.json").read_text())            # models of the article
+EXPECTED_SET = {"article": EXPECTED, "full": json.loads((Path(__file__).parent / "data" / "expected_full.json").read_text())}
 
 
 @pytest.fixture(scope="module")
@@ -18,12 +19,14 @@ def rows():
     return [all_rows[n] for n in EXPECTED["names"]]
 
 
+@pytest.mark.parametrize("model_set", isompd.MODEL_SETS)
 @pytest.mark.parametrize("model", isompd.MODELS)
-def test_stored_predictions(rows, model):
+def test_stored_predictions(rows, model, model_set):
     """The models reproduce uptakes stored when the model files were written."""
+    EXPECTED = EXPECTED_SET[model_set]
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", isompd.ApplicabilityWarning)
-        res = cli.predict_table(rows, model)
+        res = cli.predict_table(rows, model, model_set=model_set)
     P = EXPECTED["pressures_bar"]
     for g in isompd.GASES:
         for k, mpd in enumerate(res[g]):
@@ -56,9 +59,9 @@ def test_extended_and_widom_only(rows):
     geometry = {k: float(r[k]) for k in isompd.GEOMETRY}
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", isompd.ApplicabilityWarning)
-        out = isompd.predict_extended(inputs, geometry, float(r["cell_mass"]))
+        out = isompd.predict_extended(inputs, geometry, float(r["cell_mass"]), model_set="article")
         widom = {g: dict(henry=inputs[g]["henry"], u_widom=inputs[g]["u_widom"]) for g in isompd.GASES}
-        w = isompd.predict_widom_only(widom, geometry, float(r["cell_mass"]))
+        w = isompd.predict_widom_only(widom, geometry, float(r["cell_mass"]), model_set="article")
     assert set(out) == set(isompd.GASES) and all(m.model == "kx-extended" for m in out.values())
     assert set(w) == set(isompd.GASES)
     for g in isompd.GASES:
@@ -107,14 +110,28 @@ def test_input_checks():
     assert m.n_max == 4 and np.isnan(m.info["u_sat"])
 
 
-def test_model_files():
-    info = isompd.model_info()
+@pytest.mark.parametrize("model_set, n_training", [("article", 1470), ("full", 2064)])
+def test_model_files(model_set, n_training):
+    info = isompd.model_info(model_set=model_set)
     assert len(info) == 9
     for (name, gas), meta in info.items():
-        assert meta["model"] == name and meta["gas"] == gas and meta["n_training"] == 1470
-        m = models.load_model(name, gas)
+        assert meta["model"] == name and meta["gas"] == gas and meta["n_training"] == n_training
+        m = models.load_model(name, gas, model_set)
         assert m.K.n_regressors == 13 and m.U.n_regressors == 14 and m.K.n_trees == 300
         assert (m.S is not None) == (name != "widom-only")
         assert (m.Nsat is not None) == (m.Usat is not None) == (name == "widom-only")
         assert meta["n_inputs"] == {"kx": 4, "kx-extended": 17, "widom-only": 11}[name]
     assert np.allclose(meta["nodes"], core.XN)
+
+
+def test_default_model_set(rows):
+    """The models trained on all MOFs are the default; the models of the article remain selectable and differ from them."""
+    assert isompd.DEFAULT_MODEL_SET == "full"
+    r = rows[0]
+    kw = dict(cell_mass=float(r["cell_mass"]), henry=float(r["CO2_henry"]), u_widom=float(r["CO2_u_widom"]), n_max=int(r["CO2_n_max"]), u_sat=float(r["CO2_u_sat"]))
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", isompd.ApplicabilityWarning)
+        full, default, art = isompd.predict("CO2", model_set="full", **kw), isompd.predict("CO2", **kw), isompd.predict("CO2", model_set="article", **kw)
+    assert np.array_equal(full.lnpi, default.lnpi) and not np.array_equal(full.lnpi, art.lnpi)
+    with pytest.raises(ValueError):
+        isompd.predict("CO2", model_set="other", **kw)
