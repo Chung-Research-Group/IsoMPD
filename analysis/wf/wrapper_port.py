@@ -4,7 +4,8 @@ Isotherm_fitting.m, isotherm_fit_opt.m; settings as in the scripts: model 'auto'
 Procedure for the first gas (CO2), isotherms at several temperatures on the same pressures (Pa), loadings in mol/kg:
  1. Reference temperature (278 K) only: single-site and dual-site Langmuir are fitted by unweighted least squares from the initial guess of
     isotherm_fit_opt.m (get_guess), bounds 0 <= q_s <= 50, 0 <= b <= 10 1/Pa; the model with the smaller RMSE = sqrt(SSE / (N - p)) is kept.
- 2. For every other temperature one factor theta scales the pressure so that the reference fit reproduces that isotherm (unweighted least squares).
+ 2. For every other temperature one factor theta scales the pressure so that the reference fit reproduces that isotherm (least squares with the
+    weights of the fit; the MATLAB wrapper fits theta without weights, which differs only for the biased weighting; changed in version 121).
  3. The heat of adsorption follows from a fit of exp(-dH / R (1/T - 1/T_ref)) to the factors theta.
  4. The parameters of the model of step 1 are fitted again to all isotherms with the pressures multiplied by theta. These parameters and dH are stored.
 Other gases (N2 in the wrapper): the model type and the saturation capacities of the first gas are imposed, the affinities are fitted, steps 1 to 4 as above.
@@ -71,7 +72,8 @@ def fit_gas(P, Q, Ts, iref=0, model=None, qs_fixed=None, weighting="uniform", or
     m = min(out, key=lambda k: out[k][1]); xref = out[m][0]; theta = np.ones(len(Ts))
     for i, T in enumerate(Ts):                                                             # step 2: pressure factor of each temperature
         if i == iref: continue
-        r = least_squares(lambda th: Q[:, i] - FUN[m](xref, P * th[0]), [1.0], bounds=([0.0], [1000.0]), ftol=1e-12, xtol=1e-12, gtol=1e-12); theta[i] = r.x[0]
+        wi = weights(Q[:, i], weighting)                                                   # version 121: weights also in step 2
+        r = least_squares(lambda th: wi * (Q[:, i] - FUN[m](xref, P * th[0])), [1.0], bounds=([0.0], [1000.0]), ftol=1e-12, xtol=1e-12, gtol=1e-12); theta[i] = r.x[0]
     inv = 1.0 / np.asarray(Ts) - 1.0 / Tref                                                # step 3: heat of adsorption from the factors
     r = least_squares(lambda h: theta - np.exp(-h[0] * 1e4 / RG * inv), [-1.0], bounds=([-10.0], [0.0]), ftol=1e-14, xtol=1e-14, gtol=1e-14); dH = r.x[0] * 1e4
     x0, lo, hi = setup(m); Pn = (PP * theta[None, :]).T.ravel(); Qn = Q.T.ravel(); wn = weights(Qn, weighting)       # step 4: all isotherms on the scaled pressures

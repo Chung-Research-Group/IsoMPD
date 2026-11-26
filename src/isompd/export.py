@@ -79,6 +79,7 @@ def aspen_text(model, name=""):
     s += "#\n# Aspen Adsorption, gas isotherm. Isotherm form assumed: " + a["form"] + "; isotherm dependency: partial pressure\n"
     s += "".join("#   " + e + "\n" for e in a["equation"])
     s += "#   w: loading in kmol/kg; P: partial pressure in bar; Ts: temperature of the solid in K\n"
+    s += "#   P is the fugacity of an ideal gas (fugacity coefficient one); w is the absolute loading\n"
     s += "# The form is that of the Aspen Adsim reference guide. Compare it with the help of your version before use.\n"
     if model.n_sites == 2:
         s += "# If your version has no dual-site form with temperature dependence, the model needs a user isotherm submodel.\n"
@@ -97,7 +98,7 @@ def gproms_text(model, name=""):
     f = lambda v: f"{v:.8e}"
     s = _header(model, name, "#")
     s += ("#\n# gPROMS language. Equilibrium loadings q_eq(i) in mol/kg from the temperature T in K and the partial\n"
-          "# pressures p(i) in Pa. Adapt the names to your model; the text was not run in gPROMS.\n"
+          "# pressures p(i) in Pa (fugacities of an ideal gas; absolute loadings). Adapt the names to your model; the text was not run in gPROMS.\n"
           "# The adsorption library of gPROMS has a dual-site Langmuir isotherm. Its parameter definition was not\n"
           "# available when this file format was written: check its definition and units before you enter the values.\n"
           "# Components: " + ", ".join(f"{i + 1} = {g}" for i, g in enumerate(model.gases)) + "\n#\n")
@@ -137,7 +138,7 @@ def matlab_text(model, name=""):
     var = "iso"
     s = _header(model, name, "%")
     s += ("%\n% q_i = sum_k qs(k) b(i,k) p_i / (1 + sum_j b(j,k) p_j),  b(i,k) = b_ref(i,k) exp(-dH(i)/R (1/T - 1/T_ref))\n"
-          "% loadings in mol/kg, partial pressures in Pa, T in K, dH in J/mol\n")
+          "% loadings in mol/kg (absolute), partial pressures in Pa (fugacities of an ideal gas), T in K, dH in J/mol (negative)\n")
     s += f"{var} = struct();\n{var}.name = '{name}';\n{var}.gases = {{{', '.join(repr(g) for g in model.gases)}}};\n"
     s += f"{var}.n_sites = {model.n_sites};\n{var}.R = {R_GAS};\n{var}.T_ref = {model.T_ref:g};\n"
     s += f"{var}.qs = [{f(model.qs[0])}, {f(model.qs[1])}];                 % mol/kg, one value per site\n"

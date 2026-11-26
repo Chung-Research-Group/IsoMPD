@@ -153,7 +153,8 @@ def fit_gas(P, Q, T, n_sites=None, qs_fixed=None, weighting="relative", ordered=
     xref = out[m][0]
     theta = np.ones(len(T))
     for i in range(1, len(T)):                                        # step 2: pressure factor of each temperature
-        theta[i] = least_squares(lambda th: Q[:, i] - _FUN[m](xref, P * th[0]), [1.0], bounds=([0.0], [1000.0]), ftol=1e-12, xtol=1e-12, gtol=1e-12).x[0]
+        wi = _weights(Q[:, i], weighting)                             # the weighting of the fit applies to this step as well
+        theta[i] = least_squares(lambda th: wi * (Q[:, i] - _FUN[m](xref, P * th[0])), [1.0], bounds=([0.0], [1000.0]), ftol=1e-12, xtol=1e-12, gtol=1e-12).x[0]
     inv = 1.0 / T - 1.0 / T[0]                                        # step 3: heat of adsorption from the factors
     dH = 1e4 * least_squares(lambda h: theta - np.exp(-h[0] * 1e4 / R_GAS * inv), [-1.0], bounds=([-10.0], [0.0]), ftol=1e-14, xtol=1e-14, gtol=1e-14).x[0]
     x0, lo, hi = setup(m)                                             # step 4: all isotherms on the scaled pressures

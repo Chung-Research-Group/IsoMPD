@@ -460,11 +460,11 @@ for key, lab, tags in (("langmuir", "Langmuir model", ("Pb", "P", "Pord")), ("kn
 write("extfitsens", rows)
 for t in ("P", "Pb"):
     put(f"wf.{t}.fitwc", F(EFW[t][("reference", "fit_vs_isotherm_wc")]["median_abs_rel_err_pct"], 0)); put(f"wf.{t}.fitwcp", F(EFW[t][("reference", "fit_vs_isotherm_wc_psa")]["median_abs_rel_err_pct"], 0))
-    for g in GASES: put(f"wf.{t}.dH.{g}", F(EFW[t][("kn3", f"dH_{g}_kJ")]["extra"], 1))
+    for g in GASES: put(f"wf.{t}.dH.{g}", F(EFW[t][("kn3", f"dH_{g}_kJ")]["extra"], 2))   # version 121: two decimals (relative weighting gives 0.03 to 0.11 kJ/mol)
 # statements of the main text on the fitted models (relative weighting unless stated)
 e_ = lambda t, k, q: V[f"wf.{t}.{RKEY[k]}.{q}.err"]; r_ = lambda t, k, q: V[f"wf.{t}.{RKEY[k]}.{q}.rho"]
-assert [e_("Pb", "kn3", q) for q in QS] == ["10", "13", "5", "4", "10", "6"] and [e_("Pb", "langmuir", q) for q in QS] == ["23", "22", "10", "10", "12", "9"] and [e_("Pb", "kn3_geow", q) for q in QS] == ["12", "22", "5", "4", "8", "5"] and [e_("Pb", "kn3x", q) for q in QS] == ["8", "12", "4", "3", "6", "4"], "main text and Figure 4: errors of the fitted models"
-assert min(float(r_("Pb", "kn3", q)) for q in SEL) == 0.95 and max(float(r_("Pb", "kn3", q)) for q in SEL) == 0.99 and sorted(int(e_("P", "kn3", q)) for q in SEL) == [16, 17, 20, 21] and (V["wf.P.fitwcp"], V["wf.Pb.fitwcp"]) == ("7", "12"), "main text: selectivities and weighting"
+assert [e_("Pb", "kn3", q) for q in QS] == ["10", "13", "3", "2", "5", "3"] and [e_("Pb", "langmuir", q) for q in QS] == ["24", "23", "4", "3", "4", "3"] and [e_("Pb", "kn3_geow", q) for q in QS] == ["11", "21", "3", "2", "4", "2"] and [e_("Pb", "kn3x", q) for q in QS] == ["8", "12", "2", "1", "3", "2"], "main text and Figure 4: errors of the fitted models"
+assert min(float(r_("Pb", "kn3", q)) for q in SEL) == 0.96 and max(float(r_("Pb", "kn3", q)) for q in SEL) == 1.00 and sorted(int(e_("P", "kn3", q)) for q in SEL) == [16, 17, 20, 21] and (V["wf.P.fitwcp"], V["wf.Pb.fitwcp"]) == ("7", "12"), "main text: selectivities and weighting"
 ntest = int(d["n_test_used"])
 for t in TAGS:
     for g in GASES: put(f"wf.{t}.dev.{g}", F(EFW[t][("reference", f"fit_dev_0.1_10bar_298K_{g}")]["median_abs_rel_err_pct"], 1))
@@ -474,8 +474,8 @@ for t in TAGS:
     ds_ = [r for r in PR_ if r["set"] == "reference" and r["gas"] == "CO2" and r["model"] == "DS"]; assert len(ds_) == ntest - int(EFW[t][("reference", "single_site_count")]["extra"])
     put(f"wf.{t}.strong", sum(float(r["b1_278_per_bar"]) >= float(r["b2_278_per_bar"]) for r in ds_))            # dual-site reference fits of CO2 with the stronger site as site 1
     for g in GASES:
-        h_ = 100 * float(np.median([abs(float(r["henry_298"]) / hr[(r["mof"], g)] - 1) for r in PR_ if r["set"] == "kn3" and r["gas"] == g])); hv.append(h_); put(f"wf.{t}.henry.{g}", F(h_, 0))
-    put(f"wf.{t}.henry.min", F(min(hv), 0)); put(f"wf.{t}.henry.max", F(max(hv), 0))
+        h_ = 100 * float(np.median([abs(float(r["henry_298"]) / hr[(r["mof"], g)] - 1) for r in PR_ if r["set"] == "kn3" and r["gas"] == g])); hv.append(h_); put(f"wf.{t}.henry.{g}", F(h_, 1))   # version 121: one decimal
+    put(f"wf.{t}.henry.min", F(min(hv), 1)); put(f"wf.{t}.henry.max", F(max(hv), 1))
     er = lambda r: float(r["median_abs_rel_err_pct"]); rh = lambda r: float(r["spearman"])
     for key in ("kn3", "langmuir", "pcamlp"):
         e_ = [er(EFW[t][(key, q)]) for q in SEL]; r_ = [rh(EFW[t][(key, q)]) for q in SEL]
@@ -591,8 +591,8 @@ assert (V["tg.loo"], V["tg.same"]) == ("12.8\\%, 7.5\\%, and 5.6\\%", "6.9\\%, 5
 assert (V["dm.rho.kx.min"], V["dm.rho.kx.max"]) == ("0.12", "0.14"), "main text: distance to the training MOFs"
 _rg = lambda k_: sorted(float(V[f"pm.test.{k_}.{mk}.rho"]) for mk in ("wc", "wcp", "sn2", "sn2l", "sch4", "sch4l"))
 assert (_rg("geow")[0], _rg("geow")[-1]) == (0.87, 0.98) and sorted(float(V[f"pm.test.kn3.{mk}.rho"]) for mk in ("sn2", "sn2l", "sch4", "sch4l"))[::3] == [0.91, 0.97], "main text: Spearman coefficients of the Widom-only model and of the selectivities of the K(x) model"
-assert (V["wf.P.henry.min"], V["wf.P.henry.max"], V["wf.Pb.henry.min"], V["wf.Pb.henry.max"]) == ("9", "14", "2", "3") and sorted(V[f"wf.Pb.dH.{g}"] for g in GASES)[::2] == ["0.9", "2.9"] and sorted(V[f"wf.P.dH.{g}"] for g in GASES)[::2] == ["0.3", "0.3"], "main text: Henry coefficients and heats of the fitted models"
-assert (V["wf.Pb.kn3.wc.err"], V["wf.Pb.kn3.wc_psa.err"], V["wf.Pb.geow.wc.err"], V["wf.Pb.geow.wc_psa.err"]) == ("10", "13", "12", "22"), "main text: working capacities of the fitted models"
+assert (V["wf.P.henry.min"], V["wf.P.henry.max"], V["wf.Pb.henry.min"], V["wf.Pb.henry.max"]) == ("9.4", "13.7", "0.9", "1.3") and sorted(V[f"wf.Pb.dH.{g}"] for g in GASES)[::2] == ["0.03", "0.11"] and sorted(V[f"wf.P.dH.{g}"] for g in GASES)[::2] == ["0.27", "0.33"], "main text: Henry coefficients and heats of the fitted models"
+assert (V["wf.Pb.kn3.wc.err"], V["wf.Pb.kn3.wc_psa.err"], V["wf.Pb.geow.wc.err"], V["wf.Pb.geow.wc_psa.err"]) == ("10", "13", "11", "21"), "main text: working capacities of the fitted models (version 121: weighted pressure factors)"
 _ci, _cw, _c22 = cost["Widom (10,000 cycles) + saturation GCMC"], cost["Widom (10,000 cycles), N_sat from geometry"], cost["GCMC, 22 pressures, one temperature"]
 assert V["gn.mean"] == "2.0" and 8.3 < 3 * (_c22 * 8 / 22) / _ci < 8.4 and F(_c22, 0) == "29" and F(_c22 * 8 / 22) == "10.6" and (F(_ci), F(_cw)) == ("3.8", "0.5"), "main text: cost relative to GCMC"
 _ex = open("/home/claude/paper/figures_v14/fig_route_example.txt").read().strip(); _bm = {(r["gas"], r["mof"], r["route"]): r for r in read("c_metrics_by_mof.csv") if r["mof"] == _ex}

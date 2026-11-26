@@ -21,14 +21,14 @@ $$q_i = \sum_k \frac{q_{\mathrm{s},k}\,b_{k,i}\,p_i}{1 + \sum_j b_{k,j}\,p_j}$$
 | `dH[gas]` | heat of adsorption, one value per gas for both sites | J/mol (negative) |
 | `T_ref` | reference temperature, the first temperature of the fit | K |
 
-The procedure is the isotherm-fitting procedure of the article: isotherms at 278, 298, and 318 K on 50 pressures from 10^-5 to 100 bar; single-site and dual-site models are compared at the reference temperature; the heat of adsorption follows from one pressure-scaling factor per temperature; the parameters are then fitted again to all isotherms.
+The procedure is the isotherm-fitting procedure of the article: isotherms at 278, 298, and 318 K on 50 pressures from 10^-5 to 100 bar; single-site and dual-site models are compared at the reference temperature; the heat of adsorption follows from one pressure-scaling factor per temperature, fitted with the same weighting; the parameters are then fitted again to all isotherms with the pressures multiplied by these factors.
 
 ### Weighting
 
-- `weighting="relative"` (default) divides each residual by the loading, so that the low-pressure region counts and the fitted model keeps the Henry coefficient of the MPD.
+- `weighting="relative"` (default) divides each residual by the loading in every step of the fit, so that the low-pressure region counts. The Henry coefficients of the fits to predicted and to reference MPDs differ by a median of 0.9% to 1.3% at 298 K, and their enthalpies of adsorption by 0.03 to 0.11 kJ/mol.
 - `weighting="uniform"` fits the loadings themselves. The fit is then determined by the high loadings.
 
-In the article, the fits to the MPDs predicted by the K(x) model were compared with the fits to the reference MPDs (201 test MOFs, 298 K). The CO2 working capacities agree within 8% to 13% with either weighting. The competitive CO2/N2 and CO2/CH4 selectivities agree within 3% to 8% with the relative weighting and within 14% to 18% with the uniform weighting. Use the relative weighting when selectivities matter.
+In the article, the fits to the MPDs predicted by the K(x) model were compared with the fits to the reference MPDs (201 test MOFs, 298 K). The CO2 working capacities agree within 10% to 13% with either weighting. The competitive CO2/N2 and CO2/CH4 selectivities agree within 2% to 5% with the relative weighting and within 16% to 21% with the uniform weighting. Use the relative weighting when selectivities matter.
 
 ## Use
 
@@ -91,4 +91,6 @@ File `<name>.m`: a script that defines a struct `iso` with the parameters and tw
 - The model is fitted to single-component isotherms. The extended Langmuir model for mixtures is an assumption; it was not compared with mixture simulations.
 - One heat of adsorption per gas is used for both sites, and all gases share the saturation capacities. This keeps the extended model thermodynamically consistent and limits the quality of the fit for the weaker gases.
 - The parameters describe the range of the fitted isotherms (278 to 318 K, up to 100 bar, by default).
+- Pressures are fugacities with a fugacity coefficient of one, and loadings are absolute. For CO2 below 304 K, the upper part of the default range lies above the fugacity of the saturated vapor (about 43 bar at 298 K) and corresponds to the liquid.
+- `isompd fit` does not check the probability of the largest macrostate. At 278 K and 100 bar it exceeds 1% for a part of the MOFs (11%, 21%, and 47% of the reference MPDs of CO2, CH4, and N2), where the fitted isotherms are lower bounds; check it with `isompd predict` or `MPD.edge_probability`.
 - The agreement quoted above is between fits to predicted MPDs and fits to reference MPDs. A test of the fitted models in a cyclic process simulation is in progress and is not part of this version.
