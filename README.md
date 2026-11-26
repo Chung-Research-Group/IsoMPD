@@ -54,3 +54,7 @@ branch `main`.
 Raw simulation outputs; copies of the delivered data that were not changed; the stored regressor objects; older prediction files
 (before the removal of the bromine structures and before version 36); outputs of the network baselines, which are no longer part of
 the article.
+
+## License
+
+CC BY 4.0, copyright 2026 Chung Research Group. See LICENSE. The code of IsoMPD (branch `main`) is under the MIT license.
