@@ -52,3 +52,7 @@ are joined in place). `MANIFEST.sha256` lists the checksums of the files as stor
 | 2026-11-25 | `N2FitsUpdated.zip` (two parts) | First refit of N2 |
 | 2026-11-25 | `CO2_N2_Updated_Fits_Log_Residual.zip` | Refit of CO2 and N2 with residuals of the logarithm of the loading |
 | 2026-11-26 | `N2_Updated_Fits_20261126.zip` | Refit of N2 with the mixture term from IAST; with the CO2 fits of 25 Nov these are the fits of the non-isothermal optimization started on 26 Nov |
+
+## License
+
+CC BY 4.0, copyright 2026 Chung Research Group. See LICENSE. The code of IsoMPD (branch `main`) is under the MIT license.
