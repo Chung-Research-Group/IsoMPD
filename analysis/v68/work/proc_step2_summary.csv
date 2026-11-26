@@ -1,7 +1,0 @@
-model,criterion,reference,model_n,both,agreement_pct,spearman_lowest_cost,median_abs_cost_error_pct
-K(x),purity >= 0.95 and recovery >= 0.90,25,1,1,35.1,nan,4.91
-K(x),purity >= 0.95,36,5,5,16.2,-0.300,49.37
-K(x),purity >= 0.90 and recovery >= 0.90,27,1,1,29.7,nan,10.43
-extended K(x),purity >= 0.95 and recovery >= 0.90,25,0,0,32.4,nan,nan
-extended K(x),purity >= 0.95,36,5,5,16.2,0.700,54.27
-extended K(x),purity >= 0.90 and recovery >= 0.90,27,2,2,32.4,nan,29.32

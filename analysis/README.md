@@ -40,15 +40,16 @@ v36 ... v98        one folder per version of the analysis: scripts that recomput
 ```
 
 Run logs, backups, superseded drafts, scripts that only edited the manuscript, figure scripts of figures that are no longer
-in the article, and tables that no script reads were removed (November 2026); they remain in the history of the repository.
+in the article, and tables that no script reads were removed (November 2026); they remain in the history of the repository. The version folders that held
+pilots and checks whose results are not in the article (v65, v68, v74, v75, v84, v86, v92, the ZIF-20 archive check of v59)
+and a duplicate of v98 (v97) were removed as well.
 
 ## Versions that changed numbers
 
 - v87 to v89: all models retrained and evaluated with inputs from Widom insertions of 10,000 cycles (`v87/work/retrain10k.py`,
   `v88/work/swap_widom.py`, `v89/calc_A89`); these are the numbers of record. The insertions of 100,000 cycles give K(0) of
   the reference MPDs only.
-- v91 and v92: checks of the isotherm-model fits for the process simulation (`v92/n2_check`).
-- v97: independent check of the values of the extended K(x) model in the main text (`v97/work/verify_A.py`), with the
+- v98: independent check of the values of the extended K(x) model in the main text (`v98/work/verify_A.py`), with the
   packaged models and the per-structure results.
 
 Numbers of record (median RMSRE in %, CO2/CH4/N2): cross-validation, extended K(x) model 6.4/4.8/2.3, K(x) model 8.1/5.7/2.6,
