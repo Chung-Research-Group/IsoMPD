@@ -1,0 +1,49 @@
+{
+ "removed": [
+  "0000[Cd][pts]3[ASR]2",
+  "0000[Cu][dia]3[ASR]1",
+  "2004[Cu][asf]3[ASR]1",
+  "2004[Cu][dia]3[ASR]3",
+  "2009[CuW][nan]3[ASR]1",
+  "2010[Cu][ths]3[ASR]1",
+  "2011[Zn][uni]3[ASR]2",
+  "2011[Zn][uni]3[ASR]4",
+  "2011[Zn][uni]3[ASR]6",
+  "2012[Cd][dia]3[ASR]1",
+  "2012[Cd][dia]3[ASR]2",
+  "2012[Cd][dia]3[ASR]3",
+  "2012[CuW][dia]3[ASR]1",
+  "2012[Zn][etb]3[ASR]1",
+  "2012[Zn][nod]3[ASR]1",
+  "2013[Co][dia]3[ASR]6",
+  "2013[Ni][dia]3[ASR]1",
+  "2013[Zn][uni]3[ASR]7",
+  "2014[Cd][esg]3[ASR]2",
+  "2014[Cd][pts]3[ASR]1",
+  "2014[Zn][unj]3[ASR]1",
+  "2015[Zn][dia]3[ASR]4",
+  "2016[Cu][dia]2[ASR]1",
+  "2016[Cu][ths]3[ASR]1",
+  "2017[Co][nan]2[ASR]4",
+  "2019[Cu][lvt]3[ASR]3",
+  "2019[Ni][sql]2[ASR]1",
+  "2019[V][bpq]3[ASR]1",
+  "2019[V][bpq]3[ASR]4",
+  "2019[Zn][sql]2[ASR]22",
+  "2023[Dy][hcb]2[ASR]2"
+ ],
+ "reason": "no Lennard-Jones entry for Br in force_field_mixing_rules.def; RASPA used the parameters of B",
+ "n_before": 2095,
+ "n_after": 2064,
+ "split": {
+  "train": 1653,
+  "val": 205,
+  "test": 206
+ },
+ "groups": {
+  "train": 1284,
+  "val": 172,
+  "test": 177
+ },
+ "groups_total": 1633
+}

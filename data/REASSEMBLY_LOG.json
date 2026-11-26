@@ -1,0 +1,37 @@
+{
+ "CO2": {
+  "n": 2095,
+  "nonfinite_kept_released": [],
+  "last_sampled_far_below_nmax": [
+   [
+    "2003[Cd][pcu]3[ASR]1",
+    68,
+    74
+   ]
+  ]
+ },
+ "CH4": {
+  "n": 2095,
+  "nonfinite_kept_released": [],
+  "last_sampled_far_below_nmax": []
+ },
+ "N2": {
+  "n": 2095,
+  "nonfinite_kept_released": [],
+  "last_sampled_far_below_nmax": []
+ },
+ "dropped_rows": [
+  [
+   "CO2",
+   "2003[Cd][pcu]3[ASR]1",
+   72,
+   0.0
+  ],
+  [
+   "N2",
+   "2013[Gd][nan]3[ASR]3",
+   16,
+   0.0
+  ]
+ ]
+}
