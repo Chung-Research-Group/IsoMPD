@@ -1,4 +1,0 @@
-criterion,tol_PLD_LCD_A,tol_rel_VF_density,n_test,n_test_groups,test_with_twin_in_train,groups_with_twin_in_train,test_with_twin_in_train_or_val,groups_with_twin_in_train_or_val,test_with_twin_in_val_only,pairs_test_train,pairs_test_trainval,test_with_twin_in_train_slack1e9,test_with_twin_in_train_or_val_slack1e9,test_with_twin_in_train_symmetric_either,test_with_twin_in_train_symmetric_both
-G,0.1,0.02,201,172,40,38,43,41,3,98,116,40,43,40,39
-S,0.05,0.01,201,172,15,15,16,16,1,19,22,15,16,15,15
-W,0.2,0.05,201,172,141,122,148,128,7,655,739,141,148,142,139
