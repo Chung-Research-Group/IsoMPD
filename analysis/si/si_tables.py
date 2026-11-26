@@ -25,7 +25,23 @@ def sig(x, n=3):
     x = float(x)
     if x == 0: return "0"
     d = n - 1 - int(np.floor(np.log10(abs(x)))); return f"{x:.{max(d, 0)}f}"
-def write(name, lines): (OUT / f"{name}.tex").write_text("\n".join(lines) + "\n")
+DROP = {   # version 101: rows that the text of the SI no longer uses
+    "p90": (r"$K(x)$ with ", r"$K(x)$ without $\Usat$, $\Nmax$ from geometry"),
+    "paired_rmsre": ("Widom-only minus geometry+Widom", "geometry+Widom minus", "geometry minus"),
+    "process": (r"$K(x)$ without $\Usat$, $\Nmax$ from geometry",),
+    "learning": ("Farthest point",),
+    "clsets": ("Also without structures of equal cell mass",),
+    "routes": (r"Structure descriptors and $\KH$",)}
+def _keep(name, line):
+    t = line.strip()
+    for pre in (r"\quad", "&"): t = t[len(pre):].strip() if t.startswith(pre) else t
+    t = t.split("&")[1].strip() if name == "learning" and "&" in t else t
+    return not any(t.startswith(d) for d in DROP.get(name, ()))
+def write(name, lines):
+    lines = [l for l in lines if _keep(name, l)]
+    if name == "learning":   # no empty block between two sizes
+        lines = [l for i, l in enumerate(lines) if not (l == r"\addlinespace" and (i == 0 or lines[i - 1] == r"\addlinespace"))]
+    (OUT / f"{name}.tex").write_text("\n".join(lines) + "\n")
 RLAB = {"pcamlp": "PCA+MLP (seed of 42)", "langmuir": "Langmuir model", "kn2": r"$K(x)$ model without $\UW$ and $\Usat$", "kn3_nousat": r"$K(x)$ model without $\Usat$", "kn3": r"$K(x)$ model", "kn3x_nousat": r"Extended $K(x)$ model without $\Usat$", "kn3x": r"Extended $K(x)$ model",
         "kn3_geow": "Widom-only model", "kn3_geow8": r"$K(x)$ without $\Usat$, $\Nmax$ from geometry and Widom inputs", "kn3_geo": r"$K(x)$ without $\Usat$, $\Nmax$ from geometry",
         "all_kh": r"Structure descriptors and $\KH$", "nn_kh": r"Nearest training MOF with $\KH$", "all": "Structure descriptors", "nearest": "Nearest training MOF", "representation": r"14 nodes of the reference $\ln K$"}
@@ -165,6 +181,7 @@ WI = {(r["gas"], r["route"]): r for r in read("si_window.csv")}
 win_bad = [(g, r) for g in GASES for r in ORDER if abs(float(WI[(g, r)]["0.05-100"]) - float(SM[(g, r)]["rmsre_median"])) > 1e-6]     # must be empty in the final build (rerun si_extra.py after METRICS_FINAL)
 write("window", gasrows({g: [f"{RLAB[r]} & " + " & ".join(F(WI[(g, r)][k]) for k in ("0.05-100", "0.01-100", "0.1-10", "1e-5-100")) for r in ORDER] for g in GASES}))
 assert [int(WI[("CO2", "kn3")]["n_" + k]) for k in ("0.05-100", "0.01-100", "0.1-10", "1e-5-100")] == [47, 57, 28, 100]
+for g in GASES: put(f"rep.{g}", F(WI[(g, "representation")]["0.05-100"]))   # version 101: error of the 14 nodes, in the text
 NS = {(r["gas"], r["model"]): r for r in read("c_nsat.csv")}
 for (g_, k_), r_ in NS.items(): put(f"ns.{g_}.{k_}.w20", F(r_["within_20pct"], 0)); put(f"ns.{g_}.{k_}.med", F(r_["ratio_median"], 2)); put(f"ns.{g_}.{k_}.p10", F(r_["ratio_p10"], 2)); put(f"ns.{g_}.{k_}.p90", F(r_["ratio_p90"], 2))
 put("ns.minmed", F(min(float(r["ratio_median"]) for r in NS.values()), 2)); put("ns.maxmed", F(max(float(r["ratio_median"]) for r in NS.values()), 2))

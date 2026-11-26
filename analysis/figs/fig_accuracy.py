@@ -9,7 +9,8 @@ from matplotlib.legend_handler import HandlerTuple
 import features as F
 setup(); plt.rcParams.update({"axes.grid": False})
 S = {(r["gas"], r["route"]): r for r in read("c_summary.csv")}
-BG = {g: float(np.median([float(r["first_order"]) for r in read("c_benchmark_gcmc.csv") if r["gas"] == g])) for g in fs.GASES}; print("reference MPDs against GCMC:", BG)
+G20 = {r["gas"]: r for r in read("v64/gcmc20_summary.csv") if r["T"] == "298.0"}; assert all(int(G20[g]["n"]) == 20 for g in fs.GASES)   # version 102: 20 test MOFs, 298 K, eight pressures
+BG = {g: float(G20[g]["ref"]) for g in fs.GASES}; GC = ("langmuir", "kn3", "kn3x", "kn3_geow"); print("reference MPDs against GCMC (20 test MOFs, 298 K):", BG)
 val = lambda g, key: tuple(float(S[(g, key)][k]) for k in ("rmsre_median", "rmsre_lo", "rmsre_hi"))
 NAVY = "#1d3f72"; KEYS = list(F.MAIN); MODELS = ("kn3", "kn3x", "kn3_geow")                        # the three models of the package are shaded
 # one color and marker per model in all figures: Langmuir orange square, K(x) blue circle (open for the variants with fewer inputs), extended navy diamond, Widom-only green triangle
@@ -46,11 +47,12 @@ for i, (g, let) in enumerate(zip(fs.GASES, "abc")):
         if k == "kn3": ax.axvline(v, color=fs.BLUE, lw=0.6, ls=fs.DASH, zorder=1)
         ax.plot([lo, hi], [yy, yy], color=col, lw=1.3, zorder=2, solid_capstyle="butt"); ax.plot([v], [yy], marker=mk, ms=5.2 if k in MODELS else 4.6, mfc=col if filled else "white", mec="white" if filled else col, mew=0.6 if filled else 1.0, ls="none", zorder=3)
         ax.annotate(f"{v:.1f}", xy=(hi, yy), xytext=(5, 0), textcoords="offset points", fontsize=8, color=fs.INK, va="center", ha="left")
+        if k in GC: ax.plot([float(G20[g][k])], [yy - 0.34], marker=mk, ms=3.6, mfc="white", mec=fs.INK, mew=0.8, ls="none", zorder=3)   # against GCMC, 20 test MOFs
     ax.set_xscale("log"); ax.set_xlim(0.9, 60); fs.log_ticks(ax, "x", [1, 3, 10, 30], ["1", "3", "10", "30"]); ax.grid(axis="x", visible=True); ax.set_yticks([]); ax.spines["left"].set_visible(True)
     ax.set_xlabel("Median RMSRE (%)" if i == 1 else " "); fs.gas_title(ax, g); fs.letter(ax, let, dx=-2)
 mk = lambda **kw: fs.line(fs.INK, ls="none", **kw)
 h = [mk(marker="s", ms=5.2, mfc=fs.INK, mec=fs.INK, mew=0.7), mk(marker="s", ms=5.2, mfc="white", mec="#9aa0a8", mew=0.7), (mk(marker="s", ms=5.2, mfc="white", mec=fs.INK, mew=0.7), mk(marker="s", ms=2.4, mfc=fs.INK, mec=fs.INK, mew=0.0)),
-     fs.line(fs.MUTED, ls=fs.DOT, lw=0.9)]
-boxed(fig.legend(h, ["input", "not an input", "predicted from the inputs", "reference MPDs against GCMC"], loc="lower center", bbox_to_anchor=(0.5, 0.005), ncol=4, handlelength=1.4, fontsize=8, columnspacing=1.3,
+     mk(marker="o", ms=3.6, mfc="white", mec=fs.INK, mew=0.8), fs.line(fs.MUTED, ls=fs.DOT, lw=0.9)]
+boxed(fig.legend(h, ["input", "not an input", "predicted from the inputs", "model against GCMC", "reference MPDs against GCMC"], loc="lower center", bbox_to_anchor=(0.5, 0.005), ncol=5, handlelength=1.2, fontsize=8, columnspacing=0.9, handletextpad=0.4,
                  handler_map={tuple: HandlerTuple(ndivide=1)}))
-print("rows:", [(k, [round(val(g, k)[0], 1) for g in fs.GASES]) for k in KEYS]); fs.save(fig, OUT + "fig_accuracy")
+print("rows:", [(k, [round(val(g, k)[0], 1) for g in fs.GASES]) for k in KEYS]); print("against GCMC:", {k: [round(float(G20[g][k]), 1) for g in fs.GASES] for k in GC}); fs.save(fig, OUT + "fig_accuracy")
