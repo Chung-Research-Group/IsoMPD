@@ -151,6 +151,12 @@ analysis/            scripts and CSV tables behind the numbers, tables, and figu
 manuscript/          LaTeX sources and PDFs of the article and its Supporting Information (see manuscript/README.md)
 ```
 
+The data of the article are kept on two branches that are not merged into `main`, so that a clone of the package stays small:
+`derived-data` (reference MPDs reassembled with the Widom K(0), macrostate energies and variances, Widom inputs, clusters and
+split, test-set predictions; approximately 40 MB) and `delivered-data` (the simulation results and process files delivered by
+the students, unchanged; approximately 430 MB). Fetch one of them with, for example,
+`git clone --single-branch --branch derived-data https://github.com/mtap-research/IsoMPD`.
+
 ## Citation
 
 Thong Siah, Muhammad Hassan, and Yongchul G. Chung, "IsoMPD: Predicting Macrostate Probability Distributions of Gas Adsorption in Metal-Organic Frameworks", manuscript in preparation (2026). See `CITATION.cff`.
