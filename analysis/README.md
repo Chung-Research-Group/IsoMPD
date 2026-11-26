@@ -10,8 +10,9 @@ The scripts were run in the workspace of the authors. They read and write absolu
 simulations, GCMC benchmarks), which are not in this repository. These data will be deposited on Zenodo upon publication.
 The data that the scripts derived from them (reference MPDs reassembled with the Widom K(0), macrostate energies and
 variances, both sets of Widom insertions, clusters and split, test-set predictions) are on the branch `derived-data`.
-The files delivered by Thong Siah (released data tree, Widom insertions, saturation energies, GCMC reruns and the GCMC of 20
-test MOFs with raw outputs, CPU times) are on the branch `delivered-data`.
+The files delivered by the students are on the branch `delivered-data`: from Thong Siah the released data tree, Widom
+insertions, saturation energies, GCMC reruns and the GCMC of 20 test MOFs with raw outputs, and CPU times; from Muhammad
+Hassan the isotherm-model fits and the PVSA evaluations of the process study.
 To run a script elsewhere, change the paths at its top and point them to the data record.
 
 The package itself (`../src/isompd`) does not depend on anything in this directory. `../examples/benchmark/reproduce_test_set.py`
