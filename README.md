@@ -19,7 +19,7 @@ For each gas, a Widom insertion at 298 K gives the Henry coefficient and the ads
 
 <p align="center"><img src="docs/figures/speedup.svg" alt="Core-hours of TMMC, GCMC, and the inputs of IsoMPD" width="820"></p>
 
-The inputs need 3.8 core-hours per MOF for the three gases. TMMC needs 262 core-hours (approximately 70 times more). GCMC at eight pressures and three temperatures gives the isotherms of a non-isothermal process model. For 20 test MOFs, this GCMC needed 51.6 core-hours per MOF (measured). This is approximately 14 times the 3.69 core-hours of the inputs of the same MOFs. The GCMC runs used the slower nodes of the cluster. On the same nodes, the factor is approximately 12 to 13. A prediction takes approximately 8 ms per MOF on one core. The figure script is [docs/figures/make_figures.py](docs/figures/make_figures.py).
+The inputs need 3.8 core-hours per MOF for the three gases. TMMC needs 262 core-hours (approximately 70 times more). GCMC at eight pressures and three temperatures gives the isotherms of a non-isothermal process model. For 20 test MOFs, this GCMC needed 51.6 core-hours per MOF, approximately 14 times the 3.69 core-hours of their inputs. The figure script is [docs/figures/make_figures.py](docs/figures/make_figures.py).
 
 ## Installation
 
@@ -53,16 +53,7 @@ The functions and the commands `predict`, `batch`, and `fit` use the models trai
 
 ## Example: screening for a vacuum-temperature swing
 
-[examples/screening_vtsa.py](examples/screening_vtsa.py) predicts the CO2 MPDs of the 201 test MOFs of the article with the models of the article, which were trained without these MOFs, and computes the working capacity of a cycle that adsorbs at 298 K and 1 bar and desorbs at 350 K and 0.1 bar. One MPD per MOF gives both temperatures. The script compares the result with the working capacity from the TMMC MPDs:
-
-```
-$ python examples/screening_vtsa.py
-201 MOFs predicted in 2.9 s
-CO2 working capacity, 298 K and 1 bar to 350 K and 0.1 bar
-  Spearman coefficient with the TMMC values: 0.98
-  median relative error: 7%
-  10 best MOFs by TMMC found among the 20 best by prediction: 10 of 10
-```
+[examples/screening_vtsa.py](examples/screening_vtsa.py) predicts the CO2 MPDs of the 201 test MOFs of the article with the models of the article, which were trained without these MOFs, and computes the working capacity of a cycle that adsorbs at 298 K and 1 bar and desorbs at 350 K and 0.1 bar. One MPD per MOF gives both temperatures. The script compares the result with the working capacity from the TMMC MPDs.
 
 ## Models
 
@@ -80,14 +71,14 @@ Each model is trained for each gas on TMMC MPDs of MOFs of the CoRE MOF 2024 dat
 
 ### Errors of the default models (`full`)
 
-The default models were trained on all 2,064 MOFs, so no MOF of the data set can test them. The five-fold cross-validation over the clusters of related structures of the 2,064 MOFs, with the same settings (nested for `widom-only`), estimates their error for a new MOF. RMSRE of the isotherms between 0.05 and 100 bar against TMMC, % (CO2 / CH4 / N2):
+The default models were trained on all 2,064 MOFs, so no MOF of the data set can test them. The five-fold cross-validation over the clusters of related structures estimates their error for a new MOF. Median RMSRE of the isotherms between 0.05 and 100 bar against TMMC at 298 K, % (CO2 / CH4 / N2):
 
-| Model | Median, 298 K | 90th percentile, 298 K | Median, 250 K | Median, 350 K |
-| --- | --- | --- | --- | --- |
-| `kx-extended` | 6.4 / 4.8 / 2.3 | 14.7 / 10.9 / 6.0 | 5.2 / 5.1 / 2.6 | 6.2 / 4.3 / 2.0 |
-| `kx` | 8.1 / 5.7 / 2.6 | 18.2 / 14.1 / 7.6 | 6.6 / 5.9 / 3.0 | 7.7 / 5.1 / 2.3 |
-| `widom-only` | 11.2 / 8.9 / 4.8 | not computed | not computed | not computed |
-| Langmuir model | 20.0 / 12.0 / 6.6 | not computed | not computed | not computed |
+| Model | Cross-validation, 298 K |
+| --- | --- |
+| `kx-extended` | 6.4 / 4.8 / 2.3 |
+| `kx` | 8.1 / 5.7 / 2.6 |
+| `widom-only` | 11.2 / 8.9 / 4.8 |
+| Langmuir model | 20.0 / 12.0 / 6.6 |
 
 ### Errors of the models of the article (`article`)
 
@@ -100,7 +91,7 @@ Median RMSRE, % (CO2 / CH4 / N2), for the 201 test MOFs against TMMC at 298 K an
 | `widom-only` | 10.1 / 9.3 / 5.1 | 11.9 / 11.4 / 6.7 |
 | Langmuir model | 17.3 / 12.5 / 6.8 | 14.8 / 9.3 / 7.2 |
 
-Do not evaluate the default models on the test MOFs or on the 20 GCMC MOFs: these MOFs were part of their training data. More errors (other temperatures, 90th percentiles, mean absolute errors) are in [docs/model_card.md](docs/model_card.md).
+Do not evaluate the default models on the test MOFs or on the 20 GCMC MOFs: these MOFs were part of their training data. More errors are in [docs/model_card.md](docs/model_card.md).
 
 ## Limits
 
