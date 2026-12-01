@@ -1,6 +1,6 @@
 # Model card
 
-Numbers are those of the article (manuscript of 23 Nov 2026) for its test set. Errors are measured against isotherms from the reference MPDs, not against GCMC.
+Numbers are those of the article (manuscript of 1 Dec 2026) for its test set, or of the analyses in `analysis/`. Errors are measured against isotherms from the reference MPDs, not against GCMC.
 
 ## Purpose
 
@@ -9,7 +9,7 @@ First-stage screening of MOFs for separations of CO2, CH4, and N2 when isotherms
 ## Training data
 
 - 2,064 MOFs of the CoRE MOF 2024 database (all solvent removed) that passed four validity checks, have no open metal sites, and have a saturation loading below 200 molecules per simulation cell for each gas. Structures with an element for which the force field has no parameters were removed.
-- Reference MPDs of CO2, CH4, and N2 at 298 K and 0.1 bar from transition-matrix Monte Carlo at every fourth macrostate, with K(0) from a Widom insertion with 100,000 cycles. The inputs of the models (Henry coefficient and Widom energy) come from Widom insertions with 10,000 cycles, for the training MOFs as for a new MOF. For four benchmark MOFs, the isotherms of the reference MPDs agree with GCMC at 278, 298, and 318 K with a median RMSRE of 1.5%.
+- Reference MPDs of CO2, CH4, and N2 at 298 K and 0.1 bar from transition-matrix Monte Carlo at every fourth macrostate, with K(0) from a Widom insertion with 100,000 cycles. The inputs of the models (Henry coefficient and Widom energy) come from Widom insertions with 10,000 cycles, for the training MOFs as for a new MOF. The isotherms of the reference MPDs agree with GCMC with a median RMSRE of 1.5% for four benchmark MOFs at 278, 298, and 318 K, and of 2.1% to 2.7% for 20 test MOFs at 250, 298, and 350 K.
 - Related structures are joined into clusters (same parent group, or nearly equal pore geometry). The split has 1,470 training, 182 validation, and 206 test MOFs; 206 training and validation structures that share a cluster with a test structure are not used. Two sets of models are distributed, with the same settings. The default set (`full`) was trained on all 2,064 MOFs. The set of the article (`article`) was trained on the 1,470 training MOFs only; the article evaluates it on 201 of the test MOFs in 165 clusters.
 
 ## Inputs and outputs
@@ -46,13 +46,13 @@ In a test that doubles K(0), N_max, and the cell mass, which leaves the inputs p
 
 ## Other temperatures
 
-With the first-order temperature extrapolation and the predicted macrostate energies, the median RMSREs at 250, 298, and 350 K are 6.2 to 7.4 (CO2), 5.3 to 5.9 (CH4), and 2.2 to 2.9 (N2) for `kx`, 5.0 to 5.8, 3.9 to 4.5, and 2.0 to 2.5 for `kx-extended`, and 8.7 to 11.9, 7.0 to 11.9, and 3.3 to 6.7 for `widom-only`. With the second-order term and the predicted energy variances (`order=2`), the errors of `kx` at 400 K are 6.8, 4.6, and 2.2, against 9.6, 5.5, and 4.1 with the first-order form.
+With the first-order temperature extrapolation and the predicted macrostate energies, the median RMSREs at 250, 298, and 350 K are 6.3 to 7.1 (CO2), 5.1 to 6.0 (CH4), and 2.3 to 2.9 (N2) for `kx`, 5.3 to 6.1, 4.5 to 5.1, and 2.0 to 2.5 for `kx-extended`, and 8.2 to 11.7, 7.2 to 11.4, and 3.5 to 7.0 for `widom-only`. With the second-order term and the predicted energy variances (`order=2`), the errors at 400 K are 6.8, 4.7, and 2.3 for `kx` and 5.2, 4.1, and 2.0 for `kx-extended`. With the first-order form, `kx` gives 9.7, 5.7, and 4.0 at 400 K.
 
-The reference isotherms were compared with GCMC at 278 to 318 K only. The range of 250 to 350 K rests on the size of the second-order term for the reference MPDs.
+Against GCMC for 20 test MOFs at 250 and 350 K, the median RMSREs are 1.5% to 3.1% for the reference MPDs, 3.1% to 6.9% for `kx-extended`, and 3.9% to 7.6% for `kx`.
 
 ## Process-relevant quantities
 
-For the test MOFs, `kx` ranks the CO2 working capacities (1 to 0.1 bar and 5 to 1 bar) with Spearman coefficients of 0.96 and 0.95 and median errors of 10% and 14%, and the ideal CO2/N2 and CO2/CH4 selectivities with coefficients of 0.93 to 0.98. The 20% of the MOFs with the highest predicted values contain all of the 10% with the highest reference values for each of these quantities.
+For the test MOFs at 298 K, `kx` ranks the CO2 working capacities (1 to 0.1 bar and 5 to 1 bar) with Spearman coefficients of 0.94 and 0.95 and median errors of 12% and 14%. `kx-extended` gives 0.97 and 0.96 and median errors of 9% and 13%. For the ideal CO2/N2 and CO2/CH4 selectivities at 1 and 0.1 bar, the coefficients are 0.91 to 0.97 for `kx` and 0.96 to 0.98 for `kx-extended`. The 20% of the MOFs with the highest predicted values contain all of the 10% with the highest reference values for each of these quantities.
 
 ## Limits
 
@@ -62,7 +62,7 @@ For the test MOFs, `kx` ranks the CO2 working capacities (1 to 0.1 bar and 5 to 
 - The models are specific to the gas. A model trained on two of the gases predicts the third with 1.3 to 2.1 times the error of the model trained on that gas, so a new adsorbate needs reference MPDs of its own.
 - The distance to the training data is a weak indicator of the error. For CO2, the median RMSRE of `kx` is 7.0% in the nearest quartile of the test MOFs and 9.0% in the farthest, and the errors do not grow steadily from quartile to quartile. The test set does not reach far beyond the training data, so the errors for structures that differ strongly from the CoRE MOF 2024 structures, such as hypothetical MOFs, are not known.
 - Frameworks with a small number of strong adsorption sites per simulation cell have K(N) that changes fast at low loading. The reference data sample every fourth macrostate and are less reliable for such frameworks.
-- For a single MOF, GCMC followed by an isotherm-model fit is more accurate than the models. For 20 test MOFs, a fit to GCMC at eight pressures and three temperatures, tested out of sample, has median errors of 4.4% (CO2), 3.6% (CH4), and 1.9% (N2) against GCMC, compared with 7.2%, 6.4%, and 4.3% for `kx`. This GCMC route costs approximately eight times as much as the inputs of `kx` (estimate from four benchmark MOFs).
+- For a single MOF, GCMC followed by an isotherm-model fit is more accurate than the models. For 20 test MOFs, a fit to GCMC at eight pressures and three temperatures, tested out of sample, has median errors of 4.4% (CO2), 3.6% (CH4), and 1.9% (N2) against GCMC, compared with 7.2%, 6.4%, and 4.3% for `kx`. For these MOFs, this GCMC route needed 51.6 core-hours per MOF, approximately 14 times the 3.69 core-hours of the inputs of `kx` (measured).
 
 ## Distance to the training data
 

@@ -11,7 +11,8 @@ C = {}
 for line in open(TAB / "c_cost.csv"):
     if line.startswith('"'): name, rest = line[1:].split('",', 1); C[name] = float(rest.split(",")[0])
 c_tm, c_in, c_in_long = C["TMMC, every fourth macrostate (reference MPDs)"], C["Widom (10,000 cycles) + saturation GCMC"], C["Widom (100,000 cycles) + saturation GCMC"]   # version 88: the inputs have Widom insertions of 10,000 cycles
-g8 = C["GCMC, 22 pressures, one temperature"] * 8 / 22                                    # GCMC at eight pressures, one temperature
+GS = next(csv.DictReader(open(TAB / "c_gcmc20_summary.csv")))                           # version 137: GCMC at eight pressures, measured for the 20 test MOFs
+g3T, g1T = float(GS["gcmc_3T_mean"]), float(GS["gcmc_298_mean"])                         # three temperatures; 298 K
 ML = {r["model"]: r for r in csv.DictReader(open(TAB / "c_ml_time.csv"))}
 LC = list(csv.DictReader(open(TAB / "c_learning_curve.csv"))); grp = collections.defaultdict(list)
 for r in LC: grp[(r["sampling"], int(r["n_train"]))].append(r)
@@ -29,12 +30,12 @@ for (samp, n), rs in sorted(grp.items(), key=lambda kv: (kv[0][1], kv[0][0] != "
         row[f"total_model_N{N}"] = round(tot, 0); row[f"total_tmmc_N{N}"] = round(N * (c_tm + c_in), 0); row[f"ratio_N{N}"] = round(N * (c_tm + c_in) / tot, 4)
     for r_ in (5, 10, 20): row[f"n_for_gain_{r_}"] = round(r_ * ctrain / (c_tm + c_in - r_ * c_in), 0)      # number of MOFs at which the cost is r times below that of TMMC for all MOFs
     # number of MOFs after which the TMMC cost of the training set is recovered, relative to GCMC at eight pressures (inputs with 100,000 and with 10,000 Widom cycles)
-    row["breakeven_gcmc8_3T_lo"] = round(ctrain / (3 * g8 - c_in), 0); row["breakeven_gcmc8_3T_hi"] = round(ctrain / (3 * g8 - c_in_long), 0)
-    row["breakeven_gcmc8_1T_lo"] = round(ctrain / (g8 - c_in), 0); row["breakeven_gcmc8_1T_hi"] = round(ctrain / (g8 - c_in_long), 0)
+    row["breakeven_gcmc8_3T_lo"] = round(ctrain / (g3T - c_in), 0); row["breakeven_gcmc8_3T_hi"] = round(ctrain / (g3T - c_in_long), 0)
+    row["breakeven_gcmc8_1T_lo"] = round(ctrain / (g1T - c_in), 0); row["breakeven_gcmc8_1T_hi"] = round(ctrain / (g1T - c_in_long), 0)
     rows.append(row)
 with open(TAB / "c_learning_cost.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
-print(f"c_TMMC {c_tm:.2f}, c_in {c_in:.3f} (long Widom {c_in_long:.3f}), GCMC at eight pressures {g8:.2f} core-hours per MOF; limit of the ratio {(c_tm + c_in) / c_in:.1f}")
+print(f"c_TMMC {c_tm:.2f}, c_in {c_in:.3f} (long Widom {c_in_long:.3f}), GCMC at eight pressures {g3T:.2f} (three temperatures) and {g1T:.2f} (298 K) core-hours per MOF; limit of the ratio {(c_tm + c_in) / c_in:.1f}")
 print(f"regression: fit {float(ML['kx']['fit_core_seconds']):.0f} (K(x)) and {float(ML['kx_ext']['fit_core_seconds']):.0f} (extended) core-seconds; prediction {float(ML['kx']['predict_core_seconds_per_mof']):.4f} core-seconds per MOF")
 print(f"{'selection':15s} {'n':>5s} {'TMMC train':>10s} | K(x) CO2 CH4 N2 | ext CO2 CH4 N2 | ratio N=2,064 13,512 137,953 | break-even GCMC8 3T, 1T")
 for r in rows:

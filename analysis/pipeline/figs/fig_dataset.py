@@ -96,7 +96,7 @@ def stage(x, w, title, n, icon, emph=False):
 def sieve(xa, xb): c.arrow([(xa, ym), (xb, ym)]); ic_funnel((xa + xb) / 2, ym + 3.2)
 X1, W1, X2, W2, X3, W3, X4, W4 = 1.5, 16.0, 25.6, 15.0, 48.7, 15.0, 66.5, 32.0
 n1 = stage(X1, W1, "CoRE MOF 2024", N0, ic_database); sieve(X1 + W1, X2)
-n2 = stage(X2, W2, "Validated", N1, ic_check); sieve(X2 + W2, X3)
+n2 = stage(X2, W2, "Valid, no open\nmetal sites", N1, ic_check); sieve(X2 + W2, X3)
 n3 = stage(X3, W3, "Data set", NALL, ic_lattice, emph=True); c.arrow([(X3 + W3, ym), (X4, ym)])
 c.card(X4, y1, W4, h1); x0 = X4 + 1.3; ax.text(x0, top - 1.5, "For each structure and gas", fontweight="bold", va="top", ha="left", **T)
 for k, (icon, name, out) in enumerate(((ic_widom, "Widom insertion", "$\\mathit{K}_{H}$, $\\mathit{U}_{W}$"), (ic_saturation, "Saturation GCMC", "$\\mathit{N}_{sat}$, $\\mathit{U}_{sat}$"), (ic_tmmc, "TMMC", "MPD"))):

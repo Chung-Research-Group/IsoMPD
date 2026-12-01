@@ -28,7 +28,7 @@ The procedure is the isotherm-fitting procedure of the article: isotherms at 278
 - `weighting="relative"` (default) divides each residual by the loading in every step of the fit, so that the low-pressure region counts. The Henry coefficients of the fits to predicted and to reference MPDs differ by a median of 0.9% to 1.3% at 298 K, and their enthalpies of adsorption by 0.03 to 0.11 kJ/mol.
 - `weighting="uniform"` fits the loadings themselves. The fit is then determined by the high loadings.
 
-In the article, the fits to the MPDs predicted by the K(x) model were compared with the fits to the reference MPDs (201 test MOFs, 298 K). The CO2 working capacities agree within 10% to 13% with either weighting. The competitive CO2/N2 and CO2/CH4 selectivities agree within 2% to 5% with the relative weighting and within 16% to 21% with the uniform weighting. Use the relative weighting when selectivities matter.
+In the article, the fits to the MPDs predicted by the K(x) model were compared with the fits to the reference MPDs (201 test MOFs, 298 K). The CO2 working capacities agree within 10% to 13% with either weighting. The competitive CO2/N2 and CO2/CH4 selectivities agree within 2% to 5% with the relative weighting and within 16% to 21% with the uniform weighting. At 5 and 10 bar, the selectivities agree within 4% to 12% with the relative weighting. The largest errors are those of CO2/CH4 at 10 bar. Use the relative weighting when selectivities matter.
 
 ## Use
 

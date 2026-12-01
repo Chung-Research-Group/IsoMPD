@@ -1,7 +1,7 @@
 """Figures of the README: what a prediction needs (workflow.svg) and what it costs (speedup.svg).
 
 Costs are those of the article: core-hours per MOF for CO2, CH4, and N2; GCMC at eight pressures and three temperatures
-estimated from benchmark MOFs; totals for databases as in Figure S7. The example MPD and isotherms are predictions of the
+measured for 20 test MOFs (51.6 core-hours per MOF); totals for databases as in Figure S7. The example MPD and isotherms are predictions of the
 kx-extended model for one test MOF of the article, compared with its TMMC isotherms in examples/benchmark.
 Run: python docs/figures/make_figures.py
 """
@@ -147,7 +147,7 @@ def speedup():
     # (a) one MOF, three gases
     a = fig.add_axes([fx(1.62), fy(1.12), fx(1.95), fy(1.58)])
     rows = [("TMMC\nreference MPDs", [(262.2, GRAY_DARK)], "262"),
-            ("GCMC*\n8 pressures, 3 temperatures", [(31.8, GRAY_LIGHT)], "31.8"),
+            ("GCMC*\n8 pressures, 3 temperatures", [(51.6, GRAY_LIGHT)], "51.6"),
             ("IsoMPD inputs\nkx, kx-extended", [(0.51, BLUE_DARK), (3.81, BLUE)], "3.8"),
             ("IsoMPD inputs\nwidom-only", [(0.51, BLUE_DARK)], "0.5")]
     for i, (_, segs, lab) in enumerate(rows):
@@ -166,11 +166,11 @@ def speedup():
         a.plot([x / 1.25, x, x, x / 1.25], [y0, y0, y1, y1], color=INK, lw=0.6, zorder=4)
         a.text(x * 1.18, (y0 + y1) / 2, text, va="center", ha="left", color=BLUE_DARK, fontweight="bold")
     bracket(1600, 0, -2, "69×")
-    bracket(300, -1, -2, "8×")
+    bracket(450, -1, -2, "14×")
     # (b) databases of MOFs (Figure S7 of the article)
     b = fig.add_axes([fx(4.55), fy(1.12), fx(2.38), fy(1.58)])
-    db = [("ToBaCCo\n13,512", 13512, 3.594, 0.430, 0.051), ("hMOF\n137,953", 137953, 36.696, 4.388, 0.525),
-          ("ARC-MOF\n280,000", 280000, 74.482, 8.907, 1.066)]
+    db = [("ToBaCCo\n13,512", 13512, 3.594, 0.697, 0.051), ("hMOF\n137,953", 137953, 36.696, 7.120, 0.525),
+          ("ARC-MOF\n280,000", 280000, 74.482, 14.452, 1.066)]
     w, B0 = 0.26, 1e-3
     for i, (_, n, t, g, k) in enumerate(db):
         wid = n * 0.512e-6
@@ -190,7 +190,7 @@ def speedup():
     handles = [Patch(fc=c, ec="white") for c in (GRAY_DARK, GRAY_LIGHT, BLUE_DARK, BLUE)]
     boxed(fig.legend(handles, ["TMMC", "GCMC*", "IsoMPD inputs: Widom insertion", "IsoMPD inputs: saturation GCMC"],
                      loc="center", bbox_to_anchor=(0.5, fy(0.52)), ncol=4, columnspacing=1.4))
-    fig.text(fx(0.05), fy(0.05), "*GCMC at 8 pressures and 3 temperatures, estimated from benchmark MOFs. Totals in b as in the article;\n"
+    fig.text(fx(0.05), fy(0.05), "*GCMC at 8 pressures and 3 temperatures, measured for 20 test MOFs. Totals in b as in the article;\n"
              "TMMC totals include the input simulations, and training new models on 1,470 MOFs adds 0.40 million core-hours.",
              color=MUTED, va="bottom", linespacing=1.35)
     return fig

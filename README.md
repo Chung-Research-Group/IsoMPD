@@ -19,7 +19,7 @@ For each gas, a Widom insertion at 298 K gives the Henry coefficient and the ads
 
 <p align="center"><img src="docs/figures/speedup.svg" alt="Core-hours of TMMC, GCMC, and the inputs of IsoMPD" width="820"></p>
 
-The inputs need 3.8 core-hours per MOF for the three gases. TMMC needs 262 core-hours (approximately 70 times more). GCMC at eight pressures and three temperatures, the isotherms of a non-isothermal process model, needs approximately 32 core-hours (8 times more; estimated from benchmark MOFs). A prediction takes approximately 8 ms per MOF on one core. The figure script is [docs/figures/make_figures.py](docs/figures/make_figures.py).
+The inputs need 3.8 core-hours per MOF for the three gases. TMMC needs 262 core-hours (approximately 70 times more). GCMC at eight pressures and three temperatures gives the isotherms of a non-isothermal process model. For 20 test MOFs, this GCMC needed 51.6 core-hours per MOF (measured). This is approximately 14 times the 3.69 core-hours of the inputs of the same MOFs. The GCMC runs used the slower nodes of the cluster. On the same nodes, the factor is approximately 12 to 13. A prediction takes approximately 8 ms per MOF on one core. The figure script is [docs/figures/make_figures.py](docs/figures/make_figures.py).
 
 ## Installation
 
