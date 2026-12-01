@@ -1,7 +1,7 @@
 """Cost of the isotherm data of N MOFs (three gases) with the training set included, with the mean costs per MOF of this data set.
 (a) Total cost against the number of MOFs. (b) Cost of TMMC for all MOFs divided by the cost of the K(x) route with its training set; the numbers of MOFs
 of this data set, of the ToBaCCo database, and of the hMOF database are marked with the value of the ratio (logarithmic axis). (c, d) Costs for the sizes of the ToBaCCo database (13,512) and of the hMOF database (137,953), as bars.
-Routes: TMMC for all MOFs (with the inputs that it uses); GCMC at eight pressures and three temperatures or one temperature (estimate); K(x) model with the
+Routes: TMMC for all MOFs (with the inputs that it uses); GCMC at eight pressures and three temperatures or at 298 K (measured for the 20 test MOFs); K(x) model with the
 TMMC cost of its training set (the training MOFs of this work, or 200 MOFs drawn at random) added to the inputs of all MOFs; K(x) model, inputs only (trained model reused).
 The costs assume MOFs of the kind of this data set; the transfer of the model to these databases was not tested."""
 import sys; sys.path.insert(0, "/home/claude/x/v14/c/figs")
@@ -12,14 +12,14 @@ setup(); plt.rcParams.update({"axes.grid": False})
 C = {}
 for line in open(TAB / "c_cost.csv"):
     if line.startswith('"'): name, rest = line[1:].split('",', 1); C[name] = float(rest.split(",")[0])
-c_tm, c_in = C["TMMC, every fourth macrostate (reference MPDs)"], C["Widom (10,000 cycles) + saturation GCMC"]; g8 = C["GCMC, 22 pressures, one temperature"] * 8 / 22
+c_tm, c_in = C["TMMC, every fourth macrostate (reference MPDs)"], C["Widom (10,000 cycles) + saturation GCMC"]; g8 = None; GS = read("c_gcmc20_summary.csv")[0]; g3T, g1T = float(GS["gcmc_3T_mean"]), float(GS["gcmc_298_mean"])   # version 137: measured, 20 test MOFs
 LC = {(r["sampling"], int(r["n_train"])): r for r in read("c_learning_cost.csv")}; FULL, R200 = LC[("full", 1470)], LC[("random", 200)]; T_full = float(FULL["tmmc_train_core_hours"]); T_200 = float(R200["tmmc_train_core_hours"])
-NTR = int(FULL["n_train"]); print("c_TMMC %.2f c_in %.3f GCMC8 %.2f C_train %.0f C_train(200) %.0f, training MOFs %d" % (c_tm, c_in, g8, T_full, T_200, NTR))
+NTR = int(FULL["n_train"]); print("c_TMMC %.2f c_in %.3f GCMC8 (3T) %.2f C_train %.0f C_train(200) %.0f, training MOFs %d" % (c_tm, c_in, g3T, T_full, T_200, NTR))
 tint = lambda c, f: tuple(1 - f + f * v for v in matplotlib.colors.to_rgb(c))
 ROUTES = [  # label, cost(N), color, line style, fill of the bar, drawn as a line in panel a
     ("TMMC, all MOFs", lambda N: N * (c_tm + c_in), fs.INK, "-", fs.INK, True),
-    ("GCMC, 8 pressures, 3 temperatures", lambda N: 3 * g8 * N, fs.ORANGE, "-", fs.ORANGE, True),
-    ("GCMC, 8 pressures, 1 temperature", lambda N: g8 * N, fs.ORANGE, fs.DASH, tint(fs.ORANGE, 0.45), False),
+    ("GCMC, 8 pressures, 3 temperatures", lambda N: g3T * N, fs.ORANGE, "-", fs.ORANGE, True),
+    ("GCMC, 8 pressures, 298 K", lambda N: g1T * N, fs.ORANGE, fs.DASH, tint(fs.ORANGE, 0.45), False),
     (f"$K(x)$, {NTR:,} training MOFs", lambda N: T_full + N * c_in, fs.BLUE, "-", fs.BLUE, True),
     ("$K(x)$, 200 training MOFs", lambda N: T_200 + N * c_in, fs.BLUE, fs.DASH, tint(fs.BLUE, 0.55), True),
     ("$K(x)$, inputs only", lambda N: N * c_in, fs.BLUE, fs.DOT, tint(fs.BLUE, 0.25), False),

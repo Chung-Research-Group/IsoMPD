@@ -235,7 +235,7 @@ put("lc2.sentence", rf"With the capacity $c\,\Nsat$ and one constant $c$ for eac
 # truncation at N_max (../truncation.py) and errors of the MPDs themselves (../mpd_error.py)
 TR = {(r["gas"], float(r["T"]), float(r["P_bar"])): r for r in read("c_truncation.csv")}
 trp = lambda T, P, key, nd=0: t3(lambda g: TR[(g, T, P)][key], nd)
-put("tr.p01", trp(278.0, 100.0, "frac_plast_gt_0p01")); put("tr.p01b", trp(298.0, 100.0, "frac_plast_gt_0p01")); put("tr.g1", trp(278.0, 100.0, "frac_loss_gt_1pct")); put("tr.g1b", trp(298.0, 100.0, "frac_loss_gt_1pct"))
+put("tr.p01", trp(278.0, 100.0, "frac_plast_gt_0p01", 1)); put("tr.p01b", trp(298.0, 100.0, "frac_plast_gt_0p01", 1)); assert V["tr.p01b"].replace("\\%", "%").startswith("4.5"), ("version 130: Scope and Limitations of the main text gives 4.5%, 9.1%, and 13.4%", V["tr.p01b"]); put("tr.g1", trp(278.0, 100.0, "frac_loss_gt_1pct")); put("tr.g1b", trp(298.0, 100.0, "frac_loss_gt_1pct"))
 put("tr.g5", trp(278.0, 100.0, "frac_loss_gt_5pct", 1)); put("tr.p90", trp(278.0, 100.0, "loss_p90_pct", 2))
 assert all(float(TR[(g, T, 10.0)]["frac_plast_gt_0p01"]) < 1.0 for g in GASES for T in (278.0, 298.0, 318.0))
 ME = {(r["gas"], r["route"]): r for r in read("c_mpd_error.csv")}
@@ -465,6 +465,23 @@ for t in ("P", "Pb"):
 e_ = lambda t, k, q: V[f"wf.{t}.{RKEY[k]}.{q}.err"]; r_ = lambda t, k, q: V[f"wf.{t}.{RKEY[k]}.{q}.rho"]
 assert [e_("Pb", "kn3", q) for q in QS] == ["10", "13", "3", "2", "5", "3"] and [e_("Pb", "langmuir", q) for q in QS] == ["24", "23", "4", "3", "4", "3"] and [e_("Pb", "kn3_geow", q) for q in QS] == ["11", "21", "3", "2", "4", "2"] and [e_("Pb", "kn3x", q) for q in QS] == ["8", "12", "2", "1", "3", "2"], "main text and Figure 4: errors of the fitted models"
 assert min(float(r_("Pb", "kn3", q)) for q in SEL) == 0.96 and max(float(r_("Pb", "kn3", q)) for q in SEL) == 1.00 and sorted(int(e_("P", "kn3", q)) for q in SEL) == [16, 17, 20, 21] and (V["wf.P.fitwcp"], V["wf.Pb.fitwcp"]) == ("7", "12"), "main text: selectivities and weighting"
+# version 133: competitive selectivities at 5 and 10 bar from the fitted models (../ext_fit_hp.py) and the fitted model against IAST on the isotherms of the same
+# reference MPD (../iast_hp.py); statements of the main text (Results, Process-Relevant Quantities) and of S9
+HPM = {(r["set"], r["quantity"]): r for r in read("c_extfitwf_hp_metrics.csv")}; IAM = {(r["set"], r["quantity"]): r for r in read("c_iast_hp_metrics.csv")}; HQ = ("s_n2_5", "s_n2_10", "s_ch4_5", "s_ch4_10")
+for k_ in ("langmuir", "kn3_geow", "kn3", "kn3x"):
+    assert all(abs(float(HPM[(k_, q)]["median_abs_rel_err_pct"]) - float(EFW["Pb"][(k_, q)]["median_abs_rel_err_pct"])) < 1e-9 for q in SEL), f"ext_fit_hp.py: selectivities at 0.1 and 1 bar of {k_} differ from the fits"
+    eh = [float(HPM[(k_, q)]["median_abs_rel_err_pct"]) for q in HQ]; rh_ = [float(HPM[(k_, q)]["spearman"]) for q in HQ]; assert max(eh) == eh[-1], f"S9: largest error at CO2/CH4 10 bar ({k_})"
+    for q in HQ: put(f"hp.{RKEY[k_]}.{q}.err", F(HPM[(k_, q)]["median_abs_rel_err_pct"], 0))
+    put(f"hp.{RKEY[k_]}.min", F(min(eh), 0)); put(f"hp.{RKEY[k_]}.max", F(max(eh), 0)); put(f"hp.{RKEY[k_]}.rhomin", F(min(rh_), 2)); put(f"hp.{RKEY[k_]}.rhomax", F(max(rh_), 2))
+FB = {r["mof"]: r for r in read("c_extfitwf_hp_by_mof.csv") if r["set"] == "reference"}; IB = {r["mof"]: r for r in read("c_iast_hp_by_mof.csv") if r["set"] == "reference"}
+for q in SEL + HQ:
+    put(f"iast.{q}", F(IAM[("reference", q)]["fit_ref_vs_iast_ref_pct"], 0)); put(f"iast.{q}.trunc", IAM[("reference", q)]["n_truncated_ref"])
+    kp = [m for m in IB if float(IB[m][q + "_plast"]) <= 0.01]; put(f"iast.{q}.keep", F(100 * np.median([abs(float(FB[m][q]) / float(IB[m][q]) - 1) for m in kp]), 0))
+assert (V["hp.ext.min"], V["hp.ext.max"], V["hp.ext.rhomin"], V["hp.ext.rhomax"], V["hp.kn3.min"], V["hp.kn3.max"], V["hp.langmuir.min"], V["hp.langmuir.max"], V["hp.geow.min"], V["hp.geow.max"]) == \
+    ("4", "6", "0.96", "0.98", "4", "12", "5", "7", "4", "12"), "main text: selectivities at 5 and 10 bar"
+assert (V["hp.kn3.s_ch4_5.err"], V["hp.kn3.s_ch4_10.err"], V["hp.langmuir.s_ch4_5.err"], V["hp.langmuir.s_ch4_10.err"]) == ("9", "12", "6", "7"), "main text: K(x) model against the Langmuir model for CO2/CH4 at 5 and 10 bar"
+assert (V["iast.s_n2_5"], V["iast.s_n2_10"], V["iast.s_ch4_5"], V["iast.s_ch4_10"]) == ("13", "13", "18", "19") and max(int(V[f"hp.{k_}.max"]) for k_ in ("langmuir", "geow", "kn3", "ext")) < 13, \
+    "main text: fitted model against IAST on the same reference MPD, larger than the errors in Figure 5d"
 ntest = int(d["n_test_used"])
 for t in TAGS:
     for g in GASES: put(f"wf.{t}.dev.{g}", F(EFW[t][("reference", f"fit_dev_0.1_10bar_298K_{g}")]["median_abs_rel_err_pct"], 1))
@@ -541,8 +558,8 @@ assert [_s2(full[f"n_for_gain_{k}"]) for k in (5, 10, 20)] == ["8,000", "17,000"
 assert (F(r200["ratio_N13512"], 0), F(r200["ratio_N137953"], 0)) == ("34", "63"), "main text: cost ratios at the database sizes, 200 training MOFs (version 88)"
 r50 = LCD[("random", 50)]; assert [F(r50[f"kx_{g}"]) for g in GASES] == ["10.7", "7.8", "4.4"] and V["lc.spread"] == "1.0", "S9: 50 training MOFs, scatter of the subsets"
 assert all(float(LCD[("random", n)][f"kx_ext_{g}"]) < float(LCD[("random", n)][f"kx_{g}"]) for n in (400, 800, 1200) for g in GASES), "main text: extended model more accurate with 400 or more training MOFs"
-assert (rnd(full["breakeven_gcmc8_3T_lo"], 1000), rnd(full["breakeven_gcmc8_3T_hi"], 1000), rnd(r200["breakeven_gcmc8_3T_lo"], 100), rnd(r200["breakeven_gcmc8_3T_hi"], 100)) == ("14,000", "17,000", "1,900", "2,300"), "main text: break-even, three temperatures"
-assert (rnd(full["breakeven_gcmc8_1T_lo"], 1000), rnd(r200["breakeven_gcmc8_1T_lo"], 1000), rnd(r200["breakeven_gcmc8_1T_hi"], 1000)) == ("58,000", "8,000", "25,000") and 175000 < float(full["breakeven_gcmc8_1T_hi"]) < 185000, "main text: break-even, one temperature"
+assert (rnd(full["breakeven_gcmc8_3T_lo"], 100), rnd(full["breakeven_gcmc8_3T_hi"], 100), rnd(r200["breakeven_gcmc8_3T_lo"], 100), rnd(r200["breakeven_gcmc8_3T_hi"], 100)) == ("8,300", "9,200", "1,100", "1,300"), "main text (version 137, measured GCMC): break-even, three temperatures"
+assert (rnd(full["breakeven_gcmc8_1T_lo"], 1000), rnd(r200["breakeven_gcmc8_1T_lo"], 100)) == ("30,000", "4,100"), "version 137: break-even, 298 K (measured GCMC)"
 assert (F(MLT["kx"]["fit_core_seconds"], 0), F(MLT["kx"]["predict_core_seconds_per_mof"], 3)) == ("30", "0.004"), "main text: CPU time of the regression"
 assert float(LCD[("random", 50)]["kx_ext_CO2"]) - float(LCD[("random", 50)]["kx_CO2"]) > float(V["lc.spread"]) and all(abs(float(LCD[("random", n)]["kx_ext_CO2"]) - float(LCD[("random", n)]["kx_CO2"])) < float(V["lc.spread"]) for n in (100, 200)) and all(float(LCD[("random", n)]["kx_ext_CO2"]) < float(LCD[("random", n)]["kx_CO2"]) - 0.6 for n in (400, 800, 1200)), "main text and S9 (version 89): for CO2, the K(x) model is more accurate with 50 training MOFs, the two models agree within the scatter with 100 and 200, and the extended model is more accurate from 400"
 assert all(float(LCD[("farthest point", n)]["kx_CO2"]) > float(LCD[("random", n)]["kx_CO2"]) for n in (50, 100, 200, 400)) and float(LCD[("farthest point", 800)]["kx_CO2"]) < float(LCD[("random", 800)]["kx_CO2"]) and round(max(abs(float(LCD[("farthest point", n)]["kx_N2"]) - float(LCD[("random", n)]["kx_N2"])) for n in (50, 100, 200, 400, 800, 1200)), 1) == 0.7, "S9: farthest-point sampling, CO2 (up to 400 training MOFs) and N2"
@@ -569,11 +586,11 @@ assert (F(DM[("CO2", "kx_ext")]["median_q1"]), F(DM[("CO2", "kx_ext")]["median_q
 assert (V["dm.better.q1.min"], V["dm.better.q1.max"], V["dm.better.q4.min"], V["dm.better.q4.max"]) == ("66", "68", "55", "63"), "S5: fraction of MOFs for which the extended model is more accurate"
 assert (V["cn.tm1"], V["cn.tm4"], V["cn.in1"], V["cn.in4"]) == ("50", "578", "1.9", "6.1"), "cost against the saturation loading (version 88: short insertions)"
 # main text: costs for the sizes of the ToBaCCo and hMOF databases (million core-hours)
-_ct, _ci = cost["TMMC, every fourth macrostate (reference MPDs)"], cost["Widom (10,000 cycles) + saturation GCMC"]; _g8 = cost["GCMC, 22 pressures, one temperature"] * 8 / 22; _tr = float(full["tmmc_train_core_hours"]); _t2 = float(r200["tmmc_train_core_hours"])
-dbc = lambda N: dict(tmmc=N * (_ct + _ci) / 1e6, g3=3 * _g8 * N / 1e6, g1=_g8 * N / 1e6, kfull=(_tr + N * _ci) / 1e6, k200=(_t2 + N * _ci) / 1e6, kin=N * _ci / 1e6)
+_ct, _ci = cost["TMMC, every fourth macrostate (reference MPDs)"], cost["Widom (10,000 cycles) + saturation GCMC"]; GS = read("c_gcmc20_summary.csv")[0]; _g3T, _g1T = float(GS["gcmc_3T_mean"]), float(GS["gcmc_298_mean"]); _tr = float(full["tmmc_train_core_hours"]); _t2 = float(r200["tmmc_train_core_hours"])
+dbc = lambda N: dict(tmmc=N * (_ct + _ci) / 1e6, g3=_g3T * N / 1e6, g1=_g1T * N / 1e6, kfull=(_tr + N * _ci) / 1e6, k200=(_t2 + N * _ci) / 1e6, kin=N * _ci / 1e6)
 tb, hm = dbc(13512), dbc(137953)
-assert (F(tb["tmmc"]), F(tb["kfull"], 2), F(tb["g3"], 2), F(tb["k200"], 2), F(tb["kin"], 2), F(tb["tmmc"] / tb["kfull"])) == ("3.6", "0.45", "0.43", "0.11", "0.05", "8.0"), ("SI: ToBaCCo (version 88)", tb)
-assert (F(hm["tmmc"], 0), F(hm["g3"]), F(hm["kfull"]), F(hm["tmmc"] / hm["kfull"], 0), F(hm["g3"] / hm["kfull"]), F(hm["g1"]), F(hm["k200"])) == ("37", "4.4", "0.9", "40", "4.8", "1.5", "0.6"), ("SI: hMOF (version 88)", hm)
+assert (F(tb["tmmc"]), F(tb["kfull"], 2), F(tb["g3"], 2), F(tb["k200"], 2), F(tb["kin"], 2), F(tb["tmmc"] / tb["kfull"])) == ("3.6", "0.45", "0.70", "0.11", "0.05", "8.0"), ("SI: ToBaCCo (version 137, measured GCMC)", tb)
+assert (F(hm["tmmc"], 0), F(hm["g3"]), F(hm["kfull"]), F(hm["tmmc"] / hm["kfull"], 0), F(hm["g3"] / hm["kfull"]), F(hm["g1"]), F(hm["k200"])) == ("37", "7.1", "0.9", "40", "7.7", "2.3", "0.6"), ("SI: hMOF (version 137, measured GCMC)", hm)
 
 # ------------------------------------------------------------ numbers.tex, si.tex, checks
 # statements of the main text of version 37 (inputs per mass; no emulated results)
@@ -594,7 +611,18 @@ assert (_rg("geow")[0], _rg("geow")[-1]) == (0.87, 0.98) and sorted(float(V[f"pm
 assert (V["wf.P.henry.min"], V["wf.P.henry.max"], V["wf.Pb.henry.min"], V["wf.Pb.henry.max"]) == ("9.4", "13.7", "0.9", "1.3") and sorted(V[f"wf.Pb.dH.{g}"] for g in GASES)[::2] == ["0.03", "0.11"] and sorted(V[f"wf.P.dH.{g}"] for g in GASES)[::2] == ["0.27", "0.33"], "main text: Henry coefficients and heats of the fitted models"
 assert (V["wf.Pb.kn3.wc.err"], V["wf.Pb.kn3.wc_psa.err"], V["wf.Pb.geow.wc.err"], V["wf.Pb.geow.wc_psa.err"]) == ("10", "13", "11", "21"), "main text: working capacities of the fitted models (version 121: weighted pressure factors)"
 _ci, _cw, _c22 = cost["Widom (10,000 cycles) + saturation GCMC"], cost["Widom (10,000 cycles), N_sat from geometry"], cost["GCMC, 22 pressures, one temperature"]
-assert V["gn.mean"] == "2.0" and 8.3 < 3 * (_c22 * 8 / 22) / _ci < 8.4 and F(_c22, 0) == "29" and F(_c22 * 8 / 22) == "10.6" and (F(_ci), F(_cw)) == ("3.8", "0.5"), "main text: cost relative to GCMC"
+assert V["gn.mean"] == "2.0" and F(_c22, 0) == "29" and F(_c22 * 8 / 22) == "10.6" and (F(_ci), F(_cw)) == ("3.8", "0.5"), "S10: estimate from the benchmark structures"
+# version 137: GCMC at eight pressures and three temperatures, measured for the 20 test MOFs (../gcmc20_cost.py); statements of the abstract, Results, Conclusions, S3.1, and S10
+GS = read("c_gcmc20_summary.csv")[0]; _G = {k: float(v) for k, v in GS.items()}
+for k, v in (("g20.sum", f"{_G['gcmc_3T_sum']:,.1f}"), ("g20.mean", F(_G["gcmc_3T_mean"], 1)), ("g20.median", F(_G["gcmc_3T_median"], 1)), ("g20.in", F(_G["inputs_mean"], 2)), ("g20.pct", F(_G["pct_inputs_of_gcmc"], 1)),
+             ("g20.ratio", F(_G["ratio_gcmc_inputs"], 0)), ("g20.298", F(_G["gcmc_298_mean"], 1)), ("g20.s250", F(100 * _G["share_250"], 1)), ("g20.s298", F(100 * _G["share_298"], 1)), ("g20.s350", F(100 * _G["share_350"], 1)),
+             ("g20.r3", F(_G["ratio_3T_298"], 1)), ("g20.tmmc30", F(_G["tmmc30_mean"], 0)), ("g20.fast", F(100 * _G["sat_fast_share"], 0)),
+             ("g20.normlo", F(_G["pct_norm_lo"], 1)), ("g20.normhi", F(_G["pct_norm_hi"], 1))): put(k, v)
+assert (V["g20.fast"], V["g20.normlo"], V["g20.normhi"]) == ("57", "7.9", "8.2"), "S10: GCMC of the 20 test MOFs on the slower group, inputs on its scale"
+assert (V["g20.sum"], V["g20.mean"], V["g20.median"], V["g20.in"], V["g20.pct"], V["g20.ratio"]) == ("1,032.3", "51.6", "41.3", "3.69", "7.2", "14") and F(_G["gcmc_3T_mean"] / _ci, 0) == "14", "abstract and Results: measured GCMC route (version 137)"
+assert (F(_G["gcmc298_plus_widom"], 0), F(_G["ratio_1T_inputs"], 1), V["g20.tmmc30"], F(_G["gcmc_3T_mean"], 0)) == ("17", "4.7", "36", "52") and 3.0 <= _G["ratio_3T_298"] <= 4.8, "Results and S10: GCMC at 298 K with the heat of adsorption, TMMC with 30,000 cycles, three temperatures against 298 K"
+assert (F(_G["gcmc_3T_mean"] * 1e6 / 1e6, 0), F(100 * (_ci * 1e6 + _tr) / (_G["gcmc_3T_mean"] * 1e6), 0), F(100 * _ci / _G["gcmc_3T_mean"], 0)) == ("52", "8", "7"), "Results and Conclusions: one million structures, share of GCMC"
+assert (F(_G["gcmc_3T_mean"] - _ci, 0), rnd(full["breakeven_gcmc8_3T_lo"], 100), rnd(r200["breakeven_gcmc8_3T_lo"], 100)) == ("48", "8,300", "1,100"), "S10: savings per MOF and break-even"
 _ex = open("/home/claude/paper/figures_v14/fig_route_example.txt").read().strip(); _bm = {(r["gas"], r["mof"], r["route"]): r for r in read("c_metrics_by_mof.csv") if r["mof"] == _ex}
 assert (F(_bm[("CO2", _ex, "kn3")]["rmsre"]), F(_bm[("CO2", _ex, "langmuir")]["rmsre"])) == ("7.4", "17.6"), "main text: example MOF of Figure 1"
 # statements of the text that depend on the data

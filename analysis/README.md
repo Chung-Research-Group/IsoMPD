@@ -25,8 +25,9 @@ pipeline/            evaluation chain of the article (the workspace folder /home
   *.py, *.sh         predictions and errors of all models (metrics_c.py, routes.py, load_c.py), temperature range and
                      second-order form (temp_range.py, var_model.py, truncation.py), inputs and ablations (ext_ablation.py,
                      usat_kx.py, k0_rule.py), descriptor baselines (descriptor_pilot*.py), learning curve and computational
-                     cost (learning_curve.py, learning_cost.py, cost_c.py), isotherm-model fits (ext_fit*.py,
-                     fit_isotherm_error.py), Table 1 (make_tables.py), run order (run_v48.sh, run_v48b.sh, run_rest.sh)
+                     cost (learning_curve.py, learning_cost.py, cost_c.py; measured GCMC cost of the 20 test MOFs,
+                     gcmc20_cost.py), isotherm-model fits (ext_fit*.py, fit_isotherm_error.py; selectivities at 5 and
+                     10 bar and IAST, ext_fit_hp.py and iast_hp.py), Table 1 (make_tables.py), run order (run_v48.sh, run_v48b.sh, run_rest.sh)
   ext_cv/            five-fold cross-validation over clusters of related structures, with per-structure errors
   retrain/           retraining with inputs from Widom insertions of 10,000 cycles
   wf/                isotherm-model fits with the procedure of the process simulations of the group

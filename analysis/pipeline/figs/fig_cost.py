@@ -8,14 +8,14 @@ setup(); plt.rcParams.update({"axes.grid": False}); KG = 8
 C = {}
 for line in open(TAB / "c_cost.csv"):
     if line.startswith('"'): name, rest = line[1:].split('",', 1); C[name] = float(rest.split(",")[0])
-tmmc = C["TMMC, every fourth macrostate (reference MPDs)"]; c22 = C["GCMC, 22 pressures, one temperature"]; c8 = c22 * KG / 22
+tmmc = C["TMMC, every fourth macrostate (reference MPDs)"]; c22 = C["GCMC, 22 pressures, one temperature"]; GS = read("c_gcmc20_summary.csv")[0]; c8, c8_3T = float(GS["gcmc_298_mean"]), float(GS["gcmc_3T_mean"])   # version 137: GCMC at 8 pressures measured for the 20 test MOFs
 w100 = C["Widom (100,000 cycles), N_sat from geometry"]; w10 = C["Widom (10,000 cycles), N_sat from geometry"]; sat = C["Widom (100,000 cycles) + saturation GCMC"] - w100; c_in = w10 + sat   # version 88: inputs with Widom insertions of 10,000 cycles
 DARK, LIGHT = "#39424e", "#b9bec6"                     # neutral tones: the hues of the models (Figures 3 to 5) are not used for kinds of simulations
 # label, segments [(value, kind)], cost at three temperatures (or None), estimated?
 ROWS = [("head", "Simulation"),
         ("TMMC, every fourth macrostate", [(tmmc, "iso")], None, False),
         ("GCMC, 22 pressures", [(c22, "iso")], None, True),
-        ("GCMC, 8 pressures", [(c8, "iso")], 3 * c8, True),
+        ("GCMC, 8 pressures", [(c8, "iso")], c8_3T, False),
         ("head", "Predicted MPD"),
         ("$K(x)$ and extended $K(x)$ models", [(w10, "widom"), (sat, "sat")], None, False),
         ("Widom-only model", [(w10, "widom")], None, False)]

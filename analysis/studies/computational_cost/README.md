@@ -1,6 +1,6 @@
 # Computational cost
 
-CPU times of the delivered runs, the relative speed of the processor classes, the cost of the inputs with the short Widom insertions, and the cost ratios for larger databases.
+CPU times of the delivered runs, the relative speed of the processor classes, the cost of the inputs with the short Widom insertions, and the cost ratios for larger databases. The measured cost of GCMC for the 20 test MOFs is computed by `../../pipeline/gcmc20_cost.py` from `results/item10_gcmc_timing_by_mof.csv`. All 1,440 GCMC runs used the nodes SG01 to SG10 (`results/item13_node_hardware_complete.csv`).
 
 Used in: Main text: Computational Cost. SI: Computational Cost.
 
@@ -17,5 +17,7 @@ Used in: Main text: Computational Cost. SI: Computational Cost.
 | File | Former location |
 | --- | --- |
 | `results/cost_extra.csv` | `tables/v59/cost_extra.csv` |
+| `results/item10_gcmc_timing_by_mof.csv` | `/home/claude/thong_1201/item10_gcmc_timing_by_mof.csv` (delivered on 1 Dec 2026): CPU time of GCMC at eight pressures and three temperatures and of the inputs, for each of the 20 test MOFs |
+| `results/item13_node_hardware_complete.csv` | `/home/claude/thong_1201/item13_node_hardware_complete.csv` (delivered on 1 Dec 2026): processors of the 16 nodes |
 
 The scripts read and write absolute paths of the workspace in which they ran (see `../../README.md`).
