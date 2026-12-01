@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/logo/isompd_logo_dark.svg">
-    <img src="docs/logo/isompd_logo.svg" alt="IsoMPD" width="520">
+    <img src="docs/logo/isompd_logo.svg" alt="IsoMPD" width="420">
   </picture>
 </p>
 

@@ -1,10 +1,10 @@
 """Draw the IsoMPD logo as SVG files (text converted to outlines).
 
-usage: python docs/logo/make_logo.py [--font-bold FILE] [--font-regular FILE]
+usage: python docs/logo/make_logo.py [--font-bold FILE]
 
 The mark shows a macrostate probability distribution (bars over the number of adsorbed molecules N)
 and the isotherm that follows from it (curve). Needs matplotlib for the glyph outlines; the default
-fonts are Inter Display Bold and Inter Medium (SIL Open Font License).
+font is Inter Display Bold (SIL Open Font License).
 """
 from __future__ import annotations
 
@@ -50,37 +50,33 @@ def mark(x0, y0, size, dark_background=False):
     fill = NAVY if not dark_background else "#0E2A47"
     stroke = "" if not dark_background else f' stroke="{LIGHT_BLUE}" stroke-opacity="0.35" stroke-width="{1.2 * s:.2f}"'
     out.append(f'<rect x="{x0:.2f}" y="{y0:.2f}" width="{size:.2f}" height="{size:.2f}" rx="{26 * s:.2f}" fill="{fill}"{stroke}/>')
-    # bars: Pi(N) of a binomial-like distribution
-    h = np.array([0.20, 0.42, 0.70, 0.92, 1.0, 0.84, 0.56, 0.28])
-    n, w, gap, base, top = len(h), 7.0, 3.4, 98.0, 47.0
-    left = 65.0 - (n * w + (n - 1) * gap) / 2.0
+    # bars: Pi(N) of a skewed distribution over the number of adsorbed molecules N, the most probable macrostate lightest
+    h = np.array([0.24, 0.58, 0.92, 1.0, 0.70, 0.34])
+    w, gap, base, top, left = 8.6, 3.6, 98.0, 50.0, 36.0
     for i, hi in enumerate(h):
         x, y = P(left + i * (w + gap), base - hi * (base - top))
         shade = PALE if i == int(np.argmax(h)) else LIGHT_BLUE
-        out.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{w * s:.2f}" height="{hi * (base - top) * s:.2f}" rx="{2.2 * s:.2f}" fill="{shade}"/>')
-    # isotherm: a saturating curve from the lower left to the upper right, drawn over the bars
-    t = np.linspace(0.0, 1.0, 60)
+        out.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{w * s:.2f}" height="{hi * (base - top) * s:.2f}" rx="{2.8 * s:.2f}" fill="{shade}"/>')
+    # isotherm: a saturating curve from the lower left to the upper right, above the bars
+    t = np.linspace(0.0, 1.0, 80)
     q = 6.0 * t / (1.0 + 5.0 * t)                       # reaches 1 at t = 1
-    pts = [P(15.0 + 89.0 * ti, 98.0 - 77.0 * qi) for ti, qi in zip(t, q)]
+    pts = [P(20.0 + 78.0 * ti, 98.0 - 72.0 * qi) for ti, qi in zip(t, q)]
     d = "M" + " L".join(f"{x:.2f} {y:.2f}" for x, y in pts)
-    out.append(f'<path d="{d}" fill="none" stroke="{fill}" stroke-width="{10.5 * s:.2f}" stroke-linecap="round" stroke-linejoin="round"/>')
-    out.append(f'<path d="{d}" fill="none" stroke="{ORANGE}" stroke-width="{5.2 * s:.2f}" stroke-linecap="round" stroke-linejoin="round"/>')
+    out.append(f'<path d="{d}" fill="none" stroke="{ORANGE}" stroke-width="{6.2 * s:.2f}" stroke-linecap="round" stroke-linejoin="round"/>')
     cx, cy = pts[-1]
-    out.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{6.3 * s:.2f}" fill="{ORANGE}" stroke="{fill}" stroke-width="{2.6 * s:.2f}"/>')
+    out.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{6.6 * s:.2f}" fill="{ORANGE}" stroke="{fill}" stroke-width="{2.6 * s:.2f}"/>')
     return out
 
 
-def lockup(bold, regular, dark):
+def lockup(bold, dark):
     size = 120.0
     iso, w_iso = text_path("Iso", 86, bold)
     mpd, w_mpd = text_path("MPD", 86, bold)
-    x_text = size + 30.0
-    tag, w_tag = text_path("isotherms from predicted macrostate probability distributions", 15.2, regular)
-    width = x_text + max(w_iso + w_mpd + 2.0, w_tag + 3.0) + 10.0
-    ink, accent, sub = (NAVY, BLUE, SLATE) if not dark else (WHITE, LIGHT_BLUE, "#C5CED8")
+    x_text = size + 28.0
+    width = x_text + w_iso + w_mpd + 14.0
+    ink, accent = (NAVY, BLUE) if not dark else (WHITE, LIGHT_BLUE)
     body = mark(0.0, 0.0, size, dark)
-    body.append(f'<g transform="translate({x_text:.2f} 84)"><path d="{iso}" fill="{ink}"/><path d="{mpd}" transform="translate({w_iso + 2.0:.2f} 0)" fill="{accent}"/></g>')
-    body.append(f'<path d="{tag}" transform="translate({x_text + 3.0:.2f} 113)" fill="{sub}"/>')
+    body.append(f'<g transform="translate({x_text:.2f} 90)"><path d="{iso}" fill="{ink}"/><path d="{mpd}" transform="translate({w_iso + 3.0:.2f} 0)" fill="{accent}"/></g>')
     return svg(width, size, body, "IsoMPD")
 
 
@@ -92,10 +88,9 @@ def svg(width, height, body, title):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--font-bold", default="/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf")
-    ap.add_argument("--font-regular", default="/usr/share/fonts/opentype/inter/Inter-Medium.otf")
     a = ap.parse_args()
-    (HERE / "isompd_logo.svg").write_text(lockup(a.font_bold, a.font_regular, dark=False))
-    (HERE / "isompd_logo_dark.svg").write_text(lockup(a.font_bold, a.font_regular, dark=True))
+    (HERE / "isompd_logo.svg").write_text(lockup(a.font_bold, dark=False))
+    (HERE / "isompd_logo_dark.svg").write_text(lockup(a.font_bold, dark=True))
     (HERE / "isompd_icon.svg").write_text(svg(120, 120, mark(0.0, 0.0, 120.0), "IsoMPD"))
 
 
