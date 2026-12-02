@@ -3,7 +3,7 @@
 Costs are those of the article: core-hours per MOF for CO2, CH4, and N2; GCMC at eight pressures and three temperatures
 measured for 20 test MOFs (51.6 core-hours per MOF); totals for databases as in Figure S7. The example MPD and isotherms are predictions of the
 kx-extended model for one test MOF of the article, compared with its TMMC isotherms in examples/benchmark.
-Run: python docs/figures/make_figures.py
+Run: python tools/make_figures.py
 """
 import warnings
 from pathlib import Path
@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
+matplotlib.rcParams["svg.hashsalt"] = "isompd"                         # fixed element IDs
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.lines import Line2D
@@ -19,8 +20,9 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch
 import isompd
 from isompd import cli
 
-HERE = Path(__file__).resolve().parent
-BENCH = HERE.parents[1] / "examples" / "benchmark"
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / "docs" / "assets"
+BENCH = ROOT / "examples" / "benchmark"
 EXAMPLE = "2011[V][bpq]3[ASR]1"                                   # test MOF with the median error of kx-extended for CO2
 
 FONT = "Liberation Sans" if any(f.name == "Liberation Sans" for f in font_manager.fontManager.ttflist) else "DejaVu Sans"
@@ -197,7 +199,7 @@ def speedup():
 
 
 def save(fig, name):
-    fig.savefig(HERE / f"{name}.svg", facecolor="white")
+    fig.savefig(ASSETS / f"{name}.svg", facecolor="white", metadata={"Date": None})   # no date, so that a rerun gives the same file
     plt.close(fig)
 
 

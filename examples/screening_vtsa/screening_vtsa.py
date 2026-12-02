@@ -2,7 +2,7 @@
 
 CO2 is adsorbed at 298 K and 1 bar and desorbed at 350 K and 0.1 bar. For the 201 test MOFs of the article the
 script predicts the CO2 MPD with the extended K(x) model, computes the working capacity of this cycle, and compares
-it with the working capacity from the reference (TMMC) MPDs. Run: python examples/screening_vtsa.py
+it with the working capacity from the reference (TMMC) MPDs. Run: python examples/screening_vtsa/screening_vtsa.py
 """
 import time
 import warnings
@@ -13,7 +13,7 @@ import numpy as np
 import isompd
 from isompd import cli
 
-HERE = Path(__file__).resolve().parent / "benchmark"
+HERE = Path(__file__).resolve().parents[1] / "benchmark"
 ADS, DES = (298.0, 1.0), (350.0, 0.1)          # (K, bar) of adsorption and desorption
 
 

@@ -33,7 +33,7 @@ plot = ["matplotlib"]
 isompd = "isompd.cli:main"
 
 [project.urls]
-Repository = "https://github.com/mtap-research/IsoMPD"
+Repository = "https://github.com/Chung-Research-Group/IsoMPD"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -23,7 +23,7 @@ def test_predict_command(capsys):
 def test_batch_command(tmp_path):
     out = tmp_path / "isotherms.csv"
     for model in ("kx", "kx-extended", "widom-only"):
-        cli.main(["batch", str(ROOT / "examples" / "example_inputs.csv"), "-o", str(out), "--model", model, "--gases", "CO2", "N2", "-T", "278", "318", "-P", "0.1", "1", "10"])
+        cli.main(["batch", str(ROOT / "examples" / "quickstart" / "example_inputs.csv"), "-o", str(out), "--model", model, "--gases", "CO2", "N2", "-T", "278", "318", "-P", "0.1", "1", "10"])
         with out.open() as fh:
             rows = list(csv.DictReader(fh))
         assert len(rows) == 6 * 2 * 2 * 3 and {r["model"] for r in rows} == {model}

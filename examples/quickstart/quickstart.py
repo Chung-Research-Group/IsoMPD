@@ -1,7 +1,7 @@
 """Quick start: the MPD and the isotherms of CO2 in one MOF from four numbers.
 
 The MOF is a test structure of the article (CoRE MOF 2024 identifier 2019[La][nan]3[ASR]4), which was
-not used for training. Run: python examples/quickstart.py
+not used for training. Run: python examples/quickstart/quickstart.py
 """
 import numpy as np
 

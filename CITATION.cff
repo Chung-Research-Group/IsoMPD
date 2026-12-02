@@ -11,7 +11,7 @@ authors:
     given-names: Muhammad
   - family-names: Chung
     given-names: Yongchul G.
-repository-code: "https://github.com/mtap-research/IsoMPD"
+repository-code: "https://github.com/Chung-Research-Group/IsoMPD"
 preferred-citation:
   type: unpublished
   title: "IsoMPD: Predicting Macrostate Probability Distributions of Gas Adsorption in Metal-Organic Frameworks"

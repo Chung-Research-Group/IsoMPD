@@ -98,7 +98,7 @@ def test_fit_of_predicted_mpds_and_command(tmp_path):
     assert m.n_sites == 2
     assert np.allclose(m.qs, [1.3024657, 3.9586541], rtol=1e-2)      # fit of the article with the weights also in step 2 (version 121)
     assert np.allclose(m.b_ref["CO2"] * 1e5, [869.2633, 25.3044], rtol=2e-2) and np.isclose(m.dH["CO2"] / 1e3, -45.03, atol=0.3)
-    cli.main(["fit", str(ROOT / "examples" / "example_inputs.csv"), "-o", str(tmp_path), "--gases", "CO2", "N2", "--format", "aspen", "json"])
+    cli.main(["fit", str(ROOT / "examples" / "quickstart" / "example_inputs.csv"), "-o", str(tmp_path), "--gases", "CO2", "N2", "--format", "aspen", "json"])
     with (tmp_path / "fit_summary.csv").open() as fh:
         summary = list(csv.DictReader(fh))
     assert len(summary) == 6 and all(r["n_sites"] in ("1", "2") for r in summary)

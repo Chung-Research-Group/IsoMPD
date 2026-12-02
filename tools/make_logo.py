@@ -1,6 +1,6 @@
 """Draw the IsoMPD logo as SVG files (text converted to outlines).
 
-usage: python docs/logo/make_logo.py [--font-bold FILE]
+usage: python tools/make_logo.py [--font-bold FILE]
 
 The mark shows a macrostate probability distribution (bars over the number of adsorbed molecules N)
 and the isotherm that follows from it (curve). Needs matplotlib for the glyph outlines; the default
@@ -16,7 +16,7 @@ from matplotlib.font_manager import FontProperties
 from matplotlib.path import Path as MPath
 from matplotlib.textpath import TextPath
 
-HERE = Path(__file__).resolve().parent
+ASSETS = Path(__file__).resolve().parents[1] / "docs" / "assets"
 NAVY, BLUE, ORANGE, SLATE = "#12355B", "#2C69A5", "#F08A24", "#3E4C5E"
 LIGHT_BLUE, PALE, WHITE = "#8FBFEA", "#DCEBFA", "#FFFFFF"
 
@@ -89,9 +89,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--font-bold", default="/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf")
     a = ap.parse_args()
-    (HERE / "isompd_logo.svg").write_text(lockup(a.font_bold, dark=False))
-    (HERE / "isompd_logo_dark.svg").write_text(lockup(a.font_bold, dark=True))
-    (HERE / "isompd_icon.svg").write_text(svg(120, 120, mark(0.0, 0.0, 120.0), "IsoMPD"))
+    (ASSETS / "isompd-logo.svg").write_text(lockup(a.font_bold, dark=False))
+    (ASSETS / "isompd-logo-dark.svg").write_text(lockup(a.font_bold, dark=True))
+    (ASSETS / "isompd-icon.svg").write_text(svg(120, 120, mark(0.0, 0.0, 120.0), "IsoMPD"))
 
 
 if __name__ == "__main__":
