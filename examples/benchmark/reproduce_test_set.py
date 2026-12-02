@@ -1,11 +1,13 @@
-"""Reproduce the test-set errors of the article from the packaged models.
+"""Reproduce the test-set errors of the article with the packaged models of the article.
 
 usage: python examples/benchmark/reproduce_test_set.py
 
-For the 201 test MOFs (165 clusters of related structures) the script predicts the MPDs with the three models and with
-the Langmuir model, reweights them to 250, 298, and 350 K, and compares the isotherms between 0.05 and
-100 bar with those of the reference (TMMC) MPDs. The error of a MOF is the root-mean-square relative
-error (RMSRE); the table gives the median over the clusters, as in the article.
+For the 201 test MOFs (165 clusters of related structures), the script predicts the MPDs with the three models
+(model set "article") and with the Langmuir model. It reweights the MPDs to 250, 298, and 350 K. It compares
+their isotherms between 0.05 and 100 bar with those of the reference (TMMC) MPDs. The error of a MOF is the
+root-mean-square relative error (RMSRE). The table gives the median over the clusters of the mean error of each
+cluster, as in the article. The exit status is 1 if a value at 298 K differs from Table 1 of the article by
+0.06 percentage points or more.
 """
 from __future__ import annotations
 

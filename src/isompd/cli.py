@@ -28,7 +28,7 @@ def _float(v):
 
 
 def read_inputs(path):
-    """Rows of a CSV file of inputs as a list of dicts (see docs/inputs.md for the columns)."""
+    """Rows of a CSV file of inputs as a list of dicts (see docs/guides/inputs.md for the columns)."""
     with open(path, newline="", encoding="utf-8-sig") as fh:
         rows = list(csv.DictReader(fh))
     if not rows:
@@ -191,7 +191,7 @@ def main(argv=None):
     p.set_defaults(func=_cmd_predict)
 
     p = sub.add_parser("batch", help="isotherms of many MOFs from a CSV file of inputs")
-    p.add_argument("input", help="CSV file; columns in docs/inputs.md")
+    p.add_argument("input", help="CSV file; columns in docs/guides/inputs.md")
     p.add_argument("-o", "--output", help="CSV file to write (default: standard output)")
     p.add_argument("--model", choices=models.MODELS, default="kx")
     p.add_argument("--gases", nargs="+", choices=core.GASES, default=list(core.GASES))
@@ -200,7 +200,7 @@ def main(argv=None):
     p.set_defaults(func=_cmd_batch)
 
     p = sub.add_parser("fit", help="extended Langmuir models for process simulators (Aspen Adsorption, gPROMS, MATLAB) from a CSV file of inputs")
-    p.add_argument("input", help="CSV file; columns in docs/inputs.md")
+    p.add_argument("input", help="CSV file; columns in docs/guides/inputs.md")
     p.add_argument("-o", "--outdir", default="isotherm_models", help="directory for the files (default: isotherm_models)")
     p.add_argument("--model", choices=models.MODELS, default="kx")
     p.add_argument("--gases", nargs="+", choices=core.GASES, default=["CO2", "N2", "CH4"], help="the first gas sets the sites and the saturation capacities")

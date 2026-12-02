@@ -1,32 +1,23 @@
-<p align="center">
+<h1>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/isompd_logo_dark.svg">
-    <img src="docs/logo/isompd_logo.svg" alt="IsoMPD" width="420">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/isompd-logo-dark.svg">
+    <img src="docs/assets/isompd-logo.svg" alt="IsoMPD" width="420">
   </picture>
-</p>
+</h1>
 
-IsoMPD predicts the macrostate probability distribution (MPD) of CO2, CH4, or N2 in a metal-organic framework (MOF). The MPD gives the adsorption isotherm at any pressure between 250 and 350 K. Transition-matrix Monte Carlo (TMMC) computes the MPD with one simulation per sampled macrostate. IsoMPD predicts it from two short simulations per gas.
+IsoMPD predicts the macrostate probability distribution (MPD) of CO2, CH4, or N2 in a rigid metal-organic framework (MOF). The MPD gives the adsorption isotherm at any pressure between 250 and 350 K. Transition-matrix Monte Carlo (TMMC) computes the MPD with one simulation per sampled macrostate. IsoMPD predicts the MPD from two short simulations per gas. These are a Widom insertion at 298 K and a grand canonical Monte Carlo (GCMC) simulation at 273 K and 100 bar. IsoMPD is for researchers who screen MOFs and need isotherms at more than one temperature.
 
-> **Status.** Version 0.5.0. The article that describes the models is in preparation. The numbers below are those of the article.
+## Install
 
-## What you compute
+IsoMPD needs Python 3.10 or later. Clone the repository and install the package:
 
-<p align="center"><img src="docs/figures/workflow.svg" alt="Inputs and outputs of IsoMPD" width="820"></p>
-
-For each gas, a Widom insertion at 298 K gives the Henry coefficient and the adsorption energy at infinite dilution. One GCMC simulation at 273 K and 100 bar gives the loading and the energy per molecule at saturation. The settings (force field, charges, cutoff) must be those of the training data: see [docs/inputs.md](docs/inputs.md), which also has RASPA templates and a reader for RASPA output files.
-
-## Computational cost
-
-<p align="center"><img src="docs/figures/speedup.svg" alt="Core-hours of TMMC, GCMC, and the inputs of IsoMPD" width="820"></p>
-
-The inputs need 3.8 core-hours per MOF for the three gases. TMMC needs 262 core-hours (approximately 70 times more). GCMC at eight pressures and three temperatures gives the isotherms of a non-isothermal process model. For 20 test MOFs, this GCMC needed 51.6 core-hours per MOF, approximately 14 times the 3.69 core-hours of their inputs. The figure script is [docs/figures/make_figures.py](docs/figures/make_figures.py).
-
-## Installation
-
-```bash
-pip install git+https://github.com/mtap-research/IsoMPD.git      # Python 3.10 or later
-pip install "isompd[fit] @ git+https://github.com/mtap-research/IsoMPD.git"   # with the isotherm-model fit (SciPy)
+```sh
+git clone https://github.com/Chung-Research-Group/IsoMPD.git
+cd IsoMPD
+python -m pip install ".[fit]"
 ```
+
+The option `fit` adds SciPy for the isotherm-model fit. The installation adds the command `isompd`.
 
 ## Quick start
 
@@ -43,83 +34,86 @@ mpd.uptake(298.0, [0.1, 1.0, 10.0])   # mol/kg: 2.768, 4.237, 5.295
 mpd.uptake(318.0, [0.1, 1.0, 10.0])   # mol/kg: 1.988, 3.737, 4.923
 ```
 
-For a table of MOFs (columns in [docs/inputs.md](docs/inputs.md)):
+[quickstart.py](examples/quickstart/quickstart.py) runs this example with more output. For a table of MOFs, run this command from the repository root:
 
-```bash
-isompd batch examples/example_inputs.csv --model kx -T 278 298 318 -P 0.1 1 10 -o isotherms.csv
+```sh
+isompd batch examples/quickstart/example_inputs.csv --model kx -T 278 298 318 -P 0.1 1 10 -o isotherms.csv
 ```
 
-The functions and the commands `predict`, `batch`, and `fit` use the models trained on all 2,064 MOFs. Add `model_set="article"` (Python) or `--model-set article` (command line) for the models of the article.
+[Inputs](docs/guides/inputs.md) gives the columns of the table. `isompd fit` fits a one- or two-site extended Langmuir model to the predicted isotherms. It writes the parameters for Aspen Adsorption, gPROMS, and MATLAB.
 
-## Example: screening for a vacuum-temperature swing
+## Inputs and cost
 
-[examples/screening_vtsa.py](examples/screening_vtsa.py) predicts the CO2 MPDs of the 201 test MOFs of the article with the models of the article, which were trained without these MOFs, and computes the working capacity of a cycle that adsorbs at 298 K and 1 bar and desorbs at 350 K and 0.1 bar. One MPD per MOF gives both temperatures. The script compares the result with the working capacity from the TMMC MPDs.
+<p align="center"><img src="docs/assets/workflow.svg" alt="Inputs and outputs of IsoMPD" width="820"></p>
+
+The Widom insertion gives the Henry coefficient and the adsorption energy at infinite dilution. The GCMC simulation gives the loading and the energy per molecule at saturation. The force field, charges, and cutoff must be those of the training data ([Inputs](docs/guides/inputs.md)).
+
+<p align="center"><img src="docs/assets/speedup.svg" alt="Core-hours of TMMC, GCMC, and the inputs of IsoMPD" width="820"></p>
+
+The inputs need 3.8 core-hours per MOF for the three gases. TMMC needs 262 core-hours, approximately 70 times more. For 20 test MOFs, GCMC for a non-isothermal process model (eight pressures, three temperatures) needed 51.6 core-hours per MOF. This is approximately 14 times the 3.69 core-hours of their inputs.
 
 ## Models
 
-Each model is trained for each gas on TMMC MPDs of MOFs of the CoRE MOF 2024 database. Two sets of trained models are distributed, with the same settings:
-
-- `model_set="full"` (default): trained on all 2,064 MOFs of the data set. Use these models for new MOFs.
-- `model_set="article"`: trained on the 1,470 training MOFs of the article. They give the test-set results of the article and are used by `examples/benchmark/reproduce_test_set.py` and the screening example.
+Each model is trained for each gas on TMMC MPDs of MOFs of the CoRE MOF 2024 database.
 
 | Model | Function | Inputs |
 | --- | --- | --- |
-| `kx-extended` | `isompd.predict_extended` | the four inputs of each of the three gases and five geometric descriptors |
-| `kx` | `isompd.predict` | the four inputs of one gas |
-| `widom-only` | `isompd.predict_widom_only` | Widom results of the three gases and five geometric descriptors (no GCMC) |
+| `kx-extended` | `isompd.predict_extended` | Four inputs of CO2, CH4, and N2 and five geometric descriptors |
+| `kx` | `isompd.predict` | Four inputs of one gas |
+| `widom-only` | `isompd.predict_widom_only` | Widom results of CO2, CH4, and N2 and five geometric descriptors (no GCMC) |
 | Langmuir model (for comparison) | `isompd.langmuir_mpd` | Henry coefficient and saturation loading |
 
-### Errors of the default models (`full`)
+The package contains two model sets with the same settings. The default set `full` is trained on all 2,064 MOFs. Use it for new MOFs. The set `article` is trained on the 1,470 training MOFs of the article and gives its test-set results. To use it, add `model_set="article"` in Python or `--model-set article` to a command.
 
-The default models were trained on all 2,064 MOFs, so no MOF of the data set can test them. The five-fold cross-validation over the clusters of related structures estimates their error for a new MOF. Median RMSRE of the isotherms between 0.05 and 100 bar against TMMC at 298 K, % (CO2 / CH4 / N2):
+Median root-mean-square relative error (RMSRE) of the isotherms between 0.05 and 100 bar in the article, % (CO2 / CH4 / N2):
 
-| Model | Cross-validation, 298 K |
-| --- | --- |
-| `kx-extended` | 6.4 / 4.8 / 2.3 |
-| `kx` | 8.1 / 5.7 / 2.6 |
-| `widom-only` | 11.2 / 8.9 / 4.8 |
-| Langmuir model | 20.0 / 12.0 / 6.6 |
+| Model | `full`, cross-validation, 298 K | `article`, 201 test MOFs, 298 K | `article`, 20 test MOFs against GCMC |
+| --- | --- | --- | --- |
+| `kx-extended` | 6.4 / 4.8 / 2.3 | 5.7 / 4.9 / 2.2 | 6.2 / 5.7 / 3.1 |
+| `kx` | 8.1 / 5.7 / 2.6 | 6.9 / 5.6 / 2.6 | 7.4 / 6.6 / 4.1 |
+| `widom-only` | 11.2 / 8.9 / 4.8 | 10.1 / 9.3 / 5.1 | 11.9 / 11.4 / 6.7 |
+| Langmuir model | 20.0 / 12.0 / 6.6 | 17.3 / 12.5 / 6.8 | 14.8 / 9.3 / 7.2 |
 
-### Errors of the models of the article (`article`)
+A five-fold cross-validation over the clusters of related structures estimates the error of the `full` models for a new MOF. The `article` models are compared with TMMC at 298 K and with GCMC at 250, 298, and 350 K (pooled). [reproduce_test_set.py](examples/benchmark/reproduce_test_set.py) reproduces the test-set values.
 
-Median RMSRE, % (CO2 / CH4 / N2), for the 201 test MOFs against TMMC at 298 K and for 20 test MOFs against GCMC at 250, 298, and 350 K (pooled). `examples/benchmark/reproduce_test_set.py` reproduces the test-set values.
-
-| Model | Test set, 298 K | Against GCMC, 20 test MOFs |
-| --- | --- | --- |
-| `kx-extended` | 5.7 / 4.9 / 2.2 | 6.2 / 5.7 / 3.1 |
-| `kx` | 6.9 / 5.6 / 2.6 | 7.4 / 6.6 / 4.1 |
-| `widom-only` | 10.1 / 9.3 / 5.1 | 11.9 / 11.4 / 6.7 |
-| Langmuir model | 17.3 / 12.5 / 6.8 | 14.8 / 9.3 / 7.2 |
-
-Do not evaluate the default models on the test MOFs or on the 20 GCMC MOFs: these MOFs were part of their training data. More errors are in [docs/model_card.md](docs/model_card.md).
+> [!WARNING]
+> Do not evaluate the `full` models on the test MOFs or on the 20 GCMC MOFs. These MOFs are part of their training data.
 
 ## Limits
 
 - Single components in rigid MOFs without open metal sites, with the generic force field of the training data.
-- 250 to 350 K, 0.05 to 100 bar. At low temperature and high pressure, check `mpd.edge_probability(T, P)`.
-- Each prediction reports its distance to the training MOFs in `mpd.info["distance"]` and warns beyond the 99th percentile.
-- For one selected MOF, GCMC followed by an isotherm fit is more accurate. IsoMPD is meant for screening.
+- 250 to 350 K and 0.05 to 100 bar. At low temperature and high pressure, check the probability of the largest macrostate with `mpd.edge_probability(T, P)`.
+- Each prediction gives its distance to the training MOFs in `mpd.info["distance"]`. IsoMPD warns when the distance is above the 99th percentile of the training MOFs.
+- For one selected MOF, GCMC with an isotherm fit is more accurate. Use IsoMPD for screening.
 
-## Process simulators
+## Documentation
 
-`isompd fit` fits a one- or two-site extended Langmuir model to the predicted isotherms and writes its parameters for Aspen Adsorption, gPROMS, and MATLAB. See [docs/process_simulators.md](docs/process_simulators.md).
+| Document | Content |
+| --- | --- |
+| [Documentation index](docs/README.md) | All documents |
+| [Model card](docs/model-card.md) | Training data, errors, limits, and cost of the models |
+| [Inputs](docs/guides/inputs.md) | The four inputs per gas, simulation settings, RASPA reader, and CSV columns |
+| [Process simulators](docs/guides/process-simulators.md) | Isotherm-model fit and export for Aspen Adsorption, gPROMS, and MATLAB |
+| [Examples](examples/README.md) | All examples and their commands |
 
 ## Repository
 
-| Folder | Contents |
-| --- | --- |
-| `src/isompd/` | package and the two sets of trained models, `full` and `article` (NumPy arrays, no pickle files) |
-| `examples/` | quick start, screening example, RASPA templates, test set of the article |
-| `docs/` | inputs, model card, process simulators, figures |
-| `training/` | script that trains the models (needs scikit-learn) |
-| `analysis/` | evaluation chain of the article (`pipeline/`) and one folder per study (`studies/`), with the tables behind the figures and tables of the article |
-| `tests/` | pytest |
+```text
+IsoMPD/
+├── src/isompd/    Package and the model sets full/ and article/ (NumPy .npz, no pickle)
+├── tests/         Tests (pytest)
+├── docs/          Documentation, logo, and figures
+├── examples/      Examples and RASPA templates
+├── tools/         Scripts that draw the logo and figures
+├── training/      Scripts that train the models (need scikit-learn)
+└── analysis/      Evaluation chain (pipeline/) and studies (studies/) of the article
+```
 
-The simulation data are on the branches `derived-data` (approximately 40 MB) and `delivered-data` (approximately 430 MB), which are not merged into `main`.
+The simulation data are on the branches `derived-data` (approximately 40 MB) and `delivered-data` (approximately 430 MB). These branches are not merged into `main`.
 
 ## Citation
 
-Thong Siah, Muhammad Hassan, and Yongchul G. Chung, "IsoMPD: Predicting Macrostate Probability Distributions of Gas Adsorption in Metal-Organic Frameworks", manuscript in preparation (2026). See `CITATION.cff`.
+Thong Siah, Muhammad Hassan, and Yongchul G. Chung, "IsoMPD: Predicting Macrostate Probability Distributions of Gas Adsorption in Metal-Organic Frameworks", manuscript in preparation (2026). See [CITATION.cff](CITATION.cff).
 
 ## License
 

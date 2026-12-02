@@ -3,7 +3,7 @@
 Costs are those of the article: core-hours per MOF for CO2, CH4, and N2; GCMC at eight pressures and three temperatures
 measured for 20 test MOFs (51.6 core-hours per MOF); totals for databases as in Figure S7. The example MPD and isotherms are predictions of the
 kx-extended model for one test MOF of the article, compared with its TMMC isotherms in examples/benchmark.
-Run: python docs/figures/make_figures.py
+Run: python tools/make_figures.py
 """
 import warnings
 from pathlib import Path
@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
+matplotlib.rcParams["svg.hashsalt"] = "isompd"                         # fixed element IDs
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.lines import Line2D
@@ -19,8 +20,9 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch
 import isompd
 from isompd import cli
 
-HERE = Path(__file__).resolve().parent
-BENCH = HERE.parents[1] / "examples" / "benchmark"
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / "docs" / "assets"
+BENCH = ROOT / "examples" / "benchmark"
 EXAMPLE = "2011[V][bpq]3[ASR]1"                                   # test MOF with the median error of kx-extended for CO2
 
 FONT = "Liberation Sans" if any(f.name == "Liberation Sans" for f in font_manager.fontManager.ttflist) else "DejaVu Sans"
@@ -98,7 +100,7 @@ def workflow():
     card(0.05, 0.08, 1.85, 0.80, "Geometric descriptors", ["pore diameters, surface area,", "void fraction, density"],
          "kx-extended and widom-only", ec=MUTED, ls=(0, (3, 2)))
     card(2.18, 0.99, 1.20, 1.71, "IsoMPD", ["gradient-boosted", "trees predict ln $K$", "and the energy at", "fractional loadings"],
-         "8 ms per MOF", ec=BLUE, tcolor=BLUE, tsize=9.5)
+         "0.004 core-seconds\nper MOF", ec=BLUE, tcolor=BLUE, tsize=9.5)
     bg.text(2.78, 0.68, "trained on TMMC MPDs\nof 2,064 MOFs\n(262 core-hours per MOF)", ha="center", va="top", color=MUTED,
             linespacing=1.4)
     arrow((2.78, 0.72), (2.78, 0.99), color=MUTED, ls=(0, (3, 2)))
@@ -165,12 +167,14 @@ def speedup():
     def bracket(x, y0, y1, text):
         a.plot([x / 1.25, x, x, x / 1.25], [y0, y0, y1, y1], color=INK, lw=0.6, zorder=4)
         a.text(x * 1.18, (y0 + y1) / 2, text, va="center", ha="left", color=BLUE_DARK, fontweight="bold")
-    bracket(1600, 0, -2, "69×")
+    bracket(1600, 0, -2, "70×")
     bracket(450, -1, -2, "14×")
     # (b) databases of MOFs (Figure S7 of the article)
     b = fig.add_axes([fx(4.55), fy(1.12), fx(2.38), fy(1.58)])
     db = [("ToBaCCo\n13,512", 13512, 3.594, 0.697, 0.051), ("hMOF\n137,953", 137953, 36.696, 7.120, 0.525),
           ("ARC-MOF\n280,000", 280000, 74.482, 14.452, 1.066)]
+    LAB = {3.594: "3.59", 0.697: "0.70", 0.051: "0.05", 36.696: "36.7", 7.120: "7.12", 0.525: "0.53",
+           74.482: "74.5", 14.452: "14.5", 1.066: "1.07"}                 # labels as printed in Figure S7 of the article
     w, B0 = 0.26, 1e-3
     for i, (_, n, t, g, k) in enumerate(db):
         wid = n * 0.512e-6
@@ -179,7 +183,7 @@ def speedup():
             for top, c in segs:
                 b.bar(x, top - bottom, bottom=bottom, width=w * 0.9, color=c, edgecolor="white", lw=0.6, zorder=3)
                 bottom = top
-            b.text(x, v * 1.25, f"{v:.2g}" if v < 10 else f"{v:.0f}", ha="center", va="bottom")
+            b.text(x, v * 1.25, LAB[v], ha="center", va="bottom")
     b.set_xticks(range(len(db))); b.set_xticklabels([d[0] for d in db], linespacing=1.25); b.tick_params(axis="x", length=0)
     b.set_yscale("log"); b.set_ylim(B0, 1000); plain_log(b, "y", [0.001, 0.01, 0.1, 1, 10, 100])
     b.set_ylabel("Million core-hours"); b.grid(axis="y", color=GRID, lw=0.5, zorder=0)
@@ -191,13 +195,13 @@ def speedup():
     boxed(fig.legend(handles, ["TMMC", "GCMC*", "IsoMPD inputs: Widom insertion", "IsoMPD inputs: saturation GCMC"],
                      loc="center", bbox_to_anchor=(0.5, fy(0.52)), ncol=4, columnspacing=1.4))
     fig.text(fx(0.05), fy(0.05), "*GCMC at 8 pressures and 3 temperatures, measured for 20 test MOFs. Totals in b as in the article;\n"
-             "TMMC totals include the input simulations, and training new models on 1,470 MOFs adds 0.40 million core-hours.",
+             "TMMC totals include the input simulations, and training new models on 1,470 MOFs adds 396,000 core-hours.",
              color=MUTED, va="bottom", linespacing=1.35)
     return fig
 
 
 def save(fig, name):
-    fig.savefig(HERE / f"{name}.svg", facecolor="white")
+    fig.savefig(ASSETS / f"{name}.svg", facecolor="white", metadata={"Date": None})   # no date, so that a rerun gives the same file
     plt.close(fig)
 
 

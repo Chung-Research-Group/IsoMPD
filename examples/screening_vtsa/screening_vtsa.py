@@ -1,8 +1,11 @@
-"""Example: rank MOFs for a vacuum-temperature swing that the isotherm at one temperature cannot describe.
+"""Rank MOFs for a vacuum-temperature swing. An isotherm at one temperature cannot describe this cycle.
 
-CO2 is adsorbed at 298 K and 1 bar and desorbed at 350 K and 0.1 bar. For the 201 test MOFs of the article the
-script predicts the CO2 MPD with the extended K(x) model, computes the working capacity of this cycle, and compares
-it with the working capacity from the reference (TMMC) MPDs. Run: python examples/screening_vtsa.py
+The cycle adsorbs CO2 at 298 K and 1 bar and desorbs it at 350 K and 0.1 bar. For the 201 test MOFs of the
+article, the script predicts the CO2 MPD with the extended K(x) model of the article (model set "article").
+It calculates the working capacity of the cycle and compares it with the working capacity from the reference
+(TMMC) MPDs. The inputs and the reference isotherms are the files in examples/benchmark.
+
+usage: python examples/screening_vtsa/screening_vtsa.py
 """
 import time
 import warnings
@@ -13,7 +16,7 @@ import numpy as np
 import isompd
 from isompd import cli
 
-HERE = Path(__file__).resolve().parent / "benchmark"
+HERE = Path(__file__).resolve().parents[1] / "benchmark"     # examples/benchmark: inputs and reference isotherms of the test MOFs
 ADS, DES = (298.0, 1.0), (350.0, 0.1)          # (K, bar) of adsorption and desorption
 
 
