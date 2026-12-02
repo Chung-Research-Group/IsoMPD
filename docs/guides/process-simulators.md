@@ -2,7 +2,7 @@
 
 A process simulator takes an isotherm model with parameters, not an MPD or an isotherm table. `isompd.fit` fits an extended Langmuir model to the isotherms of the predicted MPDs. `isompd.export` writes its parameters for Aspen Adsorption, gPROMS, and MATLAB.
 
-The exported files were not tested inside Aspen Adsorption or gPROMS. Each file states the equation of its parameters. Before use, compare this equation with the documentation of your simulator version.
+The dual-site parameters for Aspen Adsorption were tested in Aspen Adsorption V14 (see [Aspen Adsorption](#aspen-adsorption)). The single-site form for Aspen Adsorption and the gPROMS file were not tested. Each file states the equation of its parameters. Before use, compare this equation with the documentation of your simulator version.
 
 ## Fitted model
 
@@ -106,14 +106,17 @@ The command writes these files to the output folder. `export.write` writes the f
 
 The file `<name>_aspen.txt` has one row of isotherm parameters IP1, IP2, ... for each component. The units are the base units of Aspen Adsorption: loading in kmol/kg, partial pressure in bar, temperature in K. The file also gives the heat of adsorption in kJ/mol for the energy balance.
 
-A dual-site fit uses the form **Extended Dual-Site Langmuir 2**:
+A dual-site fit uses the form **Dual-Site Langmuir 2** of Aspen Adsorption V14, with eight parameters per component:
 
 ```
-w_i = IP1_i IP2_i exp(IP3_i/Ts) P_i / (1 + sum_k IP2_k exp(IP3_k/Ts) P_k)
-    + IP4_i IP5_i exp(IP6_i/Ts) P_i / (1 + sum_k IP5_k exp(IP6_k/Ts) P_k)
+w_i = q1 b1_i P_i / (1 + sum_k b1_k P_k) + q2 b2_i P_i / (1 + sum_k b2_k P_k)
+q1 = IP1,  q2 = IP5          (IP2 = IP6 = 0: the saturation capacities do not depend on temperature)
+b1_i = IP3_i exp(IP4_i/Ts),  b2_i = IP7_i exp(IP8_i/Ts)
 ```
 
-with IP1 = qs1/1000, IP2 = b0_1 in 1/bar, IP3 = -dH/R, IP4 = qs2/1000, IP5 = b0_2 in 1/bar, IP6 = -dH/R, where b0 = b_ref exp[dH/(R T_ref)].
+with IP1 = qs1/1000, IP3 = b0_1 in 1/bar, IP4 = -dH/R, IP5 = qs2/1000, IP7 = b0_2 in 1/bar, IP8 = -dH/R, where b0 = b_ref exp[dH/(R T_ref)].
+
+This form was tested in Aspen Adsorption V14 for one MOF of `examples/quickstart/example_inputs.csv`, `0000[Co][dia]3[ASR]1`, with the default `full` models and relative weighting. The equilibrium loadings of a 15/85 CO2/N2 mixture in Aspen Adsorption agreed with those of the fitted model at 278 K and 0.1 bar, 298 K and 1 bar, and 318 K and 5 bar. Breakthrough simulations of this mixture ran to completion at these states with an isothermal bed and at 298 K and 1 bar with an adiabatic bed.
 
 A single-site fit uses the form **Extended Langmuir 2**:
 
@@ -127,7 +130,7 @@ with IP1 = (qs/1000) b0 in kmol/(kg bar), IP2 = -dH/R, IP3 = b0 in 1/bar, IP4 = 
 2. Set the isotherm dependency to partial pressure.
 3. Enter the IP values of each component.
 
-The forms are those of the Aspen Adsim reference guide. The list of forms depends on the version. If your version has no dual-site form with temperature dependence, the dual-site model needs a user isotherm submodel. As an alternative, use `--sites 1` (or `n_sites=1`) to get a single-site model with the form Extended Langmuir 2. Then check its deviation in `fit_summary.csv`.
+The single-site form is that of the Aspen Adsim reference guide and was not tested. The list of forms depends on the version. If your version has no Dual-Site Langmuir 2 form, the dual-site model needs a user isotherm submodel. As an alternative, use `--sites 1` (or `n_sites=1`) to get a single-site model with the form Extended Langmuir 2. Then check its deviation in `fit_summary.csv`.
 
 ## gPROMS
 

@@ -51,10 +51,11 @@ def test_fit_keeps_a_single_site_model():
 def aspen_loading(a, gases, p_bar, T):
     """Loadings in kmol/kg from the IP parameters with the equations of the Aspen forms."""
     IP = a["IP"]
-    if a["form"] == "Extended Dual-Site Langmuir 2":
-        d1 = 1 + sum(IP[k][1] * np.exp(IP[k][2] / T) * p_bar[k] for k in gases)
-        d2 = 1 + sum(IP[k][4] * np.exp(IP[k][5] / T) * p_bar[k] for k in gases)
-        return {g: IP[g][0] * IP[g][1] * np.exp(IP[g][2] / T) * p_bar[g] / d1 + IP[g][3] * IP[g][4] * np.exp(IP[g][5] / T) * p_bar[g] / d2 for g in gases}
+    if a["form"] == "Dual-Site Langmuir 2":
+        assert all(IP[k][1] == 0.0 and IP[k][5] == 0.0 for k in gases)    # Dual-Site Langmuir 2: no temperature coefficient of the capacities
+        b1 = {k: IP[k][2] * np.exp(IP[k][3] / T) for k in gases}; b2 = {k: IP[k][6] * np.exp(IP[k][7] / T) for k in gases}
+        d1 = 1 + sum(b1[k] * p_bar[k] for k in gases); d2 = 1 + sum(b2[k] * p_bar[k] for k in gases)
+        return {g: IP[g][0] * b1[g] * p_bar[g] / d1 + IP[g][4] * b2[g] * p_bar[g] / d2 for g in gases}
     d = 1 + sum(IP[k][2] * np.exp(IP[k][3] / T) * p_bar[k] for k in gases)
     return {g: IP[g][0] * np.exp(IP[g][1] / T) * p_bar[g] / d for g in gases}
 
@@ -64,7 +65,7 @@ def test_aspen_parameters_give_the_same_loadings(sites):
     qs, b = ([3.0, 2.0], {"CO2": [2e-4, 3e-6], "N2": [4e-6, 2e-7]}) if sites == 2 else ([4.0, 0.0], {"CO2": [5e-5, 0.0], "N2": [2e-6, 0.0]})
     m = fit.ExtendedLangmuir(("CO2", "N2"), sites, np.array(qs), {g: np.array(v) for g, v in b.items()}, {"CO2": -30000.0, "N2": -14000.0}, 278.0)
     a = export.aspen_parameters(m)
-    assert a["form"] == ("Extended Dual-Site Langmuir 2" if sites == 2 else "Extended Langmuir 2")
+    assert a["form"] == ("Dual-Site Langmuir 2" if sites == 2 else "Extended Langmuir 2")
     for T in (278.0, 298.0, 340.0):
         p = {"CO2": 0.15, "N2": 0.85}
         w = aspen_loading(a, m.gases, p, T)
@@ -81,8 +82,8 @@ def test_files(tmp_path):
     paths = export.write(m, tmp_path, "2019[La][nan]3[ASR]4")
     assert [p.name for p in paths] == ["mof_2019_La_nan_3_ASR_4.json", "mof_2019_La_nan_3_ASR_4_aspen.txt", "mof_2019_La_nan_3_ASR_4_gproms.txt", "mof_2019_La_nan_3_ASR_4.m"]
     d = json.loads(paths[0].read_text())
-    assert d["n_sites"] == 2 and d["qs_mol_per_kg"] == [3.0, 2.0] and d["aspen_adsorption"]["form"] == "Extended Dual-Site Langmuir 2"
-    assert "Extended Dual-Site Langmuir 2" in paths[1].read_text() and "q_eq(i)" in paths[2].read_text() and "iso.q = @(p, T)" in paths[3].read_text()
+    assert d["n_sites"] == 2 and d["qs_mol_per_kg"] == [3.0, 2.0] and d["aspen_adsorption"]["form"] == "Dual-Site Langmuir 2"
+    assert "Dual-Site Langmuir 2" in paths[1].read_text() and "q_eq(i)" in paths[2].read_text() and "iso.q = @(p, T)" in paths[3].read_text()
     assert export.safe_name("UiO-66") == "UiO_66"
     with pytest.raises(ValueError):
         export.write(m, tmp_path, "x", ["excel"])

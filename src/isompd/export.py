@@ -7,9 +7,11 @@ aspen    isotherm parameters IP1, IP2, ... of Aspen Adsorption in its base units
 gproms   parameter values and the equilibrium equations in the gPROMS language
 matlab   a MATLAB script that defines a struct with the parameters and function handles
 
-The Aspen Adsorption isotherm forms are those of the Aspen Adsim reference guide. The files were not
-tested inside Aspen Adsorption or gPROMS: compare the stated equation with the documentation of your
-version before use. Each file states the equation that its numbers belong to.
+The dual-site parameters for Aspen Adsorption follow the form Dual-Site Langmuir 2 of Aspen Adsorption V14
+(eight parameters per component). For one MOF, these parameters were entered in Aspen Adsorption V14, and
+the mixture loadings agreed with those of the fitted model. The single-site form and the gPROMS file were
+not tested: compare the stated equation with the documentation of your version before use. Each file
+states the equation that its numbers belong to.
 """
 from __future__ import annotations
 
@@ -49,9 +51,9 @@ def aspen_parameters(model):
 
     Returns a dict with ``form`` (name of the isotherm form), ``columns``, and ``IP`` (gas -> list).
 
-    Two sites, "Extended Dual-Site Langmuir 2":
-        w_i = IP1_i IP2_i exp(IP3_i/Ts) P_i / (1 + sum_k IP2_k exp(IP3_k/Ts) P_k)
-            + IP4_i IP5_i exp(IP6_i/Ts) P_i / (1 + sum_k IP5_k exp(IP6_k/Ts) P_k)
+    Two sites, "Dual-Site Langmuir 2" of Aspen Adsorption V14 (eight parameters per component):
+        w_i = q1 b1_i P_i / (1 + sum_k b1_k P_k) + q2 b2_i P_i / (1 + sum_k b2_k P_k)
+        q1 = IP1 and q2 = IP5 (temperature coefficients IP2 = IP6 = 0), b1_i = IP3_i exp(IP4_i/Ts), b2_i = IP7_i exp(IP8_i/Ts)
     One site, "Extended Langmuir 2":
         w_i = IP1_i exp(IP2_i/Ts) P_i / (1 + sum_k IP3_k exp(IP4_k/Ts) P_k)
     """
@@ -61,14 +63,16 @@ def aspen_parameters(model):
         e = -model.dH[g] / R_GAS                    # K
         qs = model.qs / 1000.0                      # kmol/kg
         if model.n_sites == 2:
-            out[g] = [qs[0], b0[0], e, qs[1], b0[1], e]
+            out[g] = [qs[0], 0.0, b0[0], e, qs[1], 0.0, b0[1], e]
         else:
             out[g] = [qs[0] * b0[0], e, b0[0], e]
     if model.n_sites == 2:
-        return dict(form="Extended Dual-Site Langmuir 2", IP=out,
-                    columns=["IP1 [kmol/kg]", "IP2 [1/bar]", "IP3 [K]", "IP4 [kmol/kg]", "IP5 [1/bar]", "IP6 [K]"],
-                    equation=["w_i = IP1_i IP2_i exp(IP3_i/Ts) P_i / (1 + sum_k IP2_k exp(IP3_k/Ts) P_k)",
-                              "    + IP4_i IP5_i exp(IP6_i/Ts) P_i / (1 + sum_k IP5_k exp(IP6_k/Ts) P_k)"])
+        return dict(form="Dual-Site Langmuir 2", IP=out,
+                    columns=["IP1 [kmol/kg]", "IP2 [kmol/kg/K]", "IP3 [1/bar]", "IP4 [K]",
+                             "IP5 [kmol/kg]", "IP6 [kmol/kg/K]", "IP7 [1/bar]", "IP8 [K]"],
+                    equation=["w_i = q1 b1_i P_i / (1 + sum_k b1_k P_k) + q2 b2_i P_i / (1 + sum_k b2_k P_k)",
+                              "q1 = IP1, q2 = IP5 (IP2 = IP6 = 0: saturation capacities independent of temperature)",
+                              "b1_i = IP3_i exp(IP4_i/Ts), b2_i = IP7_i exp(IP8_i/Ts)"])
     return dict(form="Extended Langmuir 2", IP=out, columns=["IP1 [kmol/kg/bar]", "IP2 [K]", "IP3 [1/bar]", "IP4 [K]"],
                 equation=["w_i = IP1_i exp(IP2_i/Ts) P_i / (1 + sum_k IP3_k exp(IP4_k/Ts) P_k)"])
 
@@ -80,9 +84,10 @@ def aspen_text(model, name=""):
     s += "".join("#   " + e + "\n" for e in a["equation"])
     s += "#   w: loading in kmol/kg; P: partial pressure in bar; Ts: temperature of the solid in K\n"
     s += "#   P is the fugacity of an ideal gas (fugacity coefficient one); w is the absolute loading\n"
-    s += "# The form is that of the Aspen Adsim reference guide. Compare it with the help of your version before use.\n"
     if model.n_sites == 2:
-        s += "# If your version has no dual-site form with temperature dependence, the model needs a user isotherm submodel.\n"
+        s += "# Entered and checked in Aspen Adsorption V14 for one MOF. Other versions: compare the form with their help.\n"
+    else:
+        s += "# The form is that of the Aspen Adsim reference guide; not tested. Compare it with the help of your version before use.\n"
     s += "#\ncomponent," + ",".join(a["columns"]) + "\n"
     for g in model.gases:
         s += g + "," + ",".join(f"{v:.8e}" for v in a["IP"][g]) + "\n"
