@@ -55,4 +55,4 @@ The folder [guides](guides/README.md) has a README that lists its files.
 
 ## Figures and logo
 
-The folder [assets](assets) contains the logo (`isompd-logo.svg`, `isompd-logo-dark.svg`, `isompd-logo.png`) and the icon (`isompd-icon.svg`, `isompd-icon.png`). It also contains the figure of the inputs and outputs (`workflow.svg`) and the figure of the computational cost (`speedup.svg`). The README shows the logo and the two figures.
+The folder [assets](assets) contains the logo (`isompd-logo.svg`, `isompd-logo.png`) and the icon (`isompd-icon.svg`, `isompd-icon.png`). It also contains the figure of the inputs and outputs (`workflow.svg`) and the figure of the computational cost (`speedup.svg`). The README shows the logo and the two figures.

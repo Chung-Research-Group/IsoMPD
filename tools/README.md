@@ -4,7 +4,7 @@ The two scripts in this folder draw the logo and the figures of the README. They
 
 | Script | Output files in `docs/assets/` | Content |
 | --- | --- | --- |
-| `make_logo.py` | `isompd-logo.svg`, `isompd-logo-dark.svg`, `isompd-icon.svg` | The logo, the logo for a dark background, and the mark alone |
+| `make_logo.py` | `isompd-logo.svg`, `isompd-icon.svg` | The logo and the mark alone |
 | `make_figures.py` | `workflow.svg`, `speedup.svg` | The inputs and outputs of a prediction, and the computational cost |
 
 Run the scripts from the repository root. After a change, commit the changed files in `docs/assets/` together with the script.
@@ -15,8 +15,7 @@ The mark shows a macrostate probability distribution as bars over the number of 
 
 | File | Content |
 | --- | --- |
-| `isompd-logo.svg` | The mark and the word "IsoMPD" |
-| `isompd-logo-dark.svg` | The same logo, with light text for a dark background |
+| `isompd-logo.svg` | The mark and the word "IsoMPD". The colors are legible on a light page and on a dark page. |
 | `isompd-icon.svg` | The mark alone |
 
 The script needs:

@@ -19,6 +19,7 @@ from matplotlib.textpath import TextPath
 ASSETS = Path(__file__).resolve().parents[1] / "docs" / "assets"
 NAVY, BLUE, ORANGE, SLATE = "#12355B", "#2C69A5", "#F08A24", "#3E4C5E"
 LIGHT_BLUE, PALE, WHITE = "#8FBFEA", "#DCEBFA", "#FFFFFF"
+WORD_ISO, WORD_MPD = "#3B7DC4", "#E07B1F"   # contrast above 3:1 on a white and on a dark (#0d1117) page
 
 
 def text_path(s, size, font, x=0.0, y=0.0):
@@ -42,13 +43,13 @@ def text_path(s, size, font, x=0.0, y=0.0):
     return " ".join(d), float(tp.get_extents().x1)
 
 
-def mark(x0, y0, size, dark_background=False):
-    """The mark in a rounded square of the given size; returns SVG elements."""
+def mark(x0, y0, size, outline=False):
+    """The mark in a rounded square of the given size; returns SVG elements. outline=True adds a faint edge for dark pages."""
     s = size / 120.0
     P = lambda x, y: (x0 + x * s, y0 + y * s)
     out = []
-    fill = NAVY if not dark_background else "#0E2A47"
-    stroke = "" if not dark_background else f' stroke="{LIGHT_BLUE}" stroke-opacity="0.35" stroke-width="{1.2 * s:.2f}"'
+    fill = NAVY
+    stroke = "" if not outline else f' stroke="{LIGHT_BLUE}" stroke-opacity="0.35" stroke-width="{1.2 * s:.2f}"'
     out.append(f'<rect x="{x0:.2f}" y="{y0:.2f}" width="{size:.2f}" height="{size:.2f}" rx="{26 * s:.2f}" fill="{fill}"{stroke}/>')
     # bars: Pi(N) of a skewed distribution over the number of adsorbed molecules N, the most probable macrostate lightest
     h = np.array([0.24, 0.58, 0.92, 1.0, 0.70, 0.34])
@@ -68,15 +69,15 @@ def mark(x0, y0, size, dark_background=False):
     return out
 
 
-def lockup(bold, dark):
+def lockup(bold):
+    """The mark and the word IsoMPD; one version for light and dark pages."""
     size = 120.0
     iso, w_iso = text_path("Iso", 86, bold)
     mpd, w_mpd = text_path("MPD", 86, bold)
     x_text = size + 28.0
     width = x_text + w_iso + w_mpd + 14.0
-    ink, accent = (NAVY, BLUE) if not dark else (WHITE, LIGHT_BLUE)
-    body = mark(0.0, 0.0, size, dark)
-    body.append(f'<g transform="translate({x_text:.2f} 90)"><path d="{iso}" fill="{ink}"/><path d="{mpd}" transform="translate({w_iso + 3.0:.2f} 0)" fill="{accent}"/></g>')
+    body = mark(0.0, 0.0, size, outline=True)
+    body.append(f'<g transform="translate({x_text:.2f} 90)"><path d="{iso}" fill="{WORD_ISO}"/><path d="{mpd}" transform="translate({w_iso + 3.0:.2f} 0)" fill="{WORD_MPD}"/></g>')
     return svg(width, size, body, "IsoMPD")
 
 
@@ -89,8 +90,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--font-bold", default="/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf")
     a = ap.parse_args()
-    (ASSETS / "isompd-logo.svg").write_text(lockup(a.font_bold, dark=False))
-    (ASSETS / "isompd-logo-dark.svg").write_text(lockup(a.font_bold, dark=True))
+    (ASSETS / "isompd-logo.svg").write_text(lockup(a.font_bold))
     (ASSETS / "isompd-icon.svg").write_text(svg(120, 120, mark(0.0, 0.0, 120.0), "IsoMPD"))
 
 
