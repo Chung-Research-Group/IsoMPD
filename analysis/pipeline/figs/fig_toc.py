@@ -29,7 +29,7 @@ ax_in = lambda x, y, w, h: fig.add_axes([x / W, y / H, w / W, h / H])
 def arrow(p, q): bg.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=7, lw=0.9, color=fs.INK, shrinkA=0, shrinkB=0))
 def logo(xl, yc, hh):
     """IsoMPD logo (mark and wordmark, without the tagline), left edge at xl, centered at height yc, with a mark of height hh (inches).
-    Geometry, colors, and font are those of docs/logo/make_logo.py of the package; all elements are vector shapes."""
+    Geometry, colors, and font are those of tools/make_logo.py of the package; all elements are vector shapes."""
     from matplotlib.textpath import TextPath
     from matplotlib.font_manager import FontProperties
     from matplotlib.patches import PathPatch, Circle
