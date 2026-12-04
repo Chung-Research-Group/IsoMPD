@@ -2,6 +2,12 @@
   <img src="docs/assets/isompd-logo.svg" alt="IsoMPD" width="420">
 </h1>
 
+<p align="center">
+  <a href="docs/guides/app.md"><img src="docs/assets/app-screenshot.png" alt="IsoMPD app with one MOF: inputs of three gases, isotherms of CO2 at 278, 298, and 318 K with the fitted isotherm model, and the fitted parameters" width="860"></a>
+  <br>
+  <sub>The IsoMPD app (<code>isompd app</code>) with the example MOF. See the <a href="docs/guides/app.md">app guide</a>.</sub>
+</p>
+
 IsoMPD predicts the macrostate probability distribution (MPD) of CO2, CH4, or N2 in a rigid metal-organic framework (MOF). The MPD gives the adsorption isotherm at any pressure between 250 and 350 K. Transition-matrix Monte Carlo (TMMC) computes the MPD with one simulation per sampled macrostate. IsoMPD predicts the MPD from two short simulations per gas. These are a Widom insertion at 298 K and a grand canonical Monte Carlo (GCMC) simulation at 273 K and 100 bar. IsoMPD is for researchers who screen MOFs and need isotherms at more than one temperature.
 
 ## Install
