@@ -11,7 +11,8 @@ docs/
 ├── guides/                     prepare the inputs and export isotherm models
 │   ├── README.md               list of the guides
 │   ├── inputs.md               inputs, simulation settings, RASPA reader, and columns of the input table
-│   └── process-simulators.md   isotherm-model fit and export
+│   ├── process-simulators.md   isotherm-model fit and export
+│   └── app.md                  the browser app (isompd app)
 └── assets/                     logo, icon, and figures
 ```
 
@@ -30,6 +31,7 @@ The folder [guides](guides/README.md) has a README that lists its files.
 | Document | What you find there |
 | --- | --- |
 | [README](../README.md) | Installation, a first prediction in Python, the command `isompd batch`, the models, and the two model sets `full` and `article`. |
+| [App](guides/app.md) | The browser app: enter the inputs or read RASPA files, see the isotherms, and download the isotherm model for Aspen Adsorption and MATLAB. |
 | [Examples](../examples/README.md) | The quick start, the screening example for a vacuum-temperature swing, the RASPA templates, and the test set of the article. |
 
 ## Use the predictions in a process model

@@ -1,0 +1,46 @@
+/* Styles and fonts of the charts. The shared styles are in base.css. */
+
+/* Computer Modern, the font of LaTeX. Upright text and italic variables. The font files come from the katex package. */
+@font-face{font-family:"KaTeX_Main";font-style:normal;font-weight:400;font-display:block;src:url("../../node_modules/katex/dist/fonts/KaTeX_Main-Regular.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_Math";font-style:italic;font-weight:400;font-display:block;src:url("../../node_modules/katex/dist/fonts/KaTeX_Math-Italic.woff2") format("woff2")}
+:root{--chart-roman:"KaTeX_Main","Latin Modern Roman","CMU Serif","Times New Roman",serif;--chart-italic:"KaTeX_Math","Latin Modern Math","CMU Serif","Times New Roman",serif}
+
+/* Chart text: tick numbers, axis labels and legend text. MathText sets the font size, because the chart also uses it to find the margins. */
+.axis text,.legend text,.chart-legend{font-family:var(--chart-roman);font-weight:400;font-style:normal;letter-spacing:0;font-variant-numeric:lining-nums}
+.axis text,.axis text.axis-label,.legend text{fill:var(--ink);font-weight:400;white-space:pre}
+.math-it{font-family:var(--chart-italic);font-style:italic}
+
+/* Legend below a chart. It stays in a box. */
+.chart-legend{font-size:13.5px;color:var(--ink);gap:3px 16px}
+.chart-legend span{gap:3px}
+.chart-legend .math{display:inline;white-space:pre}
+.chart-legend .math span{display:inline}
+.chart-legend sub,.chart-legend sup{font-size:70%;line-height:0;vertical-align:baseline;position:relative}
+.chart-legend sub{top:.29em}
+.chart-legend sup{top:-.51em}
+
+/* Chem: a chemical formula in HTML text, with the digits of the page font. */
+.chem sub{font-size:.72em;line-height:0;vertical-align:-.22em}
+
+/* Computer Modern has thin strokes. A hairline in the ink colour makes the text clear on a screen of low resolution. */
+.axis text,.legend text{stroke:var(--ink);stroke-width:.25px;stroke-linejoin:round}
+.chart-legend{-webkit-text-stroke:.25px var(--ink)}
+
+/* The legend below a chart has the same symbols as the legend in the plot: a white box with a thin ink border. */
+.chart-block .chart-legend{background:#fff;margin-top:4px;margin-bottom:4px;max-width:calc(100% - 8px)}
+.chart-legend span{gap:5px}
+.chart-legend svg{flex:none;overflow:visible}
+
+/* Key of the marks of a map: rings, the selected cell, grey and hatched cells. */
+.map-key{margin:8px 0 0;font-size:13.5px}
+.map-key span{gap:6px}
+.surface-key{margin:10px 0 0}
+
+/* Status of the selected grid state, below the maps: a small flag after the values. */
+#surface-readout .facts .state-flag{align-items:baseline}
+#surface-readout .facts dd.flag-note{padding:0 7px;border:1px solid #e3c27a;border-radius:4px;background:#fdf6e3;color:#6b4800;font-weight:600;font-size:13.5px;line-height:1.5}
+#surface-readout .facts dd.flag-none{border-color:var(--rule-strong);background:var(--page);color:var(--ink-2)}
+#surface-readout .facts dd.flag-bad{border-color:#ecc5c8;background:#fdf3f4;color:#8c2530}
+
+/* Wilkins view: the two actions of the selection are in one row. */
+.wilkins-view .wilkins-actions{align-items:center;margin-top:6px}

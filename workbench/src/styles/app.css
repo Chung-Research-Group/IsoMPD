@@ -1,0 +1,68 @@
+/* Styles of the IsoMPD app. The design tokens and the shared controls are in base.css. */
+.masthead{background:var(--surface);border-bottom:1px solid var(--rule)}
+.masthead-inner{max-width:var(--max);margin:0 auto;padding:10px var(--pad);display:flex;align-items:center;gap:12px}
+.logo svg{width:36px;height:36px;display:block}
+.masthead h1{font-family:var(--serif);font-size:var(--text-xl);margin:0;flex:1;line-height:1}
+.engine{margin:0;font-size:13px;color:var(--ink-2);display:inline-flex;align-items:center;gap:8px;padding:3px 10px;border:1px solid var(--rule);border-radius:999px;background:var(--page);white-space:nowrap}
+.engine-ready{color:var(--ok-ink);border-color:var(--ok-rule);background:var(--ok-bg)}
+.engine-error{color:var(--bad-ink);border-color:var(--bad-rule);background:var(--bad-bg)}
+.spinner{width:12px;height:12px;border:2px solid var(--rule-strong);border-top-color:var(--ink-2);border-radius:50%;display:inline-block;animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation:none}}
+
+.layout{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:920px){.layout{grid-template-columns:minmax(0,1fr)}}
+.inputs,.results{display:grid;gap:12px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:12px 14px;min-width:0}
+.card h2{font-size:15px;margin:0 0 8px;font-weight:600}
+.card.is-dragging{border-color:var(--focus);box-shadow:0 0 0 3px #1c54d633}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.card-head h2{margin:0}
+details.card>summary,.settings>summary,.aspen>summary{cursor:pointer;font-weight:600;font-size:14px}
+.settings{margin-top:10px}
+.aspen{margin-top:10px}
+.aspen>summary{font-weight:500;color:var(--ink-2)}
+
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.gases{display:flex;gap:10px}
+.check{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:var(--ink);cursor:pointer}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;margin-bottom:8px}
+.field input,.field select{width:100%}
+.field input{height:34px}
+.field.wide{min-width:0}
+.input-table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.input-table th,.input-table td{padding:3px}
+.input-table thead th{font-weight:600;text-align:left}
+.input-table tbody th{width:76px;font-weight:500;text-align:left;white-space:nowrap}
+.input-table input{width:100%;min-width:0;height:32px;padding:0 6px;border:1px solid var(--control-border);border-radius:var(--radius-sm);font-size:13px;background:var(--surface)}
+.inline-select{height:30px;width:72px;border:1px solid var(--control-border);border-radius:var(--radius-sm);background:var(--surface);font-size:12.5px;padding:0 2px}
+.units{color:var(--ink-3);font-size:12.5px;margin:4px 0 0 3px}
+.geo{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px 10px;margin-top:10px}
+.buttons{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.notes{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--ink-2)}
+.conditions{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:480px){.conditions{grid-template-columns:repeat(3,minmax(0,1fr))}.conditions .wide{grid-column:1/-1}}
+.grid-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px 10px;margin-top:8px;align-items:end}
+.fit-check{grid-column:1/-1;margin-top:4px}
+.run-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.run-bar .button.primary{height:40px;font-size:15px;padding:0 30px}
+.busy{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2)}
+.notice ul{margin:0;padding-left:18px}
+.empty p{margin:0;color:var(--ink-2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0}
+.chips .tag{margin:0}
+.meta{color:var(--ink-2);font-size:13.5px;margin:0 0 6px}
+table.data{width:100%;border-collapse:collapse;font-size:14px}
+table.data th,table.data td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data thead th{font-weight:600;color:var(--ink-2);border-bottom:1px solid var(--rule-strong)}
+table.data.mono td{font-family:var(--mono);font-size:12.5px}
+table.data td.edge{color:var(--ink-3)}
+.scroll{overflow-x:auto;max-width:100%}
+details .scroll{max-height:420px;overflow-y:auto;margin-top:8px}
+.files{display:flex;flex-wrap:wrap;gap:6px}
+.file{border:1px solid var(--rule-strong);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;color:var(--link);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file:hover{background:var(--current)}
+.chem{white-space:nowrap}
+.chem sub{font-size:72%}
+.foot{max-width:var(--max);margin:0 auto;padding:0 var(--pad) 28px;color:var(--ink-3);font-size:12.5px}
