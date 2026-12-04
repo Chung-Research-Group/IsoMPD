@@ -73,9 +73,6 @@ Median root-mean-square relative error (RMSRE) of the isotherms between 0.05 and
 
 A five-fold cross-validation over the clusters of related structures estimates the error of the `full` models for a new MOF. The `article` models are compared with TMMC at 298 K and with GCMC at 250, 298, and 350 K (pooled). [reproduce_test_set.py](examples/benchmark/reproduce_test_set.py) reproduces the test-set values.
 
-> [!WARNING]
-> Do not evaluate the `full` models on the test MOFs or on the 20 GCMC MOFs. These MOFs are part of their training data.
-
 ## Limits
 
 - Single components in rigid MOFs without open metal sites, with the generic force field of the training data.
