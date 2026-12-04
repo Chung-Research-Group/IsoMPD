@@ -40,7 +40,7 @@ Repository = "https://github.com/Chung-Research-Group/IsoMPD"
 where = ["src"]
 
 [tool.setuptools.package-data]
-isompd = ["data/models/*/*.npz"]
+isompd = ["data/models/*/*.npz", "app/*.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

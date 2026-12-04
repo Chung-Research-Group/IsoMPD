@@ -15,4 +15,10 @@ IsoMPD needs simulation results of each gas as inputs. `isompd fit` converts the
 | --- | --- |
 | [process-simulators.md](process-simulators.md) | Extended Langmuir fit and its weighting, the command `isompd fit`, files for Aspen Adsorption, gPROMS, and MATLAB, and limits of the fitted model. |
 
+## Use the app
+
+| File | Content |
+| --- | --- |
+| [app.md](app.md) | The browser app (`isompd app`): inputs, RASPA files, isotherms, fitted isotherm model, and files for Aspen Adsorption and MATLAB. |
+
 The [model card](../model-card.md) gives the errors and the limits of the models.

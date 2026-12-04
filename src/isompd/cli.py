@@ -4,6 +4,7 @@
     isompd batch     many MOFs from a CSV file of inputs
     isompd fit       isotherm models for process simulators from a CSV file of inputs
     isompd models    the distributed models and their training data
+    isompd app       the browser app on this computer
 """
 from __future__ import annotations
 
@@ -162,6 +163,19 @@ def _cmd_models(a):
             print(f"{ms:8s} {m:12s} {g:4s} inputs: {meta['n_inputs']:2d}   training MOFs: {meta['n_training']}   trained: {meta['trained']}")
 
 
+def _cmd_app(a):
+    from . import app
+    if a.pyodide_url is None:
+        a.pyodide_url = app.PYODIDE_URL
+    sets = tuple(a.model_set) if a.model_set else models.MODEL_SETS
+    if a.write:
+        path = app.write_site(a.write, a.pyodide_url, sets)
+        print(f"IsoMPD app written to {path} (with the model files). Serve the folder with a web server; a page opened as a file cannot load the models.",
+              file=sys.stderr)
+        return
+    app.serve(a.host, a.port, not a.no_browser, a.pyodide_url, sets)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="isompd", description="Predicted macrostate probability distributions and isotherms of CO2, CH4, and N2 in MOFs.")
     ap.add_argument("--version", action="version", version=f"isompd {__version__}")
@@ -211,6 +225,15 @@ def main(argv=None):
     p.add_argument("--format", nargs="+", choices=("json", "aspen", "gproms", "matlab"), default=["json", "aspen", "gproms", "matlab"])
     model_set(p)
     p.set_defaults(func=_cmd_fit)
+
+    p = sub.add_parser("app", help="the browser app: inputs, isotherms, fitted isotherm models, and files for process simulators")
+    p.add_argument("--port", type=int, default=0, help="port of the web server (default: a free port)")
+    p.add_argument("--host", default="127.0.0.1", help="address of the web server (default 127.0.0.1: this computer only)")
+    p.add_argument("--no-browser", action="store_true", help="do not open the page in the browser")
+    p.add_argument("--pyodide-url", default=None, help="address of the Pyodide distribution (default: the jsDelivr CDN)")
+    p.add_argument("--model-set", nargs="+", choices=models.MODEL_SETS, help="model sets that the page offers (default: all)")
+    p.add_argument("--write", metavar="DIR", help="write the page and the model files into DIR and stop (for a static web server)")
+    p.set_defaults(func=_cmd_app)
 
     p = sub.add_parser("models", help="list the distributed models")
     p.set_defaults(func=_cmd_models)

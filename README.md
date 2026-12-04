@@ -39,6 +39,14 @@ isompd batch examples/quickstart/example_inputs.csv --model kx -T 278 298 318 -P
 
 [Inputs](docs/guides/inputs.md) gives the columns of the table. `isompd fit` fits a one- or two-site extended Langmuir model to the predicted isotherms. It writes the parameters for Aspen Adsorption, gPROMS, and MATLAB.
 
+## App
+
+```sh
+isompd app
+```
+
+The command opens the IsoMPD app in your browser. Enter the Widom and saturation results, or read RASPA output files. The app shows the isotherms and gives the fitted isotherm model for Aspen Adsorption and MATLAB. See the [app guide](docs/guides/app.md).
+
 ## Inputs and cost
 
 <p align="center"><img src="docs/assets/workflow.svg" alt="Inputs and outputs of IsoMPD" width="820"></p>
@@ -88,6 +96,7 @@ A five-fold cross-validation over the clusters of related structures estimates t
 | [Model card](docs/model-card.md) | Training data, errors, limits, and cost of the models |
 | [Inputs](docs/guides/inputs.md) | The four inputs per gas, simulation settings, RASPA reader, and CSV columns |
 | [Process simulators](docs/guides/process-simulators.md) | Isotherm-model fit and export for Aspen Adsorption, gPROMS, and MATLAB |
+| [App](docs/guides/app.md) | The browser app (`isompd app`) |
 | [Examples](examples/README.md) | All examples and their commands |
 
 ## Repository
@@ -99,6 +108,7 @@ IsoMPD/
 ├── docs/          Documentation, logo, and figures
 ├── examples/      Examples and RASPA templates
 ├── tools/         Scripts that draw the logo and figures
+├── workbench/     Source of the app (React and Pyodide)
 ├── training/      Scripts that train the models (need scikit-learn)
 └── analysis/      Evaluation chain (pipeline/) and studies (studies/) of the article
 ```
