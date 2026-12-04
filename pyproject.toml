@@ -13,6 +13,7 @@ license-files = ["LICENSE"]
 authors = [
   { name = "Thong Siah" },
   { name = "Muhammad Hassan" },
+  { name = "Mingyu Baek" },
   { name = "Yongchul G. Chung" },
 ]
 keywords = ["metal-organic frameworks", "adsorption", "isotherm", "macrostate probability distribution", "Widom insertion", "machine learning"]

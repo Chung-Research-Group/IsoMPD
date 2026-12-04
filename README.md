@@ -107,7 +107,7 @@ The simulation data are on the branches `derived-data` (approximately 40 MB) and
 
 ## Citation
 
-Thong Siah, Muhammad Hassan, and Yongchul G. Chung, "IsoMPD: Predicting Macrostate Probability Distributions of Gas Adsorption in Metal-Organic Frameworks", manuscript in preparation (2026). See [CITATION.cff](CITATION.cff).
+Thong Siah, Muhammad Hassan, Mingyu Baek, and Yongchul G. Chung, "IsoMPD: Predicting Macrostate Probability Distributions of Gas Adsorption in Metal-Organic Frameworks", manuscript in preparation (2026). See [CITATION.cff](CITATION.cff).
 
 ## License
 
