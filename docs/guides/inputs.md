@@ -21,7 +21,7 @@ The inputs also include one property of the MOF:
 - Pressures are fugacities.
 - `u_sat` is not defined, and not necessary, when the simulation cell holds fewer than one molecule.
 - Instead of `henry`, you can give `lnk0` = ln(`henry` × P0 × `cell_mass`), with P0 = 10^4 Pa.
-- Instead of `n_sat`, you can give the largest macrostate `n_max`. From `n_sat`, the package calculates N_max = floor(1.1 N_sat), with a lower limit of 4.
+- Instead of `n_sat`, you can give the maximum macrostate `n_max`. From `n_sat`, the package calculates N_max = floor(1.1 N_sat), with a lower limit of 4.
 
 ## Geometric descriptors
 
@@ -111,7 +111,7 @@ The output has one row for each MOF, gas, temperature, and pressure.
 | `name`, `gas`, `model` | MOF, gas, and model |
 | `T_K`, `P_bar` | temperature in K and pressure (fugacity) in bar |
 | `uptake_mol_kg` | absolute loading in mol/kg |
-| `edge_probability` | probability of the largest macrostate |
+| `edge_probability` | probability of the maximum macrostate |
 | `distance` | distance to the training data |
 | `far_from_training_data` | 1 when the MOF is far from the training data |
 

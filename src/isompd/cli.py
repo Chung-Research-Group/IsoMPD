@@ -183,7 +183,7 @@ def main(argv=None):
     p.add_argument("--lnk0", type=float, help="ln K(0), alternative to --henry")
     p.add_argument("--u-widom", type=float, required=True, help="adsorption energy at infinite dilution, K")
     p.add_argument("--n-sat", type=float, help="saturation loading, molecules per simulation cell")
-    p.add_argument("--n-max", type=int, help="largest macrostate, alternative to --n-sat")
+    p.add_argument("--n-max", type=int, help="maximum macrostate, alternative to --n-sat")
     p.add_argument("--u-sat", type=float, help="energy per molecule at saturation, K")
     p.add_argument("--mpd", help="write the MPD to this JSON file")
     model_set(p)

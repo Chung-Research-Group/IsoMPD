@@ -17,7 +17,7 @@ Three models are distributed, each trained separately for CO2, CH4, and N2:
 
 K(0) and N_max are quantities of the simulation cell. They enter the regressors per mass of the cell,
 ln[K(0)/M] and ln(N_max/M), so that no input of a model depends on the size of the simulation cell.
-The cell mass M is needed only to convert between the Henry coefficient and K(0) and between molecules
+The molar mass of the simulation cell, M, is needed only to convert between the Henry coefficient and K(0) and between molecules
 per cell and mol/kg.
 
 Each model returns ln K at 13 fractional loadings above zero (relative to ln K(0), which is an input),
@@ -62,7 +62,7 @@ def _a(x):
 def features_kx(lnk0, n_max, u_widom, cell_mass, u_sat=None):
     """Inputs of the K(x) regressors: ln[K(0)/M], ln(N_max/M), ln K(0) - ln N_max, U_W and, if given, U_sat.
 
-    lnk0 and n_max are the values of the simulation cell; M is the cell mass in kg/mol.
+    lnk0 and n_max are the values of the simulation cell; M is the molar mass of the simulation cell in kg/mol.
     """
     lnk0, n_max, u_widom, lnm = _a(lnk0), _a(n_max), _a(u_widom), np.log(_a(cell_mass))
     lnn = np.log(n_max)
@@ -189,7 +189,7 @@ def model_info(name=None, gas=None, model_set=DEFAULT_MODEL_SET):
 
 # ------------------------------------------------------------------ prediction
 def _assemble(model, gas, Z, lnk0, n_states, u_widom, cell_mass, info, q_domain=None):
-    """MPDs from the predicted nodes. n_states: number of macrostates of each MPD."""
+    """MPDs from the values predicted at the grid points. n_states: number of macrostates of each MPD."""
     kp = model.K.predict(Z)
     up = model.U.predict(Z)
     sp = model.S.predict(Z) if model.S is not None else None
@@ -266,7 +266,7 @@ def predict(gas, *, cell_mass, u_widom, henry=None, lnk0=None, n_sat=None, n_max
         Henry coefficient at 298 K in mol/(kg Pa). Alternatively give ``lnk0`` = ln(K_H P0 M).
     n_sat : float
         Saturation loading in molecules per simulation cell (GCMC at 273 K and 100 bar).
-        Alternatively give ``n_max``, the largest macrostate.
+        Alternatively give ``n_max``, the maximum macrostate.
     u_sat : float
         Energy per molecule at saturation in K: (host-adsorbate + adsorbate-adsorbate energy) / <N>
         of the same GCMC simulation. Not needed when the cell holds fewer than one molecule.

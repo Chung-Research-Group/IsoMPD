@@ -27,7 +27,7 @@ IsoMPD has two model sets with the same settings:
 
 ## Model
 
-Gradient-boosted trees (scikit-learn, 300 iterations, learning rate 0.05) predict ln K and the energy per molecule at 14 fractional loadings x = N/(N_max - 1). Between these nodes, ln K is interpolated linearly in N. The largest macrostate is N_max = floor(1.1 N_sat). [Inputs](guides/inputs.md) describes the inputs.
+Gradient-boosted trees (scikit-learn, 300 iterations, learning rate 0.05) predict ln K and the energy per molecule at 14 fractional loadings x = N/(N_max - 1) (grid points). Between the grid points, ln K is interpolated linearly in N. The maximum macrostate is N_max = floor(1.1 N_sat). [Inputs](guides/inputs.md) describes the inputs.
 
 ## Errors at 298 K
 
@@ -102,7 +102,7 @@ Core-hours per MOF for the three gases:
 | GCMC at eight pressures and three temperatures, 20 test MOFs | 51.6 |
 | Inputs of the same 20 test MOFs | 3.69 |
 
-For the 20 test MOFs, the inputs need 7.2% of the core-hours of the GCMC route. The GCMC simulations ran on slower nodes. On these nodes, the inputs would need 7.9% to 8.2%.
+For the 20 test MOFs, the inputs need 7.2% of the core-hours of the GCMC route. The GCMC simulations ran on slower compute nodes. On these nodes, the inputs would need 7.9% to 8.2%.
 
 ## Distance to the training data
 

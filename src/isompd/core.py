@@ -30,7 +30,7 @@ def _normalize(lnpi):
     return lnpi - np.logaddexp.reduce(lnpi)
 
 
-# ------------------------------------------------------------------ nodes <-> full curves
+# ------------------------------------------------------------------ grid points <-> full curves
 def lnk_from_lnpi(lnpi):
     """ln K(N) for N = 0 to N_max - 1 from ln Pi(N), N = 0 to N_max."""
     lnpi = np.asarray(lnpi, float)
@@ -44,40 +44,40 @@ def lnk_nodes(lnpi):
 
 
 def lnpi_from_lnk_nodes(nodes, n):
-    """Normalized ln Pi(N), N = 0 to n - 1, from ln K at the nodes XN."""
+    """Normalized ln Pi(N), N = 0 to n - 1, from ln K at the grid points XN."""
     lnk = np.interp(np.arange(n - 1), XN * (n - 2), np.asarray(nodes, float))
     return _normalize(np.r_[0.0, np.cumsum(lnk - np.log(np.arange(1, n)))])
 
 
 def energy_nodes(energy):
-    """Energy per molecule, [eps(N) - eps(0)] / N, at the nodes (N from 1 to N_max)."""
+    """Energy per molecule, [eps(N) - eps(0)] / N, at the grid points (N from 1 to N_max)."""
     n = len(energy)
     N = np.arange(1, n)
     return np.interp(XN * (n - 2) + 1, N, (np.asarray(energy, float)[1:] - energy[0]) / N)
 
 
 def energy_from_nodes(nodes, n):
-    """Macrostate energies eps(N) - eps(0), N = 0 to n - 1, from the energy per molecule at the nodes."""
+    """Macrostate energies eps(N) - eps(0), N = 0 to n - 1, from the energy per molecule at the grid points."""
     N = np.arange(1, n)
     return np.r_[0.0, np.interp(N, XN * (n - 2) + 1, np.asarray(nodes, float)) * N]
 
 
 def variance_nodes(variance):
-    """Energy variance per molecule, sigma^2(N) / N, at the nodes (N from 1 to N_max)."""
+    """Energy variance per molecule, sigma^2(N) / N, at the grid points (N from 1 to N_max)."""
     n = len(variance)
     N = np.arange(1, n)
     return np.interp(XN * (n - 2) + 1, N, np.asarray(variance, float)[1:] / N)
 
 
 def variance_from_nodes(nodes, n):
-    """Energy variances sigma^2(N), N = 0 to n - 1, from the variance per molecule at the nodes."""
+    """Energy variances sigma^2(N), N = 0 to n - 1, from the variance per molecule at the grid points."""
     N = np.arange(1, n)
     return np.r_[0.0, np.interp(N, XN * (n - 2) + 1, np.asarray(nodes, float)) * N]
 
 
 # ------------------------------------------------------------------ unit conversions of the inputs
 def lnk0_from_henry(henry, cell_mass):
-    """ln K(0) from the Henry coefficient in mol/(kg Pa) and the cell mass in kg per mole of simulation cells."""
+    """ln K(0) from the Henry coefficient in mol/(kg Pa) and the molar mass of the simulation cell in kg/mol."""
     return np.log(np.asarray(henry, float) * P0_PA * np.asarray(cell_mass, float))
 
 
@@ -184,7 +184,7 @@ class MPD:
         return P, self.uptake(T, P, order)
 
     def edge_probability(self, T, P, order=1):
-        """Probability of the largest macrostate at T and P.
+        """Probability of the maximum macrostate at T and P.
 
         Macrostates above N_max are not part of the MPD. Where this probability is not small (above
         about 0.01), the uptake is underestimated.
@@ -193,7 +193,7 @@ class MPD:
         return p if np.ndim(P) else float(p[0])
 
     def pressure_limit(self, T=T0, tolerance=0.01, order=1):
-        """Highest pressure (bar, up to 1000) at which the largest macrostate holds less than `tolerance`."""
+        """Highest pressure (bar, up to 1000) at which the maximum macrostate holds less than `tolerance`."""
         P = np.geomspace(1e-5, 1000.0, 400)
         ok = self.edge_probability(T, P, order) < tolerance
         if ok.all():

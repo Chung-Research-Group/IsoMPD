@@ -21,7 +21,7 @@ mpd = isompd.predict(
     cell_mass=16.89791,    # kg per mole of simulation cells
 )
 
-print(f"largest macrostate N_max = {mpd.n_max}")
+print(f"maximum macrostate N_max = {mpd.n_max}")
 print(f"distance to the training data = {mpd.info['distance']:.2f} "
       f"(99% of the training MOFs lie within {mpd.info['distance_reference']['train_p99']:.2f})\n")
 
@@ -39,5 +39,5 @@ print(f"\nCO2 working capacity, 1 to 0.1 bar at 298 K: {wc:.2f} mol/kg")
 lang = isompd.langmuir_mpd("CO2", mpd.info["lnk0"], mpd.n_max, mpd.info["u_widom"], mpd.cell_mass)
 print("Langmuir model, 298 K:" + "".join(f"{q:12.3f}" for q in lang.uptake(298.0, P)))
 
-# Validity of the isotherm at high pressure: probability of the largest macrostate
-print(f"\nprobability of the largest macrostate at 298 K and 100 bar: {mpd.edge_probability(298.0, 100.0):.1e}")
+# Validity of the isotherm at high pressure: probability of the maximum macrostate
+print(f"\nprobability of the maximum macrostate at 298 K and 100 bar: {mpd.edge_probability(298.0, 100.0):.1e}")

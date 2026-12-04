@@ -61,7 +61,7 @@ def test_second_order_and_edge():
         mpd.uptake(350.0, 1.0, order=2)
     mpd.variance = np.arange(31) * 2.0e4
     assert mpd.uptake(350.0, 1.0, order=2) > mpd.uptake(350.0, 1.0, order=1)
-    # an MPD whose K stays finite up to the largest macrostate fills up at high pressure
+    # an MPD whose K stays finite up to the maximum macrostate fills up at high pressure
     mpd = core.MPD("N2", core.lnpi_from_lnk_nodes(np.linspace(2.0, -4.0, 14), 31), np.arange(31) * -1500.0, 10.0)
     assert mpd.edge_probability(298.0, 1e-3) < 1e-20
     assert mpd.edge_probability(250.0, 1000.0) > 0.01

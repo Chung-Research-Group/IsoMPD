@@ -16,7 +16,7 @@ For each gas (CO2, CH4, N2) three files are written:
 K(0) and N_max enter the regressors per mass of the simulation cell (isompd.models.features_*), so that
 no input depends on the size of the simulation cell.
 
-Targets (one gradient-boosted tree ensemble per node, settings fixed in advance and not tuned):
+Targets (one gradient-boosted tree ensemble per grid point, settings fixed in advance and not tuned):
     K   ln K(x_j) - ln K(0) at the 13 fractional loadings x_j above zero
     U   u(x_j) - U_W at the 14 fractional loadings, u = [eps(N) - eps(0)] / N
     S   ln[sigma^2(N) / N] at the 14 fractional loadings (second-order temperature term; kx and kx_extended)

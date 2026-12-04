@@ -38,6 +38,6 @@ The script prints:
 
 **Reference values.** The script interpolates the reference isotherms at 298 and 350 K linearly in ln P, at 1 and 0.1 bar. It divides the loadings by `cell_mass` to get mol/kg.
 
-**Higher desorption temperatures.** The models were evaluated between 250 and 350 K. Above 350 K, use the second-order form, `mpd.uptake(T, P, order=2)`. The article tested this form at 400 K against the reference MPDs, but not against GCMC.
+**Higher desorption temperatures.** The models were evaluated between 250 and 350 K. Above 350 K, use the second-order extrapolation, `mpd.uptake(T, P, order=2)`. The article tested this form at 400 K against the reference MPDs, but not against GCMC.
 
 **Other MOFs.** For MOFs that are not in the data set, use the default models (`full`). These models were trained on all 2,064 MOFs.

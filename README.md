@@ -79,7 +79,7 @@ A five-fold cross-validation over the clusters of related structures estimates t
 ## Limits
 
 - Single components in rigid MOFs without open metal sites, with the generic force field of the training data.
-- 250 to 350 K and 0.05 to 100 bar. At low temperature and high pressure, check the probability of the largest macrostate with `mpd.edge_probability(T, P)`.
+- 250 to 350 K and 0.05 to 100 bar. At low temperature and high pressure, check the probability of the maximum macrostate with `mpd.edge_probability(T, P)`.
 - Each prediction gives its distance to the training MOFs in `mpd.info["distance"]`. IsoMPD warns when the distance is above the 99th percentile of the training MOFs.
 - For one selected MOF, GCMC with an isotherm fit is more accurate. Use IsoMPD for screening.
 
