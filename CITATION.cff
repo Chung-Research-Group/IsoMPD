@@ -9,6 +9,8 @@ authors:
     given-names: Thong
   - family-names: Hassan
     given-names: Muhammad
+  - family-names: Baek
+    given-names: Mingyu
   - family-names: Chung
     given-names: Yongchul G.
 repository-code: "https://github.com/Chung-Research-Group/IsoMPD"
@@ -20,6 +22,8 @@ preferred-citation:
       given-names: Thong
     - family-names: Hassan
       given-names: Muhammad
+    - family-names: Baek
+      given-names: Mingyu
     - family-names: Chung
       given-names: Yongchul G.
   year: 2026
