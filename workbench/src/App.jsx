@@ -154,6 +154,7 @@ export default function App({ config }) {
   const [dragging, setDragging] = useState(false);
   const engine = useRef(null);
   const fileInput = useRef(null);
+  const run = useRef(0);   // goHome() starts a new run; answers of an older run are dropped
 
   useEffect(() => {
     const e = createEngine(config, (label) => setStatus({ state: "boot", label }));
@@ -180,9 +181,31 @@ export default function App({ config }) {
     }
   };
   const fail = (err) => setError(String(err.message || err));
+  const current = () => {
+    const n = run.current;
+    return () => n === run.current;
+  };
 
-  const loadExample = () =>
-    call("example", {}, "Loading").then((ex) => {
+  // The logo: back to the first page, with empty inputs and no results. Python stays loaded.
+  const goHome = (event) => {
+    if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1)) return;   // a new tab or window opens the page
+    if (event) event.preventDefault();
+    run.current += 1;
+    setForm(initialForm());
+    setResult(null);
+    setError("");
+    setNotes([]);
+    setChartGas("CO2");
+    setXlog(true);
+    setDragging(false);
+    if (fileInput.current) fileInput.current.value = "";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const loadExample = () => {
+    const live = current();
+    return call("example", {}, "Loading").then((ex) => {
+      if (!live()) return;
       setForm((f) => ({
         ...f,
         name: ex.name,
@@ -192,12 +215,15 @@ export default function App({ config }) {
         geometry: Object.fromEntries(Object.entries(ex.geometry).map(([k, v]) => [k, asText(v)])),
       }));
       setNotes([]);
-    }, fail);
+    }, (err) => live() && fail(err));
+  };
 
   const readRaspa = async (fileList) => {
     const files = await Promise.all([...fileList].map(async (f) => ({ name: f.name, text: await f.text() })));
     if (!files.length) return;
+    const live = current();
     call("raspa", { files }, "Reading files").then((r) => {
+      if (!live()) return;
       setForm((f) => {
         const inputs = { ...f.inputs };
         let satKind = f.satKind;
@@ -208,17 +234,19 @@ export default function App({ config }) {
         return { ...f, inputs, satKind, cellMass: r.cell_mass != null ? asText(r.cell_mass) : f.cellMass };
       });
       setNotes(r.notes);
-    }, fail);
+    }, (err) => live() && fail(err));
   };
 
   const predict = () => {
     const { spec, errors } = buildSpec(form);
     if (errors.length) return setError(errors.join("\n"));
+    const live = current();
     call("run", spec, "Calculating").then((r) => {
+      if (!live()) return;
       setResult(r);
       if (!r.gases.includes(chartGas)) setChartGas(r.gases[0]);
       if (window.innerWidth < 920) setTimeout(() => document.getElementById("results")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
-    }, fail);
+    }, (err) => live() && fail(err));
   };
 
   const sat = form.model !== "widom-only";
@@ -229,8 +257,10 @@ export default function App({ config }) {
     <div className="app">
       <header className="masthead">
         <div className="masthead-inner">
-          <span className="logo" aria-hidden="true" dangerouslySetInnerHTML={{ __html: iconSvg }} />
-          <h1>IsoMPD</h1>
+          <a className="home" href="./" onClick={goHome} title="Back to the first page" aria-label="IsoMPD: back to the first page">
+            <span className="logo" aria-hidden="true" dangerouslySetInnerHTML={{ __html: iconSvg }} />
+            <h1>IsoMPD</h1>
+          </a>
           <p className={`engine engine-${status.state}`} role="status" title={status.state === "error" ? status.label : undefined}>
             {status.state === "boot" ? <span className="spinner" aria-hidden="true" /> : null}
             {status.state === "error" ? "Python did not start" : status.label}
