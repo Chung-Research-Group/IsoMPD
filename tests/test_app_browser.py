@@ -86,5 +86,12 @@ def test_example_end_to_end(servers, tmp_path):
             page.locator(".busy").wait_for(state="detached", timeout=120_000)
             assert page.locator(".results .error").count() == 0 and page.locator(".inputs .error").count() == 0
         page.screenshot(path=str(tmp_path / "app_widom_only.png"), full_page=True)
+        # the logo goes back to the first page: empty inputs, no results, Python still loaded
+        page.get_by_role("link", name="IsoMPD: back to the first page").click()
+        page.wait_for_function("document.querySelector('#cell-mass').value === ''")
+        assert page.locator(".files").count() == 0 and page.locator(".error").count() == 0
+        assert page.locator(".engine-ready").count() == 1
+        page.get_by_role("button", name="Example", exact=True).click()
+        page.wait_for_function("document.querySelector('#cell-mass').value !== ''")
         browser.close()
     assert not errors, errors
