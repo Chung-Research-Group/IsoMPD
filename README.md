@@ -5,7 +5,7 @@
 <p align="center">
   <a href="docs/guides/app.md"><img src="docs/assets/app-screenshot.png" alt="IsoMPD app with one MOF: inputs of three gases, isotherms of CO2 at 278, 298, and 318 K with the fitted isotherm model, and the fitted parameters" width="860"></a>
   <br>
-  <sub>The IsoMPD app (<code>isompd app</code>) with the example MOF. See the <a href="docs/guides/app.md">app guide</a>.</sub>
+  <sub>The IsoMPD app with the example MOF. Open it at <a href="https://chung-research-group.github.io/IsoMPD/">chung-research-group.github.io/IsoMPD</a> or run <code>isompd app</code>. See the <a href="docs/guides/app.md">app guide</a>.</sub>
 </p>
 
 IsoMPD predicts the macrostate probability distribution (MPD) of CO2, CH4, or N2 in a rigid metal-organic framework (MOF). The MPD gives the adsorption isotherm at any pressure between 250 and 350 K. Transition-matrix Monte Carlo (TMMC) computes the MPD with one simulation per sampled macrostate. IsoMPD predicts the MPD from two short simulations per gas. These are a Widom insertion at 298 K and a grand canonical Monte Carlo (GCMC) simulation at 273 K and 100 bar. IsoMPD is for researchers who screen MOFs and need isotherms at more than one temperature.
@@ -51,7 +51,7 @@ isompd batch examples/quickstart/example_inputs.csv --model kx -T 278 298 318 -P
 isompd app
 ```
 
-The command opens the IsoMPD app in your browser. Enter the Widom and saturation results, or read RASPA output files. The app shows the isotherms and gives the fitted isotherm model for Aspen Adsorption and MATLAB. See the [app guide](docs/guides/app.md).
+The command opens the IsoMPD app in your browser. The same app is on the web at [chung-research-group.github.io/IsoMPD](https://chung-research-group.github.io/IsoMPD/), with no installation. Enter the Widom and saturation results, or read RASPA output files. The app shows the isotherms and gives the fitted isotherm model for Aspen Adsorption and MATLAB. See the [app guide](docs/guides/app.md).
 
 ## Inputs and cost
 
@@ -102,7 +102,7 @@ A five-fold cross-validation over the clusters of related structures estimates t
 | [Model card](docs/model-card.md) | Training data, errors, limits, and cost of the models |
 | [Inputs](docs/guides/inputs.md) | The four inputs per gas, simulation settings, RASPA reader, and CSV columns |
 | [Process simulators](docs/guides/process-simulators.md) | Isotherm-model fit and export for Aspen Adsorption, gPROMS, and MATLAB |
-| [App](docs/guides/app.md) | The browser app (`isompd app`) |
+| [App](docs/guides/app.md) | The browser app (`isompd app`, or on the web) |
 | [Examples](examples/README.md) | All examples and their commands |
 
 ## Repository

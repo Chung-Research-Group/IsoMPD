@@ -4,7 +4,9 @@ The IsoMPD app is a page in your browser. You enter the Widom and saturation res
 
 ## Start the app
 
-Install IsoMPD (see the [README](../../README.md)). Then run:
+Open [chung-research-group.github.io/IsoMPD](https://chung-research-group.github.io/IsoMPD/). The page needs no installation. GitHub Pages publishes it from the `main` branch (workflow `.github/workflows/pages.yml`).
+
+To run the app from your computer, install IsoMPD (see the [README](../../README.md)). Then run:
 
 ```sh
 isompd app
