@@ -51,6 +51,14 @@ This study tests if another learner or another target changes the errors of the 
 | `results/b7_extended.csv` | Medians of the polynomial models of the extended K(x) model, test set and cross-validation (B7) | `v48/calc_B/b7_extended.csv` |
 | `results/iso_control.csv` | Medians with the isotherm as the target, test set and cross-validation | `v59/calc_iso/iso_control.csv` |
 
+In the B3 files, the letter after the degree in a polynomial model label (for example, `poly2b`) gives the treatment of a missing U_sat. U_sat is not defined when the cell holds fewer than one molecule at saturation.
+
+- `a`: four inputs. U_W replaces a missing U_sat.
+- `b`: as `a`, with an indicator of a missing U_sat as a fifth input of the polynomial.
+- `c`: as `a`, with the indicator as one additional linear term.
+
+For CO2, no MOF lacks U_sat (CH4: 56 MOFs, N2: 32 MOFs). The indicator is then zero for all MOFs, and the variants `b` and `c` give the predictions of variant `a`. In `results/b3_cv_per_structure.csv` (six significant digits), the CO2 columns of the variants `b` and `c` are equal to the columns of variant `a` in all 2,064 rows. In `results/b3_cv.csv` (full precision), the CO2 rows of these variants agree with the rows of variant `a` to a relative difference smaller than 1e-9 (floating-point round-off).
+
 The scripts read and write absolute paths of the workspace. See [Workspace paths](../../README.md#workspace-paths).
 
 The docstrings of `b1_test.py`, `b3_cv.py`, and `b4_learning.py` give 172 and 1,633 "parent groups". The result files use the clusters of the article: 165 test clusters and 1,315 clusters of all MOFs (columns `n_group` and `n_groups`).
